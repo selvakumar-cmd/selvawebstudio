@@ -1,0 +1,134 @@
+import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import CtaBanner from "../components/CtaBanner.jsx";
+import PageHero from "../components/PageHero.jsx";
+import ReviewSpotlight from "../components/ReviewSpotlight.jsx";
+import { STUDIO_DATA } from "../data/studioData";
+import { usePageSeo } from "../hooks/usePageSeo";
+
+export default function AboutPage() {
+  const { about, brand } = STUDIO_DATA;
+
+  usePageSeo({
+    title: "About Selvakumar S | Selva Web Studio — Independent Budget Web Designer",
+    description:
+      "Meet Selvakumar S, the Chennai-based independent web designer behind Selva Web Studio. Working lean from home with zero office overhead to deliver luxury websites on a smart budget.",
+    path: "/about"
+  });
+
+  return (
+    <>
+      <PageHero
+        eyebrow={about.eyebrow}
+        titlePrefix="Built from home with"
+        titleAccent="zero overhead,"
+        titleSuffix="and luxury craft."
+        lead={about.lead}
+        image="/about-hero.jpg"
+        imageAlt="Selvakumar S independent home desk web design setup in Chennai"
+        badge="Home Desk Setup · Chennai"
+      />
+
+      <section className="section">
+        <div className="container about-grid">
+          <div className="about-story">
+            <span className="eyebrow">01 / Founder’s Story</span>
+            <h2 className="section-title">
+              Why {brand.founder} started <span className="serif-italic">Selva Web Studio.</span>
+            </h2>
+            {about.storyParagraphs.map((para, idx) => (
+              <p key={idx}>{para}</p>
+            ))}
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.85rem", marginTop: "0.5rem" }}>
+              <Link to="/contact" className="btn btn--primary">
+                Book a Discovery Call
+              </Link>
+              <a
+                href={brand.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn--secondary"
+              >
+                Connect on LinkedIn <ArrowUpRight size={16} />
+              </a>
+            </div>
+          </div>
+
+          <aside className="founder-card">
+            <div className="founder-photo-wrap">
+              <img
+                src="/founder.jpg"
+                alt="Selvakumar S — Founder & Principal Web Architect at Selva Web Studio"
+                className="founder-photo-img"
+              />
+              <div className="founder-photo-caption">
+                <div>
+                  <strong>{brand.founder}</strong>
+                  <span>{brand.founderRole}</span>
+                  <span className="founder-photo-loc">{brand.location}</span>
+                </div>
+                <span className="founder-mini-crest">
+                  <img src="/logo.png" alt="Selva Web Studio Crest" />
+                </span>
+              </div>
+            </div>
+
+            <div className="founder-stats-grid">
+              {about.founderStats.map((stat) => (
+                <div key={stat.label} className="founder-stat">
+                  <strong>{stat.value}</strong>
+                  <span>{stat.label}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="hero-panel-item">
+              <div>
+                <strong>Direct Access · Zero Middlemen</strong>
+                <span>
+                  WhatsApp {brand.phoneDisplay} or email {brand.email} directly for quotes,
+                  mockups, and launch support.
+                </span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section className="section section--tight">
+        <div className="container">
+          <div className="section-header">
+            <span className="eyebrow">02 / How We Operate</span>
+            <h2 className="section-title">
+              Four standards behind every <span className="serif-italic">client launch.</span>
+            </h2>
+          </div>
+
+          <div className="principles-grid">
+            {about.principles.map((item) => (
+              <article key={item.num} className="principle-card">
+                <span className="service-num">{item.num}</span>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--tight">
+        <div className="container">
+          <div className="section-header">
+            <span className="eyebrow">03 / Client Proof</span>
+            <h2 className="section-title">
+              Honest words from a <span className="serif-italic">verified client.</span>
+            </h2>
+          </div>
+          <ReviewSpotlight />
+        </div>
+      </section>
+
+      <CtaBanner />
+    </>
+  );
+}

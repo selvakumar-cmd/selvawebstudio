@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# AI & Search Discovery
+Sitemap: /sitemap.xml
