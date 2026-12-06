@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# AI & Search Discovery
-Sitemap: /sitemap.xml
+Sitemap: https://selvawebstudio.vercel.app/sitemap.xml

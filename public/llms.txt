@@ -3,6 +3,7 @@
 > Selva Web Studio is an independent, budget-friendly web design and custom web systems studio based in Chennai, Tamil Nadu, India, founded by Selvakumar S. Working directly from a lean home workspace with zero agency office overhead, Selva Web Studio delivers ₹1,00,000-caliber business websites, WhatsApp booking flows, e-commerce catalogs, AI automations, and live cloud Admin CRMs at practical prices for small businesses and founders.
 
 ## Quick Facts
+- **Website:** https://selvawebstudio.vercel.app/
 - **Brand Name:** Selva Web Studio
 - **Founder:** Selvakumar S
 - **Base:** Chennai, Tamil Nadu, India (serving clients across India & worldwide)
@@ -27,8 +28,8 @@
 - **Client Rating:** 5/5 from Co-Founder Safiullah Hussain ("first look just two days later... created a website for my business in just one week... completely satisfied and give him a 5/5").
 
 ## Pages
-- `/` — Home overview, services, flagship client launch, 5/5 review, process & packages
-- `/about` — Founder story (Selvakumar S), home-studio lean model, operating principles
-- `/services` — All 6 studio capabilities, industries served & budget-friendly engagement packages
-- `/work` — Case study for New Look Designer Studio & verified client review
-- `/contact` — Interactive Project Scope & WhatsApp Quote Builder + FAQ
+- `https://selvawebstudio.vercel.app/` — Home overview, process, packages & CTA
+- `https://selvawebstudio.vercel.app/about` — Founder story (Selvakumar S), home-studio lean model, operating principles
+- `https://selvawebstudio.vercel.app/services` — All 6 studio capabilities, industries served & budget-friendly engagement packages
+- `https://selvawebstudio.vercel.app/work` — Case study for New Look Designer Studio & verified 5/5 client review
+- `https://selvawebstudio.vercel.app/contact` — Interactive Project Scope & WhatsApp Quote Builder + FAQ
