@@ -32,9 +32,9 @@ export default function Hero() {
             </h1>
 
             <p className="hero-lead">
-              Selva Web Studio is an independent, budget-friendly web design studio in Chennai led
-              by Selvakumar S. Working lean from home with zero agency overhead, we launch luxury
-              business websites, WhatsApp booking flows, and custom Admin CRMs in days—not months.
+              Selva Web Studio builds high-converting web &amp; CRM systems for founders and
+              growing brands worldwide. Led directly by Selvakumar S in Chennai, we combine luxury
+              craft, 48-hour first drafts, and transparent, direct-founder pricing.
             </p>
 
             <div className="hero-ctas">

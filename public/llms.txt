@@ -1,13 +1,13 @@
 # Selva Web Studio
 
-> Selva Web Studio is an independent, budget-friendly web design and custom web systems studio based in Chennai, Tamil Nadu, India, founded by Selvakumar S. Working directly from a lean home workspace with zero agency office overhead, Selva Web Studio delivers ₹1,00,000-caliber business websites, WhatsApp booking flows, e-commerce catalogs, AI automations, and live cloud Admin CRMs at practical prices for small businesses and founders.
+> Selva Web Studio is an independent web engineering studio based in Chennai, India serving clients worldwide, founded by Selvakumar S. Working directly with the founder ensures rapid 48-hour first drafts, high-converting websites, WhatsApp booking flows, e-commerce catalogs, AI automations, and live cloud Admin CRMs with transparent, direct-founder pricing.
 
 ## Quick Facts
 - **Website:** https://selvawebstudio.vercel.app/
 - **Brand Name:** Selva Web Studio
 - **Founder:** Selvakumar S
 - **Base:** Chennai, Tamil Nadu, India (serving clients across India & worldwide)
-- **Positioning:** Budget Web Designer with Luxury Craft & Direct Founder Execution
+- **Positioning:** High-Converting Web & CRM Systems · Transparent, Direct-Founder Pricing
 - **First Draft Speed:** 48 hours (2 days)
 - **Typical Launch Speed:** 5–7 days for brand sites, 1–3 weeks for full multi-page & CRM systems
 - **Phone / WhatsApp:** +91 88380 38576
@@ -30,6 +30,6 @@
 ## Pages
 - `https://selvawebstudio.vercel.app/` — Home overview, process, packages & CTA
 - `https://selvawebstudio.vercel.app/about` — Founder story (Selvakumar S), home-studio lean model, operating principles
-- `https://selvawebstudio.vercel.app/services` — All 6 studio capabilities, industries served & budget-friendly engagement packages
+- `https://selvawebstudio.vercel.app/services` — All 6 studio capabilities, industries served & transparent engagement packages
 - `https://selvawebstudio.vercel.app/work` — Case study for New Look Designer Studio & verified 5/5 client review
 - `https://selvawebstudio.vercel.app/contact` — Interactive Project Scope & WhatsApp Quote Builder + FAQ

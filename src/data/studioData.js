@@ -21,11 +21,11 @@ export const STUDIO_DATA = {
   about: {
     eyebrow: "About Selvakumar S · Independent Home Studio",
     headline: "Built from home with zero office overhead—and ₹1L+ website craft.",
-    lead: "Selva Web Studio is run independently by Selvakumar S from his home desk in Chennai. Because we have zero expensive office rent or agency middlemen, local businesses and founders get high-converting, luxury-grade websites at genuine budget-friendly pricing.",
+    lead: "Selva Web Studio is led independently by Selvakumar S in Chennai for founders and business owners worldwide. Working directly with the engineer building your product delivers reliable, rapid launches and transparent, direct-founder pricing.",
     storyParagraphs: [
-      "Most business owners face a tough choice online: either hire a cheap freelancer who disappears after uploading a broken template, or pay a big agency ₹1,00,000+ mostly to cover their fancy office rent and account managers.",
-      "I work independently from home in Chennai—handling every step directly with you, from our first 20-minute WhatsApp call to UI design, full-stack React & Admin CRM engineering, and live cloud launch. With zero office overhead, 100% of your budget goes straight into quality and speed.",
-      "Within 48 hours of starting, you see a real interactive first look of your website—proven by our 1-week launch and verified 5/5 client review from New Look Designer Studio."
+      "Most founders and business owners face a frustrating trade-off online: either hire an unreliable freelancer who misses deadlines and ships broken templates, or pay a bloated agency where slow account-manager handoffs stretch a two-week build into months.",
+      "I work independently from my home workspace in Chennai—handling every stage directly with you, from strategy and UI craft to full-stack React & Admin CRM engineering and live cloud launch. 100% of your investment goes straight into speed, reliability, and conversion.",
+      "Within 48 hours of kickoff, you see a real interactive first look of your website—proven by our 1-week launch and verified 5/5 client review from New Look Designer Studio."
     ],
     founderStats: [
       { value: "2 Days", label: "First Interactive Draft" },
@@ -323,8 +323,8 @@ export const STUDIO_DATA = {
 
   faqs: [
     {
-      q: "Why is Selva Web Studio a great budget web designer for small businesses?",
-      a: "I work independently from home in Chennai without expensive office rent, sales teams, or agency middlemen. That lean setup lets you get luxury-grade design, fast React performance, and custom WhatsApp or Admin CRM features on a practical small-business budget."
+      q: "Why do founders and business owners choose Selva Web Studio?",
+      a: "You work directly with founder Selvakumar S without agency layers or slow handoffs—giving you reliable 48-hour first drafts, high-converting web & CRM systems, fast React performance, and transparent, direct-founder pricing."
     },
     {
       q: "Who will actually design and build my website?",

@@ -5,9 +5,9 @@ import { usePageSeo } from "../hooks/usePageSeo";
 
 export default function ContactPage({ scope, setScope, onNotify }) {
   usePageSeo({
-    title: "Get a Budget Website Quote | Contact Selva Web Studio",
+    title: "Request a Project Quote | Contact Selva Web Studio",
     description:
-      "Request a custom project quote from Selva Web Studio in Chennai. Use our interactive scope builder to send your brief directly via WhatsApp (+91 88380 38576) or Email.",
+      "Request transparent, direct-founder pricing from Selva Web Studio. Use our interactive scope builder to send your project brief directly via WhatsApp (+91 88380 38576) or Email.",
     path: "/contact"
   });
 
@@ -18,7 +18,7 @@ export default function ContactPage({ scope, setScope, onNotify }) {
         titlePrefix="Get your custom"
         titleAccent="project brief"
         titleSuffix="& quote."
-        lead="Select what you’re building below and send your structured brief directly to Selvakumar S on WhatsApp or Email—expect a clear, budget-friendly plan within 24 hours."
+        lead="Select what you’re building below and send your structured brief directly to Selvakumar S on WhatsApp or Email—expect transparent, direct-founder pricing within 24 hours."
         image="/contact-hero.jpg"
         imageAlt="Selva Web Studio concierge consultation and bespoke project kickoff"
         badge="48-Hour First Draft Guarantee"

@@ -10,9 +10,9 @@ export default function AboutPage() {
   const { about, brand } = STUDIO_DATA;
 
   usePageSeo({
-    title: "About Selvakumar S | Selva Web Studio — Independent Budget Web Designer",
+    title: "About Selvakumar S | Selva Web Studio — High-Converting Web & CRM Systems",
     description:
-      "Meet Selvakumar S, the Chennai-based independent web designer behind Selva Web Studio. Working lean from home with zero office overhead to deliver luxury websites on a smart budget.",
+      "Meet Selvakumar S, founder of Selva Web Studio. Independent full-stack web & CRM engineer delivering reliable 48-hour drafts, rapid launches, and transparent, direct-founder pricing.",
     path: "/about"
   });
 

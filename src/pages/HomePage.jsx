@@ -5,9 +5,9 @@ import { usePageSeo } from "../hooks/usePageSeo";
 
 export default function HomePage({ onSelectPackage }) {
   usePageSeo({
-    title: "Selva Web Studio | Budget Web Designer & Custom Websites in Chennai, India",
+    title: "Selva Web Studio | High-Converting Web & CRM Systems — Chennai & Global",
     description:
-      "Selva Web Studio by Selvakumar S is a budget-friendly web designer in Chennai delivering luxury business websites, WhatsApp booking flows, e-commerce catalogs, and live Admin CRMs in days.",
+      "Selva Web Studio by Selvakumar S builds high-converting web & CRM systems, luxury brand websites, and WhatsApp booking flows with 48-hour first drafts and transparent, direct-founder pricing.",
     path: "/"
   });
   return (
