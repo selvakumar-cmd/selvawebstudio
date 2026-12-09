@@ -4,7 +4,7 @@ import Services from "../components/Services.jsx";
 import { Industries, Packages } from "../components/StudioSections.jsx";
 import { usePageSeo } from "../hooks/usePageSeo";
 
-export default function ServicesPage({ onSelectPackage, currency, onChangeCurrency }) {
+export default function ServicesPage({ onSelectPackage }) {
   usePageSeo({
     title: "High-Converting Web & CRM Services | Selva Web Studio",
     description:
@@ -27,12 +27,7 @@ export default function ServicesPage({ onSelectPackage, currency, onChangeCurren
 
       <Services sectionNum="01" />
       <Industries sectionNum="02" />
-      <Packages
-        onSelectPackage={onSelectPackage}
-        sectionNum="03"
-        currency={currency}
-        onChangeCurrency={onChangeCurrency}
-      />
+      <Packages onSelectPackage={onSelectPackage} sectionNum="03" />
       <CtaBanner />
     </>
   );

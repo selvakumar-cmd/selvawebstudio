@@ -315,8 +315,6 @@ export const STUDIO_DATA = {
       name: "Starter Brand Website",
       badge: "Fast Launch",
       timeline: "5–7 Days",
-      priceINR: "₹12,000",
-      priceUSD: "$399",
       idealFor: "Consultants, local businesses & service providers",
       projectType: "Business Website",
       summary:
@@ -336,8 +334,6 @@ export const STUDIO_DATA = {
       badge: "Most Popular",
       featured: true,
       timeline: "1–3 Weeks",
-      priceINR: "₹28,000",
-      priceUSD: "$899",
       idealFor: "Boutiques, clinics, showrooms & established brands",
       projectType: "E-Commerce / Booking Site",
       summary:
@@ -356,8 +352,6 @@ export const STUDIO_DATA = {
       name: "Custom Web App & CRM",
       badge: "Full-Stack",
       timeline: "Custom Scope",
-      priceINR: "₹55,000",
-      priceUSD: "$1,699",
       idealFor: "Growing studios & businesses needing an internal Admin panel",
       projectType: "Website + Admin CRM",
       summary:

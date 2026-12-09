@@ -3,13 +3,7 @@ import PageHero from "../components/PageHero.jsx";
 import QuoteBuilder from "../components/QuoteBuilder.jsx";
 import { usePageSeo } from "../hooks/usePageSeo";
 
-export default function ContactPage({
-  scope,
-  setScope,
-  onNotify,
-  currency,
-  onChangeCurrency
-}) {
+export default function ContactPage({ scope, setScope, onNotify }) {
   usePageSeo({
     title: "Request a Project Quote | Contact Selva Web Studio",
     description:
@@ -30,14 +24,7 @@ export default function ContactPage({
         badge="48-Hour First Draft Guarantee"
       />
 
-      <QuoteBuilder
-        scope={scope}
-        setScope={setScope}
-        onNotify={onNotify}
-        sectionNum="01"
-        currency={currency}
-        onChangeCurrency={onChangeCurrency}
-      />
+      <QuoteBuilder scope={scope} setScope={setScope} onNotify={onNotify} sectionNum="01" />
       <Faq sectionNum="02" />
     </>
   );
