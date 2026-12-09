@@ -305,6 +305,28 @@ export default function QuoteBuilder({ scope, setScope, onNotify, sectionNum = "
                 Open <ArrowUpRight size={14} />
               </a>
             </div>
+
+            <div className="contact-item">
+              <div>
+                <span className="contact-item-label">Studio Instagram</span>
+                <a
+                  href={brand.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-item-val"
+                >
+                  {brand.instagramHandle}
+                </a>
+              </div>
+              <a
+                href={brand.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn--ghost btn--sm"
+              >
+                Follow <ArrowUpRight size={14} />
+              </a>
+            </div>
           </aside>
         </div>
       </div>

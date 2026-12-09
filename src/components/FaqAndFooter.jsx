@@ -71,6 +71,9 @@ export function Footer() {
           <a href={brand.linkedin} target="_blank" rel="noopener noreferrer">
             LinkedIn
           </a>
+          <a href={brand.instagram} target="_blank" rel="noopener noreferrer">
+            Instagram
+          </a>
         </div>
         <div>© {new Date().getFullYear()} {brand.name}. All rights reserved.</div>
       </div>
