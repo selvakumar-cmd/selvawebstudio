@@ -8,7 +8,7 @@ export default function WorkPage({ onSelectSimilar }) {
   usePageSeo({
     title: "Client Work & 5/5 Verified Review | Selva Web Studio",
     description:
-      "See how Selva Web Studio launched the 7-page New Look Designer Studio website, 404+ gallery archive, and live Admin CRM in one week with a verified 5/5 client rating.",
+      "Explore Selva Web Studio’s live client launches: New Look Designer Studio (Chennai couture + Supabase CRM) and ChikaraTech (India, Malaysia & Japan EdTech + Enterprise IT platform).",
     path: "/work"
   });
 
@@ -18,10 +18,10 @@ export default function WorkPage({ onSelectSimilar }) {
         eyebrow="Client Case Studies & Reviews"
         titlePrefix="Real launches engineered for"
         titleAccent="lasting trust."
-        lead="Explore our flagship client launch—built from first look in 2 days to full production launch in one week, backed by a verified 5/5 client review."
+        lead="Explore our live client platforms—including New Look Designer Studio (7-page couture + Supabase CRM) and ChikaraTech (cross-border Japanese school & enterprise IT hub)."
         image="/work-hero.jpg"
         imageAlt="Luxury dark and gold multi-device client showcase by Selva Web Studio"
-        badge="5.0 ★ Verified Client Launch"
+        badge="2 Live Flagship Launches · 5.0 ★"
       />
 
       <ClientShowcase onSelectSimilar={onSelectSimilar} showNextBanner={true} sectionNum="01" />

@@ -50,7 +50,7 @@ export default function Hero() {
                 Chat on WhatsApp
               </a>
               <Link to="/work" className="btn btn--ghost">
-                See Client Launch &amp; Review
+                See Client Launches &amp; Review
               </Link>
             </div>
 

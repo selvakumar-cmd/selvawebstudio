@@ -4,17 +4,119 @@ import { Link } from "react-router-dom";
 import { STUDIO_DATA } from "../data/studioData";
 import ReviewSpotlight from "./ReviewSpotlight";
 
+function CaseStudyCard({ project, onSelectSimilar }) {
+  const [activeTabId, setActiveTabId] = useState(project.tabs[0].id);
+  const activeTab = project.tabs.find((t) => t.id === activeTabId) || project.tabs[0];
+  const domainLabel = project.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
+
+  return (
+    <article className="case-card">
+      <div className="case-split">
+        <div className="case-left">
+          <div>
+            <span className="case-badge">{project.badge}</span>
+            <h3 className="case-title">{project.title}</h3>
+            <p className="case-industry">{project.industry}</p>
+          </div>
+
+          <p className="case-summary">{project.summary}</p>
+
+          <div className="case-story-box">
+            <div className="case-tabs" role="tablist" aria-label={`${project.title} breakdown`}>
+              {project.tabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTabId === tab.id}
+                  className={`case-tab ${activeTabId === tab.id ? "is-active" : ""}`}
+                  onClick={() => setActiveTabId(tab.id)}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="case-tab-panel" role="tabpanel">
+              <h4>{activeTab.heading}</h4>
+              <p>{activeTab.body}</p>
+            </div>
+          </div>
+
+          <div className="case-actions">
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn--primary btn--sm"
+            >
+              Visit Live Client Site <ArrowUpRight size={16} />
+            </a>
+            <button
+              type="button"
+              className="btn btn--secondary btn--sm"
+              onClick={() => onSelectSimilar(project.title)}
+            >
+              Build Similar for My Business
+            </button>
+          </div>
+        </div>
+
+        <div className="case-right">
+          {project.previewImage && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="case-preview-frame"
+              aria-label={`Open live preview of ${project.title}`}
+            >
+              <div className="case-preview-bar">
+                <span className="preview-dots" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span className="preview-url">{domainLabel}</span>
+                <ArrowUpRight size={13} />
+              </div>
+              <img
+                src={project.previewImage}
+                alt={`${project.title} live website preview`}
+                className="case-preview-img"
+              />
+            </a>
+          )}
+
+          <div className="case-metrics-grid">
+            {project.metrics.map((m) => (
+              <div key={m.label} className="case-metric-box">
+                <strong>{m.value}</strong>
+                <span>{m.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="case-highlights case-highlights--footer">
+        {project.highlights.map((tag) => (
+          <span key={tag} className="chip">
+            {tag}
+          </span>
+        ))}
+      </div>
+    </article>
+  );
+}
+
 export default function ClientShowcase({
   onSelectSimilar,
   showNextBanner = true,
-  sectionNum = "02"
+  sectionNum = "01"
 }) {
-  const project = STUDIO_DATA.clientProjects[0];
-  const [activeTabId, setActiveTabId] = useState(project.tabs[0].id);
-  const activeTab = project.tabs.find((t) => t.id === activeTabId) || project.tabs[0];
-
   const waSimilarHref = `https://wa.me/${STUDIO_DATA.brand.phoneRaw}?text=${encodeURIComponent(
-    "Hi Selvakumar, I saw the New Look Designer Studio launch on Selva Web Studio and want to build a website for my business."
+    "Hi Selvakumar, I saw your client launches on Selva Web Studio and want to build a website for my business."
   )}`;
 
   return (
@@ -22,7 +124,7 @@ export default function ClientShowcase({
       <div className="container">
         <div className="section-header section-header--split">
           <div>
-            <span className="eyebrow">{sectionNum} / Featured Client Launch</span>
+            <span className="eyebrow">{sectionNum} / Featured Client Launches</span>
             <h2 className="section-title">
               Real client work, built for{" "}
               <span className="serif-italic">real business growth.</span>
@@ -34,103 +136,15 @@ export default function ClientShowcase({
           </p>
         </div>
 
-        <article className="case-card">
-          <div className="case-split">
-            <div className="case-left">
-              <div>
-                <span className="case-badge">{project.badge}</span>
-                <h3 className="case-title">{project.title}</h3>
-                <p className="case-industry">{project.industry}</p>
-              </div>
-
-              <p className="case-summary">{project.summary}</p>
-
-              <div className="case-story-box">
-                <div className="case-tabs" role="tablist" aria-label="Case study breakdown">
-                  {project.tabs.map((tab) => (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={activeTabId === tab.id}
-                      className={`case-tab ${activeTabId === tab.id ? "is-active" : ""}`}
-                      onClick={() => setActiveTabId(tab.id)}
-                    >
-                      {tab.label}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="case-tab-panel" role="tabpanel">
-                  <h4>{activeTab.heading}</h4>
-                  <p>{activeTab.body}</p>
-                </div>
-              </div>
-
-              <div className="case-actions">
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn--primary btn--sm"
-                >
-                  Visit Live Client Site <ArrowUpRight size={16} />
-                </a>
-                <button
-                  type="button"
-                  className="btn btn--secondary btn--sm"
-                  onClick={onSelectSimilar}
-                >
-                  Build Similar for My Business
-                </button>
-              </div>
-            </div>
-
-            <div className="case-right">
-              {project.previewImage && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="case-preview-frame"
-                  aria-label={`Open live preview of ${project.title}`}
-                >
-                  <div className="case-preview-bar">
-                    <span className="preview-dots" aria-hidden="true">
-                      <i />
-                      <i />
-                      <i />
-                    </span>
-                    <span className="preview-url">new-look-designer-studio.vercel.app</span>
-                    <ArrowUpRight size={13} />
-                  </div>
-                  <img
-                    src={project.previewImage}
-                    alt={`${project.title} live website preview`}
-                    className="case-preview-img"
-                  />
-                </a>
-              )}
-
-              <div className="case-metrics-grid">
-                {project.metrics.map((m) => (
-                  <div key={m.label} className="case-metric-box">
-                    <strong>{m.value}</strong>
-                    <span>{m.label}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="case-highlights case-highlights--footer">
-            {project.highlights.map((tag) => (
-              <span key={tag} className="chip">
-                {tag}
-              </span>
-            ))}
-          </div>
-        </article>
+        <div className="case-stack">
+          {STUDIO_DATA.clientProjects.map((project) => (
+            <CaseStudyCard
+              key={project.id}
+              project={project}
+              onSelectSimilar={onSelectSimilar}
+            />
+          ))}
+        </div>
 
         <ReviewSpotlight />
 

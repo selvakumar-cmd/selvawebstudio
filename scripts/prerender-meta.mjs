@@ -34,10 +34,10 @@ const ROUTES = [
     route: "work",
     title: "Client Work & 5/5 Verified Review | Selva Web Studio",
     description:
-      "See how Selva Web Studio launched the 7-page New Look Designer Studio website, 404+ gallery archive, and live Admin CRM in one week with a verified 5/5 client rating.",
+      "Explore Selva Web Studio’s live client launches: New Look Designer Studio (Chennai couture + Supabase CRM) and ChikaraTech (India, Malaysia & Japan EdTech + Enterprise IT platform).",
     heading: "Client Work & Verified 5/5 Review — Selva Web Studio",
     summary:
-      "Flagship launch: New Look Designer Studio (Medavakkam, Chennai) — 7-page bespoke couture website and live Admin CRM launched in 1 week with a 5/5 client review."
+      "Featured launches: New Look Designer Studio (7-page couture site + live Admin CRM) and ChikaraTech (JLPT N5 Japanese School & Enterprise IT hub across India, Malaysia & Japan)."
   },
   {
     route: "contact",

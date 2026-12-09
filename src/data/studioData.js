@@ -202,6 +202,50 @@ export const STUDIO_DATA = {
         "Private Fitting & WhatsApp Booking",
         "4.9★ Google Reviews & Maps Embed"
       ]
+    },
+    {
+      id: "chikaratech",
+      badge: "International Client Launch · India, Malaysia & Japan",
+      title: "ChikaraTech",
+      industry: "Japanese Language School & Enterprise IT Division · India, Malaysia & Japan",
+      liveUrl: "https://chikaratech.vercel.app/",
+      previewImage: "/chikaratech-preview.jpg",
+      metrics: [
+        { value: "5 Pages", label: "Course, Trainer & IT Hub" },
+        { value: "4-Tab", label: "Kana & Kanji Audio Studio" },
+        { value: "2 Desks", label: "India & Malaysia WhatsApp" },
+        { value: "5 Pillars", label: "Enterprise IT & Bilingual" }
+      ],
+      summary:
+        "Built a dual-purpose cross-border platform uniting Chikara Online Japanese School (JLPT N5) and ChikaraTech’s Enterprise IT & Bilingual division—complete with interactive Japanese audio cards, a 4-month roadmap, and regional WhatsApp demo booking.",
+      tabs: [
+        {
+          id: "challenge",
+          label: "Client Challenge",
+          heading: "The Business Challenge",
+          body: "Led by Harishankar (Hari) with 18+ years in IT infrastructure and 13+ years working with Japanese clients, ChikaraTech needed a high-trust digital home that serves both JLPT N5 learners across India and Malaysia as well as enterprise teams seeking data center and Japanese bilingual IT support."
+        },
+        {
+          id: "solution",
+          label: "What We Built",
+          heading: "What Selva Web Studio Delivered",
+          body: "We crafted a 5-route bilingual platform (Home, JLPT N5 Course, About Trainer, IT & Services, Contact) pairing custom Japanese editorial artwork with an interactive Hiragana, Katakana & 100 Kanji pronunciation player, a 4-month step-by-step syllabus, and a filterable 5-pillar enterprise IT showcase."
+        },
+        {
+          id: "system",
+          label: "Conversion & Booking Engine",
+          heading: "Multi-Region WhatsApp Demo Engine",
+          body: "Engineered a dedicated 1 FREE Demo Class booking engine allowing visitors to switch seamlessly between the India Desk (IST) and Malaysia Desk (MYT), choose Online or Offline batches, and submit pre-filled WhatsApp demo requests via inline forms or the floating admissions widget."
+        }
+      ],
+      highlights: [
+        "5-Page Cross-Border Platform",
+        "Interactive Kana & Kanji Audio",
+        "4-Month JLPT N5 Roadmap",
+        "5-Pillar Enterprise IT Hub",
+        "India & Malaysia WhatsApp Desks",
+        "Custom Japanese Editorial UI"
+      ]
     }
   ],
 

@@ -22,10 +22,12 @@
 5. **KPI & Business Analytics Dashboards** — Interactive charts and live CSV/database business insights.
 6. **Site Redesign, Speed & Cloud Care** — UI modernization, Core Web Vitals optimization, domain/SSL/Vercel setup.
 
-## Verified Client Launch & Review
-- **Client:** New Look Designer Studio (Medavakkam, Chennai · Est. 1993) — https://new-look-designer-studio.vercel.app
-- **Delivered:** 7-page luxury couture brand website, 12 filterable specialties, 404+ gallery archive, WhatsApp booking flows, and live Supabase Admin CRM (`/admin`) launched in 1 week.
-- **Client Rating:** 5/5 from Co-Founder Safiullah Hussain ("first look just two days later... created a website for my business in just one week... completely satisfied and give him a 5/5").
+## Verified Client Launches & Review
+- **Client 1 — New Look Designer Studio** (Medavakkam, Chennai · Est. 1993) — https://new-look-designer-studio.vercel.app
+  - Delivered: 7-page luxury couture brand website, 12 filterable specialties, 404+ gallery archive, WhatsApp booking flows, and live Supabase Admin CRM (`/admin`) launched in 1 week.
+  - Client Rating: 5/5 from Co-Founder Safiullah Hussain ("first look just two days later... created a website for my business in just one week... completely satisfied and give him a 5/5").
+- **Client 2 — ChikaraTech (Chikara Online Japanese School & Enterprise IT Division)** (India, Malaysia & Japan) — https://chikaratech.vercel.app
+  - Delivered: 5-route cross-border platform pairing a JLPT N5 Japanese language school (interactive Hiragana/Katakana/Kanji pronunciation studio, 4-month roadmap) with a 5-pillar Enterprise IT & Bilingual hub and dual-desk (India IST & Malaysia MYT) WhatsApp demo booking flows.
 
 ## Pages
 - `https://selvawebstudio.vercel.app/` — Home overview, process, packages & CTA

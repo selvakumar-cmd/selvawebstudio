@@ -61,14 +61,18 @@ export default function App() {
     notify(`Selected: ${pkg.name}`);
   };
 
-  const handleSelectSimilar = () => {
+  const handleSelectSimilar = (projectTitle) => {
     setScope((prev) => ({
       ...prev,
       packageName: "Business Growth Suite",
       projectType: "E-Commerce / Booking Site"
     }));
     navigate("/contact");
-    notify("Pre-selected Growth Suite in Scope Builder");
+    notify(
+      projectTitle
+        ? `Pre-selected Growth Suite (inspired by ${projectTitle})`
+        : "Pre-selected Growth Suite in Scope Builder"
+    );
   };
 
   return (
