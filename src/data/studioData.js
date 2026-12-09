@@ -10,8 +10,8 @@ export const STUDIO_DATA = {
     phoneDisplay: "+91 88380 38576",
     phoneRaw: "918838038576",
     linkedin: "https://www.linkedin.com/in/contact-selvakumar",
-    instagram: "https://www.instagram.com/selvawebstudio.in/",
-    instagramHandle: "@selvawebstudio.in",
+    instagram: "https://www.instagram.com/selvaweb.studio/",
+    instagramHandle: "@selvaweb.studio",
     timeZones: "IST · MYT · GST · GMT · EST",
     payments: "UPI, Bank Transfer, Wise, Payoneer & Cards"
   },
