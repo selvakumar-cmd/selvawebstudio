@@ -19,7 +19,14 @@ const PACKAGE_OPTIONS = [
 
 const TIMELINES = ["Urgent (1–2 Weeks)", "Standard (2–4 Weeks)", "Flexible"];
 
-export default function QuoteBuilder({ scope, setScope, onNotify, sectionNum = "01" }) {
+export default function QuoteBuilder({
+  scope,
+  setScope,
+  onNotify,
+  sectionNum = "01",
+  currency = "USD",
+  onChangeCurrency
+}) {
   const [form, setForm] = useState({
     clientName: "",
     businessName: "",
@@ -28,7 +35,13 @@ export default function QuoteBuilder({ scope, setScope, onNotify, sectionNum = "
     projectNotes: ""
   });
 
-  const { brand } = STUDIO_DATA;
+  const { brand, packages } = STUDIO_DATA;
+  const selectedPkg = packages.find((p) => p.name === scope.packageName);
+  const startingEstimate = selectedPkg
+    ? currency === "INR"
+      ? selectedPkg.priceINR
+      : selectedPkg.priceUSD
+    : "";
 
   const briefText = [
     "Hi Selvakumar (Selva Web Studio),",
@@ -39,7 +52,7 @@ export default function QuoteBuilder({ scope, setScope, onNotify, sectionNum = "
     `• Location: ${form.clientCity.trim() || "Not specified"}`,
     `• Phone: ${form.clientPhone.trim() || "Not provided"}`,
     `• Need: ${scope.projectType}`,
-    `• Package: ${scope.packageName}`,
+    `• Package: ${scope.packageName}${startingEstimate ? ` (Starting at ${startingEstimate})` : ""}`,
     `• Timeline: ${scope.timeline}`,
     `• Notes: ${form.projectNotes.trim() || "Looking for a quote and timeline."}`
   ].join("\n");
@@ -115,7 +128,27 @@ export default function QuoteBuilder({ scope, setScope, onNotify, sectionNum = "
             </div>
 
             <div className="field">
-              <label>2. Preferred Package</label>
+              <div className="field-label-row">
+                <label>2. Preferred Package</label>
+                {onChangeCurrency && (
+                  <div className="currency-switch currency-switch--sm" role="group" aria-label="Currency">
+                    <button
+                      type="button"
+                      className={`currency-btn ${currency === "USD" ? "is-active" : ""}`}
+                      onClick={() => onChangeCurrency("USD")}
+                    >
+                      USD
+                    </button>
+                    <button
+                      type="button"
+                      className={`currency-btn ${currency === "INR" ? "is-active" : ""}`}
+                      onClick={() => onChangeCurrency("INR")}
+                    >
+                      INR
+                    </button>
+                  </div>
+                )}
+              </div>
               <div className="pill-selector">
                 {PACKAGE_OPTIONS.map((pkg) => (
                   <button
@@ -271,8 +304,16 @@ export default function QuoteBuilder({ scope, setScope, onNotify, sectionNum = "
 
             <div className="contact-item">
               <div>
-                <span className="contact-item-label">Studio Base</span>
+                <span className="contact-item-label">Studio Base &amp; Time Zones</span>
                 <span className="contact-item-val">{brand.location}</span>
+                <span className="contact-item-sub">{brand.timeZones}</span>
+              </div>
+            </div>
+
+            <div className="contact-item">
+              <div>
+                <span className="contact-item-label">Global Payments Accepted</span>
+                <span className="contact-item-sub">{brand.payments}</span>
               </div>
             </div>
 

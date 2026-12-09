@@ -3,7 +3,7 @@ import Hero from "../components/Hero.jsx";
 import { Packages, Process } from "../components/StudioSections.jsx";
 import { usePageSeo } from "../hooks/usePageSeo";
 
-export default function HomePage({ onSelectPackage }) {
+export default function HomePage({ onSelectPackage, currency, onChangeCurrency }) {
   usePageSeo({
     title: "Selva Web Studio | High-Converting Web & CRM Systems — Chennai & Global",
     description:
@@ -14,7 +14,12 @@ export default function HomePage({ onSelectPackage }) {
     <>
       <Hero />
       <Process sectionNum="01" />
-      <Packages onSelectPackage={onSelectPackage} sectionNum="02" />
+      <Packages
+        onSelectPackage={onSelectPackage}
+        sectionNum="02"
+        currency={currency}
+        onChangeCurrency={onChangeCurrency}
+      />
       <CtaBanner />
     </>
   );
