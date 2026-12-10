@@ -1,3 +1,4 @@
+import { AnimatePresence, motion } from "framer-motion";
 import { MessageCircle } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -32,7 +33,20 @@ export function Faq({ sectionNum = "02" }) {
                     +
                   </span>
                 </button>
-                {isOpen && <div className="faq-answer">{item.a}</div>}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      className="faq-answer"
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                      style={{ overflow: "hidden" }}
+                    >
+                      {item.a}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}

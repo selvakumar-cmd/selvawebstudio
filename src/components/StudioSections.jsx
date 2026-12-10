@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
 import { STUDIO_DATA } from "../data/studioData";
+import { Reveal, TiltCard } from "./MotionPrimitives.jsx";
 
 export function Industries({ sectionNum = "02" }) {
   return (
@@ -74,36 +75,37 @@ export function Packages({ onSelectPackage, sectionNum = "04" }) {
         </div>
 
         <div className="packages-grid">
-          {STUDIO_DATA.packages.map((pkg) => (
-            <article
-              key={pkg.id}
-              className={`package-card ${pkg.featured ? "package-card--featured" : ""}`}
-            >
-              <div className="package-intro">
-                <div className="package-top">
-                  <span className="package-badge">{pkg.badge}</span>
-                  <span className="package-timeline">{pkg.timeline}</span>
-                </div>
-                <h3 className="package-name">{pkg.name}</h3>
-                <p className="package-ideal">Best for: {pkg.idealFor}</p>
-                <p className="package-summary">{pkg.summary}</p>
-              </div>
-              <ul className="package-features">
-                {pkg.features.map((feat) => (
-                  <li key={feat}>
-                    <Check size={15} className="pkg-check" aria-hidden="true" />
-                    <span>{feat}</span>
-                  </li>
-                ))}
-              </ul>
-              <button
-                type="button"
-                className={`btn ${pkg.featured ? "btn--primary" : "btn--secondary"} btn--block`}
-                onClick={() => onSelectPackage(pkg)}
+          {STUDIO_DATA.packages.map((pkg, idx) => (
+            <Reveal key={pkg.id} delay={idx * 0.06}>
+              <TiltCard
+                className={`package-card ${pkg.featured ? "package-card--featured" : ""}`}
               >
-                {pkg.ctaText}
-              </button>
-            </article>
+                <div className="package-intro">
+                  <div className="package-top">
+                    <span className="package-badge">{pkg.badge}</span>
+                    <span className="package-timeline">{pkg.timeline}</span>
+                  </div>
+                  <h3 className="package-name">{pkg.name}</h3>
+                  <p className="package-ideal">Best for: {pkg.idealFor}</p>
+                  <p className="package-summary">{pkg.summary}</p>
+                </div>
+                <ul className="package-features">
+                  {pkg.features.map((feat) => (
+                    <li key={feat}>
+                      <Check size={15} className="pkg-check" aria-hidden="true" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+                <button
+                  type="button"
+                  className={`btn ${pkg.featured ? "btn--primary" : "btn--secondary"} btn--block`}
+                  onClick={() => onSelectPackage(pkg)}
+                >
+                  {pkg.ctaText}
+                </button>
+              </TiltCard>
+            </Reveal>
           ))}
         </div>
       </div>

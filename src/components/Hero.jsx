@@ -1,5 +1,8 @@
+import gsap from "gsap";
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { STUDIO_DATA } from "../data/studioData";
+import { HeroAuroraCanvas, MagneticButton } from "./MotionPrimitives.jsx";
 
 const TICKER_ITEMS = [
   "Business & Brand Websites",
@@ -12,16 +15,36 @@ const TICKER_ITEMS = [
 
 export default function Hero() {
   const { brand, heroMetrics } = STUDIO_DATA;
+  const heroRef = useRef(null);
   const waHref = `https://wa.me/${brand.phoneRaw}?text=${encodeURIComponent(
     "Hi Selvakumar, I visited Selva Web Studio and would like to discuss a website for my business."
   )}`;
 
+  useEffect(() => {
+    if (!heroRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from(".hero-stagger", {
+        opacity: 0,
+        y: 18,
+        duration: 0.65,
+        stagger: 0.08,
+        ease: "power3.out",
+        clearProps: "transform"
+      });
+    }, heroRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <>
-      <section className="hero">
+      <section ref={heroRef} className="hero">
+        <HeroAuroraCanvas />
         <div className="container hero-grid">
           <div>
-            <div className="status-pill">
+            <div className="status-pill hero-stagger">
               <span className="status-dot" aria-hidden="true" />
               <span>Accepting New Client Projects · Chennai &amp; Remote Worldwide</span>
             </div>
@@ -37,10 +60,12 @@ export default function Hero() {
               craft, 48-hour first drafts, and transparent, direct-founder pricing.
             </p>
 
-            <div className="hero-ctas">
-              <Link to="/contact" className="btn btn--primary">
-                Get a Free Project Quote
-              </Link>
+            <div className="hero-ctas hero-stagger">
+              <MagneticButton>
+                <Link to="/contact" className="btn btn--primary">
+                  Get a Free Project Quote
+                </Link>
+              </MagneticButton>
               <a
                 href={waHref}
                 target="_blank"

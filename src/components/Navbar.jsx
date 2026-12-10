@@ -1,6 +1,8 @@
+import { AnimatePresence, motion } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import { MagneticButton } from "./MotionPrimitives.jsx";
 
 const NAV_ITEMS = [
   { label: "Home", to: "/" },
@@ -12,11 +14,19 @@ const NAV_ITEMS = [
 
 export default function Navbar({ theme, onToggleTheme }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
 
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -28,7 +38,7 @@ export default function Navbar({ theme, onToggleTheme }) {
   }, [mobileOpen]);
 
   return (
-    <header className="site-header">
+    <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
       <div className="container nav-inner">
         <Link
           to="/"
@@ -69,9 +79,11 @@ export default function Navbar({ theme, onToggleTheme }) {
             {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
           </button>
 
-          <Link to="/contact" className="btn btn--primary btn--sm">
-            Start a Project
-          </Link>
+          <MagneticButton>
+            <Link to="/contact" className="btn btn--primary btn--sm">
+              Start a Project
+            </Link>
+          </MagneticButton>
 
           <button
             type="button"
@@ -85,28 +97,37 @@ export default function Navbar({ theme, onToggleTheme }) {
         </div>
       </div>
 
-      {mobileOpen && (
-        <div className="mobile-drawer is-open" aria-label="Mobile Navigation">
-          {NAV_ITEMS.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === "/"}
-              className={({ isActive }) => (isActive ? "is-active" : "")}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            className="mobile-drawer is-open"
+            aria-label="Mobile Navigation"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+          >
+            {NAV_ITEMS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === "/"}
+                className={({ isActive }) => (isActive ? "is-active" : "")}
+                onClick={() => setMobileOpen(false)}
+              >
+                {item.label}
+              </NavLink>
+            ))}
+            <Link
+              to="/contact"
+              className="btn btn--primary btn--block"
               onClick={() => setMobileOpen(false)}
             >
-              {item.label}
-            </NavLink>
-          ))}
-          <Link
-            to="/contact"
-            className="btn btn--primary btn--block"
-            onClick={() => setMobileOpen(false)}
-          >
-            Start a Project
-          </Link>
-        </div>
-      )}
+              Start a Project
+            </Link>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
