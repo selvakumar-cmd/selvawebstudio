@@ -2,7 +2,7 @@ import gsap from "gsap";
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { STUDIO_DATA } from "../data/studioData";
-import { HeroAuroraCanvas, MagneticButton } from "./MotionPrimitives.jsx";
+import { CountUpMetric, HeroAuroraCanvas, MagneticButton } from "./MotionPrimitives.jsx";
 
 const TICKER_ITEMS = [
   "Business & Brand Websites",
@@ -82,7 +82,7 @@ export default function Hero() {
             <div className="hero-metrics">
               {heroMetrics.map((metric) => (
                 <div key={metric.label}>
-                  <span className="hero-metric-val">{metric.value}</span>
+                  <CountUpMetric value={metric.value} className="hero-metric-val" />
                   <span className="hero-metric-label">{metric.label}</span>
                 </div>
               ))}

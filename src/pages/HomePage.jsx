@@ -1,6 +1,8 @@
 import CtaBanner from "../components/CtaBanner.jsx";
 import Hero from "../components/Hero.jsx";
+import { OrbitMetricsSection } from "../components/MotionPrimitives.jsx";
 import { Packages, Process } from "../components/StudioSections.jsx";
+import { STUDIO_DATA } from "../data/studioData";
 import { usePageSeo } from "../hooks/usePageSeo";
 
 export default function HomePage({ onSelectPackage }) {
@@ -13,6 +15,7 @@ export default function HomePage({ onSelectPackage }) {
   return (
     <>
       <Hero />
+      <OrbitMetricsSection items={STUDIO_DATA.heroMetrics} />
       <Process sectionNum="01" />
       <Packages onSelectPackage={onSelectPackage} sectionNum="02" />
       <CtaBanner />

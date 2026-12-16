@@ -2165,3 +2165,231 @@ body::after {
     transition: none !important;
   }
 }
+
+/* =========================================================
+   Eurouplift-Inspired Scroll & Kinetic Motion Upgrades
+   ========================================================= */
+
+/* Kinetic word-by-word masked reveal */
+.kinetic-text {
+  display: inline;
+}
+
+.kinetic-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.kinetic-word-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Rotating circular studio stamp */
+.rotating-stamp {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rotating-stamp-svg {
+  width: 100%;
+  height: 100%;
+  animation: selva-stamp-spin 18s linear infinite;
+}
+
+.rotating-stamp-text {
+  fill: var(--accent, #e5a93c);
+  font-size: 9.2px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.rotating-stamp-core {
+  position: absolute;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text);
+}
+
+@keyframes selva-stamp-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Scroll-scrubbed 3D Orbit section */
+.orbit-section {
+  position: relative;
+  padding: 4.5rem 0 5.5rem;
+  overflow: hidden;
+}
+
+.orbit-stage {
+  position: relative;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbit-glow {
+  position: absolute;
+  width: 480px;
+  height: 240px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(229, 169, 60, 0.14) 0%, rgba(229, 169, 60, 0) 70%);
+  pointer-events: none;
+}
+
+.orbit-rings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.orbit-center-hub {
+  position: relative;
+  z-index: 15;
+  text-align: center;
+  max-width: 460px;
+  padding: 1rem;
+}
+
+.orbit-hub-title {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0 0 0.75rem;
+}
+
+.orbit-hub-pill {
+  display: inline-block;
+  padding: 0.08em 0.42em;
+  border-radius: 999px;
+  background: var(--accent, #e5a93c);
+  color: #08080a;
+  font-style: italic;
+}
+
+.orbit-hub-sub {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin: 0 auto 1.25rem;
+  max-width: 380px;
+}
+
+.orbit-hub-cta {
+  padding: 0.65rem 1.4rem;
+  font-size: 0.88rem;
+}
+
+.orbit-cards {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.orbit-node {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 170px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: auto;
+  will-change: transform, opacity, filter;
+}
+
+.orbit-node-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 999px;
+  background: #0d0d12;
+  border: 1.5px solid rgba(229, 169, 60, 0.55);
+  box-shadow: 0 0 28px rgba(229, 169, 60, 0.28), inset 0 0 14px rgba(229, 169, 60, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.65rem;
+}
+
+.orbit-node-logo {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.orbit-card-value {
+  display: block;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.1;
+  margin-bottom: 0.2rem;
+}
+
+.orbit-card-label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+@media (max-width: 959px) {
+  .orbit-section {
+    padding: 2.5rem 0 3rem;
+  }
+  .orbit-stage {
+    min-height: auto;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+  .orbit-rings {
+    display: none;
+  }
+  .orbit-cards {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+    width: 100%;
+  }
+  .orbit-node {
+    position: static;
+    width: 100%;
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+}
+
+/* Staggered editorial card offset on desktop */
+@media (min-width: 960px) {
+  .packages-grid > *:nth-child(2n) {
+    transform: translateY(1.35rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rotating-stamp-svg {
+    animation: none;
+  }
+}

@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
 import { STUDIO_DATA } from "../data/studioData";
-import { Reveal, TiltCard } from "./MotionPrimitives.jsx";
+import { KineticText, Reveal, TiltCard } from "./MotionPrimitives.jsx";
 
 export function Industries({ sectionNum = "02" }) {
   return (
@@ -34,8 +34,9 @@ export function Process({ sectionNum = "03" }) {
         <div className="section-header">
           <span className="eyebrow">{sectionNum} / How We Work</span>
           <h2 className="section-title">
-            From first call to <span className="serif-italic">live launch</span> in four clear
-            steps.
+            <KineticText text="From first call to" />{" "}
+            <span className="serif-italic">live launch</span>{" "}
+            <KineticText text="in four clear steps." />
           </h2>
         </div>
 
@@ -64,7 +65,7 @@ export function Packages({ onSelectPackage, sectionNum = "04" }) {
           <div>
             <span className="eyebrow">{sectionNum} / Engagement Packages</span>
             <h2 className="section-title">
-              Clear scopes built around your{" "}
+              <KineticText text="Clear scopes built around your" />{" "}
               <span className="serif-italic">growth stage.</span>
             </h2>
           </div>

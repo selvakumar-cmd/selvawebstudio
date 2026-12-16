@@ -296,3 +296,232 @@ export function HeroAuroraCanvas() {
 
   return <canvas ref={canvasRef} className="hero-aurora-canvas" aria-hidden="true" />;
 }
+
+/**
+ * Kinetic word-by-word masked reveal (eurouplift.com style).
+ * Splits plain text into masked word spans and animates them upward on scroll.
+ */
+export function KineticText({ text, className = "", as: Tag = "span" }) {
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const words = el.querySelectorAll(".kinetic-word-inner");
+    if (!words.length) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        words,
+        { yPercent: 115, opacity: 0 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: 0.72,
+          stagger: 0.045,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 88%",
+            once: true
+          }
+        }
+      );
+    }, el);
+
+    return () => ctx.revert();
+  }, [text]);
+
+  const words = String(text).split(" ");
+  return (
+    <Tag ref={containerRef} className={`kinetic-text ${className}`.trim()}>
+      {words.map((word, idx) => (
+        <span key={`${word}-${idx}`} className="kinetic-word">
+          <span className="kinetic-word-inner">{word}</span>
+          {idx < words.length - 1 ? "\u00A0" : ""}
+        </span>
+      ))}
+    </Tag>
+  );
+}
+
+/**
+ * Dynamic number count-up for metric values (e.g., "48 Hrs", "1 Week", "5.0 ★").
+ */
+export function CountUpMetric({ value, className = "" }) {
+  const spanRef = useRef(null);
+
+  useEffect(() => {
+    const el = spanRef.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const match = String(value).match(/^([^0-9]*)([0-9]+(?:\.[0-9]+)?)(.*)$/);
+    if (!match) return;
+
+    const [, prefix, numStr, suffix] = match;
+    const target = parseFloat(numStr);
+    const decimals = numStr.includes(".") ? numStr.split(".")[1].length : 0;
+    const state = { val: 0 };
+
+    const ctx = gsap.context(() => {
+      gsap.to(state, {
+        val: target,
+        duration: 1.25,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 92%",
+          once: true
+        },
+        onUpdate: () => {
+          el.textContent = `${prefix}${state.val.toFixed(decimals)}${suffix}`;
+        }
+      });
+    }, el);
+
+    return () => ctx.revert();
+  }, [value]);
+
+  return (
+    <span ref={spanRef} className={className}>
+      {value}
+    </span>
+  );
+}
+
+/**
+ * Rotating circular studio stamp (eurouplift.com style) in Champagne Gold.
+ */
+export function RotatingStamp({
+  label = "48-HR DRAFT • 1-WEEK LAUNCH • 5.0 ★ RATED • ",
+  className = ""
+}) {
+  return (
+    <div className={`rotating-stamp ${className}`.trim()} aria-hidden="true">
+      <svg viewBox="0 0 120 120" className="rotating-stamp-svg">
+        <defs>
+          <path
+            id="selva-stamp-circle"
+            d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"
+          />
+        </defs>
+        <text className="rotating-stamp-text">
+          <textPath href="#selva-stamp-circle" startOffset="0%">
+            {label}
+          </textPath>
+        </text>
+      </svg>
+      <span className="rotating-stamp-core">SWS</span>
+    </div>
+  );
+}
+
+/**
+ * Scroll-scrubbed 3D Orbit section (eurouplift.com #results style).
+ * Desktop: 4 cards orbit smoothly in 3D space as the user scrolls, with depth blur & scale.
+ * Mobile / reduced-motion: falls back cleanly to a 2-column grid.
+ */
+export function OrbitMetricsSection({ items = [] }) {
+  const sectionRef = useRef(null);
+  const cardRefs = useRef([]);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || !items.length) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const mobile = window.matchMedia("(max-width: 959px)").matches;
+    if (reduced || mobile) return;
+
+    const updateOrbit = (progress) => {
+      const count = items.length;
+      const rx = 400;
+      const ry = 185;
+
+      cardRefs.current.forEach((card, i) => {
+        if (!card) return;
+        const baseAngle = (i / count) * Math.PI * 2;
+        const angle = baseAngle + progress * Math.PI * 2;
+        const x = Math.cos(angle) * rx;
+        const y = Math.sin(angle) * ry;
+        const depth = (Math.sin(angle) + 1) / 2; // 0 (back) -> 1 (front)
+
+        const scale = 0.72 + depth * 0.34;
+        const opacity = 0.38 + depth * 0.62;
+        const blur = (1 - depth) * 2.6;
+        const zIndex = Math.round(10 + depth * 20);
+
+        card.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+        card.style.opacity = opacity.toFixed(3);
+        card.style.filter = blur > 0.2 ? `blur(${blur.toFixed(2)}px)` : "none";
+        card.style.zIndex = String(zIndex);
+      });
+    };
+
+    updateOrbit(0.15);
+
+    const ctx = gsap.context(() => {
+      ScrollTrigger.create({
+        trigger: section,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: 0.6,
+        onUpdate: (self) => updateOrbit(0.15 + self.progress * 0.85)
+      });
+    }, section);
+
+    return () => ctx.revert();
+  }, [items]);
+
+  return (
+    <section ref={sectionRef} className="orbit-section" aria-label="Studio Performance Orbit">
+      <div className="container">
+        <div className="orbit-stage">
+          <div className="orbit-glow" aria-hidden="true" />
+          <svg
+            className="orbit-rings"
+            viewBox="0 0 1000 440"
+            fill="none"
+            aria-hidden="true"
+          >
+            <ellipse cx="500" cy="220" rx="430" ry="155" stroke="rgba(229, 169, 60, 0.22)" strokeWidth="1" />
+            <ellipse cx="500" cy="220" rx="330" ry="118" transform="rotate(-8 500 220)" stroke="rgba(229, 169, 60, 0.14)" strokeWidth="1" />
+            <ellipse cx="500" cy="220" rx="220" ry="78" transform="rotate(6 500 220)" stroke="rgba(255, 255, 255, 0.08)" strokeWidth="1" />
+          </svg>
+
+          <div className="orbit-center-hub">
+            <h2 className="orbit-hub-title">
+              Let the <span className="orbit-hub-pill">results</span> speak.
+            </h2>
+            <p className="orbit-hub-sub">
+              48-hour first visual drafts, 1-week launches, and direct-founder execution.
+            </p>
+            <a href="/contact" className="btn btn--primary orbit-hub-cta">
+              Get Started
+            </a>
+          </div>
+
+          <div className="orbit-cards">
+            {items.map((item, idx) => (
+              <div
+                key={item.label}
+                ref={(el) => {
+                  cardRefs.current[idx] = el;
+                }}
+                className="orbit-node"
+              >
+                <div className="orbit-node-circle" aria-hidden="true">
+                  <img src="/logo.png" alt="" className="orbit-node-logo" />
+                </div>
+                <span className="orbit-card-value">{item.value}</span>
+                <span className="orbit-card-label">{item.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
