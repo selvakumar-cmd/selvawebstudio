@@ -27,6 +27,18 @@ const ROUTES = [
     route: "services",
     image: "https://selvawebstudio.vercel.app/services-hero.jpg",
     breadcrumbName: "Services",
+    extraSchema: {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: "Custom React Websites & Admin CRM Systems",
+      provider: {
+        "@type": "ProfessionalService",
+        name: "Selva Web Studio",
+        url: "https://selvawebstudio.vercel.app/"
+      },
+      areaServed: ["Chennai", "India", "Worldwide"],
+      serviceType: "Web Development & Custom CRM Engineering"
+    },
     title: "High-Converting Web & CRM Services | Selva Web Studio",
     description:
       "Explore high-converting business websites, e-commerce booking sites, custom Admin CRMs, AI assistants, and KPI dashboards with transparent, direct-founder pricing.",
@@ -38,6 +50,18 @@ const ROUTES = [
     route: "work",
     image: "https://selvawebstudio.vercel.app/work-hero.jpg",
     breadcrumbName: "Client Work",
+    extraSchema: {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      name: "Selva Web Studio",
+      url: "https://selvawebstudio.vercel.app/work",
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: "5.0",
+        reviewCount: "2",
+        bestRating: "5"
+      }
+    },
     title: "Client Work & 5/5 Verified Review | Selva Web Studio",
     description:
       "Explore Selva Web Studio’s live client launches: New Look Designer Studio (Chennai couture + Supabase CRM) and ChikaraTech (India, Malaysia & Japan EdTech + Enterprise IT platform).",
@@ -124,7 +148,11 @@ for (const item of ROUTES) {
             item: url
           }
         ]
-      })}</script>\n</head>`
+      })}</script>${
+        item.extraSchema
+          ? `\n<script type="application/ld+json">${JSON.stringify(item.extraSchema)}</script>`
+          : ""
+      }\n</head>`
     )
     .replace(
       /<noscript>[\s\S]*?<\/noscript>/,
