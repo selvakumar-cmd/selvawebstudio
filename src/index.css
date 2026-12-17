@@ -2393,3 +2393,83 @@ body::after {
     animation: none;
   }
 }
+
+/* =========================================================
+   Showcase 3D Glossy Orbs + Editorial Typography Section
+   ========================================================= */
+.showcase-orbs-section {
+  position: relative;
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 4.5rem 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.showcase-orbs-bg-text {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  line-height: 0.94;
+  user-select: none;
+  pointer-events: none;
+}
+
+.showcase-bg-sans {
+  display: block;
+  font-size: clamp(2.8rem, 8.5vw, 7.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: rgba(255, 255, 255, 0.16);
+}
+
+.showcase-bg-serif {
+  display: block;
+  font-family: var(--font-serif, Georgia, serif);
+  font-style: italic;
+  font-size: clamp(3rem, 9vw, 7.8rem);
+  font-weight: 400;
+  color: rgba(229, 169, 60, 0.24);
+}
+
+.showcase-orbs-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.showcase-orbs-foreground {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.showcase-orbs-title {
+  margin: 0;
+  font-size: clamp(2rem, 5.2vw, 4.2rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  text-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
+}
+
+.showcase-orbs-cta {
+  backdrop-filter: blur(10px);
+}
+
+@media (max-width: 767px) {
+  .showcase-orbs-section {
+    min-height: 340px;
+    padding: 3rem 1rem;
+  }
+}

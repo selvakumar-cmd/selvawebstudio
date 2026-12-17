@@ -1,16 +1,17 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { Footer, WhatsAppFloat } from "./components/FaqAndFooter.jsx";
 import { ScrollProgressBar } from "./components/MotionPrimitives.jsx";
 import Navbar from "./components/Navbar.jsx";
-import AboutPage from "./pages/AboutPage.jsx";
-import ContactPage from "./pages/ContactPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
-import ServicesPage from "./pages/ServicesPage.jsx";
-import WorkPage from "./pages/WorkPage.jsx";
+
+const AboutPage = lazy(() => import("./pages/AboutPage.jsx"));
+const ContactPage = lazy(() => import("./pages/ContactPage.jsx"));
+const ServicesPage = lazy(() => import("./pages/ServicesPage.jsx"));
+const WorkPage = lazy(() => import("./pages/WorkPage.jsx"));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -105,7 +106,8 @@ export default function App() {
       <ScrollToTop />
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <main id="top">
-        <Routes>
+        <Suspense fallback={null}>
+          <Routes>
           <Route
             path="/"
             element={<HomePage onSelectPackage={handleSelectPackage} />}
@@ -124,7 +126,8 @@ export default function App() {
             element={<ContactPage scope={scope} setScope={setScope} onNotify={notify} />}
           />
           <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+          </Routes>
+        </Suspense>
       </main>
       <Footer />
       <WhatsAppFloat />

@@ -525,3 +525,119 @@ export function OrbitMetricsSection({ items = [] }) {
     </section>
   );
 }
+
+/**
+ * Floating 3D glossy orbs + giant editorial typography ("SHOWCASE" overlay).
+ * Pure Canvas + CSS 3D lighting (zero heavy video files).
+ */
+export function ShowcaseOrbsSection() {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let width = 0;
+    let height = 0;
+    let rafId = 0;
+
+    const orbs = [
+      { bx: 0.42, by: 0.62, r: 0.24, sx: 0.35, sy: 0.28, px: 0.0, py: 1.2 },
+      { bx: 0.72, by: 0.24, r: 0.20, sx: 0.28, sy: 0.32, px: 2.1, py: 0.5 },
+      { bx: 0.85, by: 0.76, r: 0.17, sx: 0.32, sy: 0.24, px: 4.0, py: 2.3 },
+      { bx: 0.16, by: 0.32, r: 0.13, sx: 0.24, sy: 0.30, px: 1.4, py: 3.1 }
+    ];
+
+    const resize = () => {
+      const rect = canvas.parentElement?.getBoundingClientRect();
+      if (!rect) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    resize();
+    window.addEventListener("resize", resize);
+
+    let t = 0;
+    const draw = () => {
+      if (!reduced) t += 0.008;
+      ctx.clearRect(0, 0, width, height);
+      const baseDim = Math.min(width, height);
+
+      for (const orb of orbs) {
+        const cx = width * (orb.bx + Math.sin(t * orb.sx + orb.px) * 0.055);
+        const cy = height * (orb.by + Math.cos(t * orb.sy + orb.py) * 0.065);
+        const r = baseDim * orb.r;
+
+        // Outer ambient gold halo
+        const halo = ctx.createRadialGradient(cx, cy, r * 0.65, cx, cy, r * 1.28);
+        halo.addColorStop(0, "rgba(229, 169, 60, 0.14)");
+        halo.addColorStop(1, "rgba(229, 169, 60, 0)");
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r * 1.28, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 3D glossy obsidian + champagne gold sphere
+        const sphere = ctx.createRadialGradient(
+          cx - r * 0.32,
+          cy - r * 0.32,
+          r * 0.08,
+          cx,
+          cy,
+          r
+        );
+        sphere.addColorStop(0, "rgba(229, 169, 60, 0.55)");
+        sphere.addColorStop(0.32, "rgba(42, 34, 20, 0.88)");
+        sphere.addColorStop(0.75, "rgba(10, 10, 14, 0.96)");
+        sphere.addColorStop(1, "rgba(229, 169, 60, 0.25)");
+
+        ctx.fillStyle = sphere;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Crisp specular rim highlight
+        ctx.strokeStyle = "rgba(229, 169, 60, 0.28)";
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+      }
+
+      if (!reduced) {
+        rafId = window.requestAnimationFrame(draw);
+      }
+    };
+
+    draw();
+
+    return () => {
+      window.removeEventListener("resize", resize);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  return (
+    <section className="showcase-orbs-section" aria-label="Studio Showcase">
+      <div className="showcase-orbs-bg-text" aria-hidden="true">
+        <span className="showcase-bg-sans">Technology driven</span>
+        <span className="showcase-bg-serif">Design Studio</span>
+      </div>
+
+      <canvas ref={canvasRef} className="showcase-orbs-canvas" aria-hidden="true" />
+
+      <div className="showcase-orbs-foreground">
+        <h2 className="showcase-orbs-title">SHOWCASE</h2>
+        <a href="/work" className="btn btn--secondary showcase-orbs-cta">
+          Explore Client Launches
+        </a>
+      </div>
+    </section>
+  );
+}

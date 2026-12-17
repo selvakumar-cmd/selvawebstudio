@@ -14,6 +14,8 @@ const baseHtml = fs.readFileSync(baseHtmlPath, "utf8");
 const ROUTES = [
   {
     route: "about",
+    image: "https://selvawebstudio.vercel.app/about-hero.jpg",
+    breadcrumbName: "About",
     title: "About Selvakumar S | Selva Web Studio — High-Converting Web & CRM Systems",
     description:
       "Meet Selvakumar S, founder of Selva Web Studio. Independent full-stack web & CRM engineer delivering reliable 48-hour drafts, rapid launches, and transparent, direct-founder pricing.",
@@ -23,6 +25,8 @@ const ROUTES = [
   },
   {
     route: "services",
+    image: "https://selvawebstudio.vercel.app/services-hero.jpg",
+    breadcrumbName: "Services",
     title: "High-Converting Web & CRM Services | Selva Web Studio",
     description:
       "Explore high-converting business websites, e-commerce booking sites, custom Admin CRMs, AI assistants, and KPI dashboards with transparent, direct-founder pricing.",
@@ -32,6 +36,8 @@ const ROUTES = [
   },
   {
     route: "work",
+    image: "https://selvawebstudio.vercel.app/work-hero.jpg",
+    breadcrumbName: "Client Work",
     title: "Client Work & 5/5 Verified Review | Selva Web Studio",
     description:
       "Explore Selva Web Studio’s live client launches: New Look Designer Studio (Chennai couture + Supabase CRM) and ChikaraTech (India, Malaysia & Japan EdTech + Enterprise IT platform).",
@@ -41,6 +47,8 @@ const ROUTES = [
   },
   {
     route: "contact",
+    image: "https://selvawebstudio.vercel.app/contact-hero.jpg",
+    breadcrumbName: "Contact",
     title: "Request a Project Quote | Contact Selva Web Studio",
     description:
       "Request transparent, direct-founder pricing from Selva Web Studio. Use our interactive scope builder to send your project brief directly via WhatsApp (+91 88380 38576) or Email.",
@@ -88,6 +96,35 @@ for (const item of ROUTES) {
     .replace(
       /<meta name="twitter:description" content="[^"]*"\s*\/>/,
       `<meta name="twitter:description" content="${safeDesc}" />`
+    )
+    .replace(
+      /<meta property="og:image" content="[^"]*"\s*\/>/,
+      `<meta property="og:image" content="${item.image}" />`
+    )
+    .replace(
+      /<meta name="twitter:image" content="[^"]*"\s*\/>/,
+      `<meta name="twitter:image" content="${item.image}" />`
+    )
+    .replace(
+      "</head>",
+      `<script type="application/ld+json">${JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://selvawebstudio.vercel.app/"
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: item.breadcrumbName,
+            item: url
+          }
+        ]
+      })}</script>\n</head>`
     )
     .replace(
       /<noscript>[\s\S]*?<\/noscript>/,
