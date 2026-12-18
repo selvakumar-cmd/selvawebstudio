@@ -2379,6 +2379,11 @@ body::after {
     opacity: 1 !important;
     filter: none !important;
   }
+  .orbit-cards > .orbit-node:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    max-width: 180px;
+  }
 }
 
 /* Staggered editorial card offset on desktop */
