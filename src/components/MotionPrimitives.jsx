@@ -437,8 +437,8 @@ export function OrbitMetricsSection({ items = [] }) {
     const updateOrbit = (progress) => {
       const count = items.length;
       const isMobile = window.innerWidth < 768;
-      const rx = isMobile ? 118 : 400;
-      const ry = isMobile ? 145 : 185;
+      const rx = isMobile ? 112 : 400;
+      const ry = isMobile ? 162 : 185;
 
       cardRefs.current.forEach((card, i) => {
         if (!card) return;
@@ -449,8 +449,8 @@ export function OrbitMetricsSection({ items = [] }) {
         const depth = (Math.sin(angle) + 1) / 2; // 0 (back) -> 1 (front)
 
         const scale = 0.72 + depth * 0.34;
-        const opacity = 0.38 + depth * 0.62;
-        const blur = (1 - depth) * 2.6;
+        const opacity = 0.42 + depth * 0.58;
+        const blur = (1 - depth) * 2.2;
         const zIndex = Math.round(10 + depth * 20);
 
         card.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
@@ -460,19 +460,29 @@ export function OrbitMetricsSection({ items = [] }) {
       });
     };
 
-    updateOrbit(0.15);
-
-    const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: section,
-        start: "top bottom",
-        end: "bottom top",
-        scrub: 0.6,
-        onUpdate: (self) => updateOrbit(0.15 + self.progress * 0.85)
+    let rafId = 0;
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        const rect = section.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        const total = vh + rect.height;
+        const raw = total > 0 ? (vh - rect.top) / total : 0;
+        const clamped = Math.max(0, Math.min(1, raw));
+        updateOrbit(0.15 + clamped * 0.85);
       });
-    }, section);
+    };
 
-    return () => ctx.revert();
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, [items]);
 
   return (
