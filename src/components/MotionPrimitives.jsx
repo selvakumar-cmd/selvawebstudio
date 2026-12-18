@@ -432,13 +432,13 @@ export function OrbitMetricsSection({ items = [] }) {
     const section = sectionRef.current;
     if (!section || !items.length) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const mobile = window.matchMedia("(max-width: 959px)").matches;
-    if (reduced || mobile) return;
+    if (reduced) return;
 
     const updateOrbit = (progress) => {
       const count = items.length;
-      const rx = 400;
-      const ry = 185;
+      const isMobile = window.innerWidth < 768;
+      const rx = isMobile ? 118 : 400;
+      const ry = isMobile ? 145 : 185;
 
       cardRefs.current.forEach((card, i) => {
         if (!card) return;
