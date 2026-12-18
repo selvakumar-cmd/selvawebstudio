@@ -449,12 +449,11 @@ export function OrbitMetricsSection({ items = [] }) {
 
         const scale = 0.72 + depth * 0.34;
         const opacity = 0.42 + depth * 0.58;
-        const blur = (1 - depth) * 2.2;
         const zIndex = Math.round(10 + depth * 20);
 
         card.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
         card.style.opacity = opacity.toFixed(3);
-        card.style.filter = blur > 0.2 ? `blur(${blur.toFixed(2)}px)` : "none";
+        card.style.filter = isMobile || (1 - depth) * 2.2 <= 0.2 ? "none" : `blur(${((1 - depth) * 2.2).toFixed(2)}px)`;
         card.style.zIndex = String(zIndex);
       });
     };
