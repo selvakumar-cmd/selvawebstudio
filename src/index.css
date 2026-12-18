@@ -2358,33 +2358,43 @@ body::after {
     padding: 2.5rem 0 3rem;
   }
   .orbit-stage {
-    min-height: 430px;
+    min-height: auto;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .orbit-rings {
+    display: none;
   }
   .orbit-center-hub {
-    max-width: 260px;
+    max-width: 300px;
     padding: 0.5rem;
   }
   .orbit-hub-title {
-    font-size: 1.55rem;
+    font-size: 1.65rem;
   }
   .orbit-hub-sub {
-    font-size: 0.8rem;
-    margin-bottom: 0.85rem;
+    font-size: 0.82rem;
+    margin-bottom: 0.9rem;
+  }
+  .orbit-cards {
+    position: relative;
+    width: 100%;
+    height: 360px;
   }
   .orbit-node {
-    width: 115px;
+    width: 112px;
   }
   .orbit-node-circle {
     width: 52px;
     height: 52px;
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.35rem;
   }
   .orbit-node-logo {
     width: 26px;
     height: 26px;
   }
   .orbit-card-value {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
   }
   .orbit-card-label {
     font-size: 0.68rem;

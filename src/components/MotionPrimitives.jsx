@@ -461,26 +461,21 @@ export function OrbitMetricsSection({ items = [] }) {
     };
 
     let rafId = 0;
-    const onScroll = () => {
-      if (rafId) return;
-      rafId = window.requestAnimationFrame(() => {
-        rafId = 0;
-        const rect = section.getBoundingClientRect();
-        const vh = window.innerHeight || 800;
-        const total = vh + rect.height;
-        const raw = total > 0 ? (vh - rect.top) / total : 0;
-        const clamped = Math.max(0, Math.min(1, raw));
-        updateOrbit(0.15 + clamped * 0.85);
-      });
+    let autoAngle = 0;
+    const tick = () => {
+      const rect = section.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const total = vh + rect.height;
+      const raw = total > 0 ? (vh - rect.top) / total : 0;
+      const clamped = Math.max(0, Math.min(1, raw));
+      autoAngle += 0.0012;
+      updateOrbit(0.15 + clamped * 0.85 + autoAngle);
+      rafId = window.requestAnimationFrame(tick);
     };
 
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
+    rafId = window.requestAnimationFrame(tick);
 
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, [items]);
