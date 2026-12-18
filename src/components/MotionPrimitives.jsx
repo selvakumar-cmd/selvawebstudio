@@ -60,11 +60,6 @@ export function CustomCursor() {
     let mouseY = -100;
     let ringX = -100;
     let ringY = -100;
-    if (reduced) {
-      updateOrbit(0.15);
-      return;
-    }
-
     let rafId = 0;
 
     const onMove = (e) => {
@@ -223,11 +218,6 @@ export function HeroAuroraCanvas() {
 
     let width = 0;
     let height = 0;
-    if (reduced) {
-      updateOrbit(0.15);
-      return;
-    }
-
     let rafId = 0;
     let mouseX = 0.5;
     let mouseY = 0.5;
@@ -561,11 +551,6 @@ export function ShowcaseOrbsSection() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let width = 0;
     let height = 0;
-    if (reduced) {
-      updateOrbit(0.15);
-      return;
-    }
-
     let rafId = 0;
 
     const orbs = [
