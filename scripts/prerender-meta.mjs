@@ -58,7 +58,7 @@ const ROUTES = [
       aggregateRating: {
         "@type": "AggregateRating",
         ratingValue: "5.0",
-        reviewCount: "2",
+        reviewCount: "1",
         bestRating: "5"
       }
     },
