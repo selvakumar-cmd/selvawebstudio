@@ -649,3 +649,220 @@ export function ShowcaseOrbsSection() {
     </section>
   );
 }
+
+/**
+ * Pure CSS receding 3D perspective grid floor (Hawkins / luxury synthwave feel).
+ */
+export function Hero3DGridFloor() {
+  return (
+    <div className="hero-3d-floor" aria-hidden="true">
+      <div className="hero-3d-floor-plane" />
+    </div>
+  );
+}
+
+/**
+ * Real-time 3D projected rotating icosahedron + orbital ring on HTML5 Canvas.
+ * Zero Three.js bloat — runs at 60fps on desktop and skips loop on low-end mobile.
+ */
+export function Hero3DWireframeCanvas() {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMobile = window.innerWidth < 768;
+    if (isMobile) return;
+
+    // Golden-ratio icosahedron vertices & edges
+    const phi = (1 + Math.sqrt(5)) / 2;
+    const rawVerts = [
+      [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
+      [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi],
+      [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1]
+    ];
+    const verts = rawVerts.map(([x, y, z]) => {
+      const len = Math.hypot(x, y, z);
+      return [x / len, y / len, z / len];
+    });
+    const edges = [];
+    for (let i = 0; i < verts.length; i++) {
+      for (let j = i + 1; j < verts.length; j++) {
+        const d = Math.hypot(
+          verts[i][0] - verts[j][0],
+          verts[i][1] - verts[j][1],
+          verts[i][2] - verts[j][2]
+        );
+        if (d < 1.15) edges.push([i, j]);
+      }
+    }
+
+    // Outer orbital ring points
+    const ringPts = Array.from({ length: 48 }, (_, i) => {
+      const a = (i / 48) * Math.PI * 2;
+      return [Math.cos(a) * 1.48, Math.sin(a) * 0.28, Math.sin(a) * 1.48];
+    });
+
+    let width = 0;
+    let height = 0;
+    let mouseX = 0;
+    let mouseY = 0;
+    let rafId = 0;
+
+    const resize = () => {
+      const rect = canvas.parentElement?.getBoundingClientRect();
+      if (!rect) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const onMouseMove = (e) => {
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 0.6;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 0.4;
+    };
+
+    resize();
+    window.addEventListener("resize", resize);
+    window.addEventListener("mousemove", onMouseMove, { passive: true });
+
+    let angle = 0;
+    const project = ([x, y, z], ax, ay, cx, cy, scale) => {
+      // Rotate Y
+      const cosY = Math.cos(ay);
+      const sinY = Math.sin(ay);
+      const x1 = x * cosY - z * sinY;
+      const z1 = x * sinY + z * cosY;
+      // Rotate X
+      const cosX = Math.cos(ax);
+      const sinX = Math.sin(ax);
+      const y2 = y * cosX - z1 * sinX;
+      const z2 = y * sinX + z1 * cosX;
+      const fov = 3.6;
+      const p = fov / (fov + z2);
+      return [cx + x1 * scale * p, cy + y2 * scale * p, z2, p];
+    };
+
+    const draw = () => {
+      if (!reduced) angle += 0.0045;
+      ctx.clearRect(0, 0, width, height);
+
+      const cx = width * 0.72;
+      const cy = height * 0.46;
+      const scale = Math.min(width, height) * 0.34;
+      const ax = 0.38 + mouseY * 0.45 + Math.sin(angle * 0.7) * 0.14;
+      const ay = angle + mouseX * 0.7;
+
+      // Soft crimson glow core
+      const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, scale * 1.45);
+      glow.addColorStop(0, "rgba(201, 31, 40, 0.2)");
+      glow.addColorStop(0.55, "rgba(201, 31, 40, 0.06)");
+      glow.addColorStop(1, "rgba(201, 31, 40, 0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(cx, cy, scale * 1.45, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Orbital ring
+      ctx.beginPath();
+      ringPts.forEach((pt, idx) => {
+        const [px, py] = project(pt, ax + 0.25, -ay * 0.65, cx, cy, scale);
+        if (idx === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.closePath();
+      ctx.strokeStyle = "rgba(230, 57, 70, 0.28)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Icosahedron edges
+      const projected = verts.map((v) => project(v, ax, ay, cx, cy, scale));
+      edges.forEach(([i, j]) => {
+        const [x1, y1, z1] = projected[i];
+        const [x2, y2, z2] = projected[j];
+        const depthAlpha = Math.max(0.1, Math.min(0.6, 0.38 - (z1 + z2) * 0.14));
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.strokeStyle = `rgba(230, 57, 70, ${depthAlpha.toFixed(3)})`;
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+      });
+
+      // Glowing vertices
+      projected.forEach(([px, py, z, p]) => {
+        const alpha = Math.max(0.2, Math.min(0.9, 0.55 - z * 0.25));
+        ctx.beginPath();
+        ctx.arc(px, py, Math.max(1.4, 2.8 * p), 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(247, 242, 231, ${alpha.toFixed(3)})`;
+        ctx.fill();
+      });
+
+      if (!reduced) {
+        rafId = window.requestAnimationFrame(draw);
+      }
+    };
+
+    draw();
+
+    return () => {
+      window.removeEventListener("resize", resize);
+      window.removeEventListener("mousemove", onMouseMove);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="hero-3d-wireframe"
+      style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}
+      aria-hidden="true"
+    />
+  );
+}
+
+/**
+ * Interactive 3D perspective card with live crimson specular sheen sweep.
+ */
+export function Emblem3DCard({ children, className = "" }) {
+  const cardRef = useRef(null);
+  const disabled = useReducedMotionOrTouch();
+
+  const onMove = (e) => {
+    if (disabled || !cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+    const rotY = (x - 0.5) * 14;
+    const rotX = (0.5 - y) * 12;
+
+    cardRef.current.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateZ(8px)`;
+    cardRef.current.style.setProperty("--sheen-x", `${(x * 100).toFixed(1)}%`);
+    cardRef.current.style.setProperty("--sheen-y", `${(y * 100).toFixed(1)}%`);
+  };
+
+  const onLeave = () => {
+    if (!cardRef.current) return;
+    cardRef.current.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)";
+  };
+
+  return (
+    <div
+      ref={cardRef}
+      className={`emblem-3d-card ${className}`.trim()}
+      onMouseMove={onMove}
+      onMouseLeave={onLeave}
+    >
+      <div className="emblem-3d-sheen" aria-hidden="true" />
+      {children}
+    </div>
+  );
+}

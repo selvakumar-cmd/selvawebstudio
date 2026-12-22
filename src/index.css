@@ -2499,3 +2499,96 @@ body::after {
     padding: 3rem 1rem;
   }
 }
+
+/* =========================================================
+   3D Luxury Upgrades (Grid Floor, Wireframe, Specular Tilt)
+   ========================================================= */
+.hero-3d-floor {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 46%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 55%, rgba(0, 0, 0, 0.35) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 55%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+.hero-3d-floor-plane {
+  position: absolute;
+  inset: -40% -20% 0 -20%;
+  background-image:
+    linear-gradient(to right, rgba(201, 31, 40, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 31, 40, 0.24) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(520px) rotateX(68deg);
+  transform-origin: center bottom;
+  animation: hs-floor-drift 12s linear infinite;
+}
+
+@keyframes hs-floor-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 64px;
+  }
+}
+
+.hero-3d-wireframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.72;
+}
+
+.emblem-3d-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  transform-style: preserve-3d;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  --sheen-x: 50%;
+  --sheen-y: 50%;
+}
+
+.emblem-3d-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--sheen-x) var(--sheen-y),
+    rgba(230, 57, 70, 0.18),
+    transparent 62%
+  );
+  transition: opacity 220ms ease;
+}
+
+.emblem-3d-card:hover .emblem-3d-sheen {
+  opacity: 1;
+}
+
+@media (max-width: 767px) {
+  .hero-3d-floor {
+    height: 36%;
+  }
+  .hero-3d-floor-plane {
+    animation: none;
+    background-size: 48px 48px;
+  }
+  .hero-3d-wireframe {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-3d-floor-plane {
+    animation: none;
+  }
+}

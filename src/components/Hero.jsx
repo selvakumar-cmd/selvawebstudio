@@ -2,7 +2,14 @@ import gsap from "gsap";
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { STUDIO_DATA } from "../data/studioData";
-import { CountUpMetric, HeroAuroraCanvas, MagneticButton } from "./MotionPrimitives.jsx";
+import {
+  CountUpMetric,
+  Emblem3DCard,
+  Hero3DGridFloor,
+  Hero3DWireframeCanvas,
+  HeroAuroraCanvas,
+  MagneticButton
+} from "./MotionPrimitives.jsx";
 
 const TICKER_ITEMS = [
   "Business & Brand Websites",
@@ -42,6 +49,8 @@ export default function Hero() {
     <>
       <section ref={heroRef} className="hero">
         <HeroAuroraCanvas />
+        <Hero3DGridFloor />
+        <Hero3DWireframeCanvas />
         <div className="container hero-grid">
           <div>
             <div className="status-pill hero-stagger">
@@ -89,7 +98,8 @@ export default function Hero() {
             </div>
           </div>
 
-          <aside className="hero-panel" aria-label="Studio Overview">
+          <Emblem3DCard className="hero-panel-3d-wrap">
+            <aside className="hero-panel" aria-label="Studio Overview">
             <div className="hero-panel-top">
               <span>STUDIO BRIEFING</span>
               <span>CHENNAI · INDIA</span>
@@ -134,6 +144,7 @@ export default function Hero() {
               </div>
             </div>
           </aside>
+          </Emblem3DCard>
         </div>
       </section>
 
