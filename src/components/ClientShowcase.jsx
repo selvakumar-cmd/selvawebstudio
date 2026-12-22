@@ -116,7 +116,7 @@ export default function ClientShowcase({
   sectionNum = "01"
 }) {
   const waSimilarHref = `https://wa.me/${STUDIO_DATA.brand.phoneRaw}?text=${encodeURIComponent(
-    "Hi Selvakumar, I saw your client launches on Selva Web Studio and want to build a website for my business."
+    "Hi Selvakumar, I saw your client launches on Harrington Studio and want to build a website for my business."
   )}`;
 
   return (

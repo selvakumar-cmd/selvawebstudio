@@ -31,7 +31,7 @@ export default function QuoteBuilder({ scope, setScope, onNotify, sectionNum = "
   const { brand } = STUDIO_DATA;
 
   const briefText = [
-    "Hi Selvakumar (Selva Web Studio),",
+    "Hi Selvakumar (Harrington Studio),",
     "I'd like to discuss a new project:",
     "",
     `• Client: ${form.clientName.trim() || "[Your Name]"}`,
@@ -66,7 +66,7 @@ export default function QuoteBuilder({ scope, setScope, onNotify, sectionNum = "
 
   const handleEmailSend = () => {
     if (!validateRequiredFields()) return;
-    const subject = `New Project Inquiry — ${scope.packageName} | Selva Web Studio`;
+    const subject = `New Project Inquiry — ${scope.packageName} | Harrington Studio`;
     window.location.href = `mailto:${brand.email}?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(briefText)}`;

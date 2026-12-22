@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://selvawebstudio.vercel.app/sitemap.xml
+Sitemap: https://harringtonstudio.vercel.app/sitemap.xml

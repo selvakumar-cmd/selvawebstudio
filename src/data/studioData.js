@@ -1,7 +1,7 @@
 export const STUDIO_DATA = {
   brand: {
-    name: "Selva Web Studio",
-    shortMark: "SWS",
+    name: "Harrington Studio",
+    shortMark: "HS",
     founder: "Selvakumar S",
     founderRole: "Founder & Independent Web Designer",
     location: "Chennai, Tamil Nadu, India",
@@ -10,8 +10,8 @@ export const STUDIO_DATA = {
     phoneDisplay: "+91 88380 38576",
     phoneRaw: "918838038576",
     linkedin: "https://www.linkedin.com/in/contact-selvakumar",
-    instagram: "https://www.instagram.com/selvaweb.studio/",
-    instagramHandle: "@selvaweb.studio",
+    instagram: "https://www.instagram.com/harrington.studio/",
+    instagramHandle: "@harrington.studio",
     timeZones: "IST · MYT · GST · GMT · EST",
     payments: "UPI, Bank Transfer, Wise, Payoneer & Cards"
   },
@@ -25,7 +25,7 @@ export const STUDIO_DATA = {
   about: {
     eyebrow: "About Selvakumar S · Independent Home Studio",
     headline: "Built from home with zero office overhead—and ₹1L+ website craft.",
-    lead: "Selva Web Studio is led independently by Selvakumar S in Chennai for founders and business owners worldwide. Working directly with the engineer building your product delivers reliable, rapid launches and transparent, direct-founder pricing.",
+    lead: "Harrington Studio is led independently by Selvakumar S in Chennai for founders and business owners worldwide. Working directly with the engineer building your product delivers reliable, rapid launches and transparent, direct-founder pricing.",
     storyParagraphs: [
       "Most founders and business owners face a frustrating trade-off online: either hire an unreliable freelancer who misses deadlines and ships broken templates, or pay a bloated agency where slow account-manager handoffs stretch a two-week build into months.",
       "I work independently from my home workspace in Chennai—handling every stage directly with you, from strategy and UI craft to full-stack React & Admin CRM engineering and live cloud launch. 100% of your investment goes straight into speed, reliability, and conversion.",
@@ -188,7 +188,7 @@ export const STUDIO_DATA = {
         {
           id: "solution",
           label: "What We Built",
-          heading: "What Selva Web Studio Delivered",
+          heading: "What Harrington Studio Delivered",
           body: "We architected a complete 7-route luxury web platform paired with a live cloud-synced Studio Admin CRM (/admin). Brides, families, and walk-in clients can browse curated lookbooks, filter 12 specialties with turnaround times, inspect 404+ creations in a paginated lightbox gallery, and book private fittings or send pre-filled WhatsApp enquiries in one click."
         },
         {
@@ -232,7 +232,7 @@ export const STUDIO_DATA = {
         {
           id: "solution",
           label: "What We Built",
-          heading: "What Selva Web Studio Delivered",
+          heading: "What Harrington Studio Delivered",
           body: "We crafted a 5-route bilingual platform (Home, JLPT N5 Course, About Trainer, IT & Services, Contact) pairing custom Japanese editorial artwork with an interactive Hiragana, Katakana & 100 Kanji pronunciation player, a 4-month step-by-step syllabus, and a filterable 5-pillar enterprise IT showcase."
         },
         {
@@ -371,12 +371,12 @@ export const STUDIO_DATA = {
 
   faqs: [
     {
-      q: "Why do founders and business owners choose Selva Web Studio?",
+      q: "Why do founders and business owners choose Harrington Studio?",
       a: "You work directly with founder Selvakumar S without agency layers or slow handoffs—giving you reliable 48-hour first drafts, high-converting web & CRM systems, fast React performance, and transparent, direct-founder pricing."
     },
     {
       q: "Who will actually design and build my website?",
-      a: "You work directly with Selvakumar S, Founder of Selva Web Studio. Communication stays personal, fast, and transparent from our first WhatsApp call to final cloud launch."
+      a: "You work directly with Selvakumar S, Founder of Harrington Studio. Communication stays personal, fast, and transparent from our first WhatsApp call to final cloud launch."
     },
     {
       q: "How fast can I see a first look of my website?",

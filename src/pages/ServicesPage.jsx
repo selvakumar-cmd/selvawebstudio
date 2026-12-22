@@ -6,7 +6,7 @@ import { usePageSeo } from "../hooks/usePageSeo";
 
 export default function ServicesPage({ onSelectPackage }) {
   usePageSeo({
-    title: "High-Converting Web & CRM Services | Selva Web Studio",
+    title: "High-Converting Web & CRM Services | Harrington Studio",
     description:
       "Explore high-converting business websites, e-commerce booking sites, custom Admin CRMs, AI assistants, and KPI dashboards with transparent, direct-founder pricing.",
     path: "/services"
@@ -21,7 +21,7 @@ export default function ServicesPage({ onSelectPackage }) {
         titleSuffix="& AI systems."
         lead="From high-converting brand websites to cloud-synced customer CRMs, e-commerce catalogs, AI assistants, and analytics dashboards—engineered cleanly with transparent, direct-founder pricing."
         image="/services-hero.jpg"
-        imageAlt="Selva Web Studio luxury 3D web interface, CRM and automation architecture"
+        imageAlt="Harrington Studio luxury 3D web interface, CRM and automation architecture"
         badge="06 Core Studio Capabilities"
       />
 

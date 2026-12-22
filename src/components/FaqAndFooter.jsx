@@ -63,7 +63,7 @@ export function Footer() {
       <div className="container footer-inner">
         <div className="footer-brand">
           <span className="footer-logo-wrap">
-            <img src="/logo.png" alt="Selva Web Studio Logo" className="footer-logo-img" />
+            <img src="/logo.png" alt="Harrington Studio Logo" className="footer-logo-img" />
           </span>
           <span>
             <strong>{brand.name}</strong> · Crafted by {brand.founder} · {brand.location}
@@ -98,7 +98,7 @@ export function Footer() {
 export function WhatsAppFloat() {
   const { brand } = STUDIO_DATA;
   const href = `https://wa.me/${brand.phoneRaw}?text=${encodeURIComponent(
-    "Hi Selvakumar, I would like to discuss a website project with Selva Web Studio."
+    "Hi Selvakumar, I would like to discuss a website project with Harrington Studio."
   )}`;
 
   return (
@@ -107,7 +107,7 @@ export function WhatsAppFloat() {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat on WhatsApp with Selva Web Studio"
+      aria-label="Chat on WhatsApp with Harrington Studio"
     >
       <MessageCircle size={20} />
       <span>WhatsApp Us</span>

@@ -1,10 +1,10 @@
-# Selva Web Studio
+# Harrington Studio
 
-> Selva Web Studio is an independent web engineering studio based in Chennai, India serving clients worldwide, founded by Selvakumar S. Working directly with the founder ensures rapid 48-hour first drafts, high-converting websites, WhatsApp booking flows, e-commerce catalogs, AI automations, and live cloud Admin CRMs with transparent, direct-founder pricing.
+> Harrington Studio is an independent web engineering studio based in Chennai, India serving clients worldwide, founded by Selvakumar S. Working directly with the founder ensures rapid 48-hour first drafts, high-converting websites, WhatsApp booking flows, e-commerce catalogs, AI automations, and live cloud Admin CRMs with transparent, direct-founder pricing.
 
 ## Quick Facts
-- **Website:** https://selvawebstudio.vercel.app/
-- **Brand Name:** Selva Web Studio
+- **Website:** https://harringtonstudio.vercel.app/
+- **Brand Name:** Harrington Studio
 - **Founder:** Selvakumar S
 - **Base:** Chennai, Tamil Nadu, India (serving clients across India & worldwide)
 - **Positioning:** High-Converting Web & CRM Systems · Transparent, Direct-Founder Pricing
@@ -13,7 +13,7 @@
 - **Phone / WhatsApp:** +91 88380 38576
 - **Email:** contact.s.selvakumar@gmail.com
 - **LinkedIn:** https://www.linkedin.com/in/contact-selvakumar
-- **Instagram:** https://www.instagram.com/selvaweb.studio/
+- **Instagram:** https://www.instagram.com/harrington.studio/
 
 ## Core Services
 1. **Business & Luxury Brand Websites** — Fast, mobile-first React websites with WhatsApp/call lead capture, Google Maps, and on-page SEO.
@@ -31,8 +31,8 @@
   - Delivered: 5-route cross-border platform pairing a JLPT N5 Japanese language school (interactive Hiragana/Katakana/Kanji pronunciation studio, 4-month roadmap) with a 5-pillar Enterprise IT & Bilingual hub and dual-desk (India IST & Malaysia MYT) WhatsApp demo booking flows.
 
 ## Pages
-- `https://selvawebstudio.vercel.app/` — Home overview, process, packages & CTA
-- `https://selvawebstudio.vercel.app/about` — Founder story (Selvakumar S), home-studio lean model, operating principles
-- `https://selvawebstudio.vercel.app/services` — All 6 studio capabilities, industries served & transparent engagement packages
-- `https://selvawebstudio.vercel.app/work` — Case study for New Look Designer Studio & verified 5/5 client review
-- `https://selvawebstudio.vercel.app/contact` — Interactive Project Scope & WhatsApp Quote Builder + FAQ
+- `https://harringtonstudio.vercel.app/` — Home overview, process, packages & CTA
+- `https://harringtonstudio.vercel.app/about` — Founder story (Selvakumar S), home-studio lean model, operating principles
+- `https://harringtonstudio.vercel.app/services` — All 6 studio capabilities, industries served & transparent engagement packages
+- `https://harringtonstudio.vercel.app/work` — Case study for New Look Designer Studio & verified 5/5 client review
+- `https://harringtonstudio.vercel.app/contact` — Interactive Project Scope & WhatsApp Quote Builder + FAQ

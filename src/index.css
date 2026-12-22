@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Selva Web Studio — Luxury Editorial Agency Design System
+   Harrington Studio — Luxury Editorial Agency Design System
    Calibrated for 1280x720+ Desktop & 360px+ Mobile Viewports
    ========================================================================== */
 
@@ -10,17 +10,17 @@
   --bg-glass: rgba(8, 8, 10, 0.88);
   --surface-hover: #1b1b22;
   --border: rgba(255, 255, 255, 0.085);
-  --border-strong: rgba(229, 169, 60, 0.38);
+  --border-strong: rgba(201, 31, 40, 0.38);
   --specular: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 
-  --text: #fafaf9;
+  --text: #f7f2e7;
   --text-muted: #a8a8b3;
   --text-soft: #71717a;
 
-  --accent: #e5a93c;
-  --accent-bright: #f4c365;
-  --accent-dim: rgba(229, 169, 60, 0.12);
-  --accent-ink: #09090b;
+  --accent: #c91f28;
+  --accent-bright: #e63946;
+  --accent-dim: rgba(201, 31, 40, 0.12);
+  --accent-ink: #faf6ee;
 
   --emerald: #10b981;
   --emerald-dim: rgba(16, 185, 129, 0.12);
@@ -37,7 +37,7 @@
   --radius-pill: 999px;
 
   --shadow-card: var(--specular), 0 20px 44px -24px rgba(0, 0, 0, 0.72);
-  --shadow-glow: var(--specular), 0 0 0 1px rgba(229, 169, 60, 0.22), 0 24px 52px -22px rgba(229, 169, 60, 0.18);
+  --shadow-glow: var(--specular), 0 0 0 1px rgba(201, 31, 40, 0.22), 0 24px 52px -22px rgba(201, 31, 40, 0.18);
 
   --container: 1140px;
   --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -50,20 +50,20 @@
   --bg-glass: rgba(250, 248, 244, 0.92);
   --surface-hover: #f4efe6;
   --border: rgba(18, 18, 23, 0.1);
-  --border-strong: rgba(180, 118, 16, 0.42);
+  --border-strong: rgba(166, 22, 30, 0.42);
   --specular: inset 0 1px 0 rgba(255, 255, 255, 0.9);
 
   --text: #121217;
   --text-muted: #52525b;
   --text-soft: #71717a;
 
-  --accent: #b87b14;
-  --accent-bright: #9c650c;
-  --accent-dim: rgba(184, 123, 20, 0.1);
+  --accent: #a6161e;
+  --accent-bright: #8b1118;
+  --accent-dim: rgba(166, 22, 30, 0.1);
   --accent-ink: #ffffff;
 
   --shadow-card: 0 16px 38px -22px rgba(18, 18, 23, 0.14);
-  --shadow-glow: 0 0 0 1px rgba(184, 123, 20, 0.24), 0 18px 42px -20px rgba(184, 123, 20, 0.15);
+  --shadow-glow: 0 0 0 1px rgba(166, 22, 30, 0.24), 0 18px 42px -20px rgba(166, 22, 30, 0.15);
 }
 
 *,
@@ -95,7 +95,7 @@ body::before {
   position: fixed;
   inset: 0;
   background-image:
-    radial-gradient(circle at 15% 8%, rgba(229, 169, 60, 0.08), transparent 42%),
+    radial-gradient(circle at 15% 8%, rgba(201, 31, 40, 0.08), transparent 42%),
     radial-gradient(circle at 86% 20%, rgba(16, 185, 129, 0.045), transparent 36%),
     linear-gradient(to right, var(--border) 1px, transparent 1px),
     linear-gradient(to bottom, var(--border) 1px, transparent 1px);
@@ -194,7 +194,7 @@ ul {
 .page-hero {
   padding-block: 2.5rem 2.25rem;
   border-bottom: 1px solid var(--border);
-  background: radial-gradient(circle at 75% 20%, rgba(229, 169, 60, 0.1), transparent 60%);
+  background: radial-gradient(circle at 75% 20%, rgba(201, 31, 40, 0.1), transparent 60%);
 }
 
 .page-hero-grid {
@@ -281,11 +281,11 @@ ul {
 .btn--primary {
   background: linear-gradient(135deg, var(--accent-bright), var(--accent));
   color: var(--accent-ink);
-  box-shadow: 0 12px 28px -12px rgba(229, 169, 60, 0.55);
+  box-shadow: 0 12px 28px -12px rgba(201, 31, 40, 0.55);
 }
 
 .btn--primary:hover {
-  box-shadow: 0 16px 32px -10px rgba(229, 169, 60, 0.7);
+  box-shadow: 0 16px 32px -10px rgba(201, 31, 40, 0.7);
 }
 
 .btn--secondary {
@@ -363,13 +363,13 @@ ul {
 .brand-logo-wrap {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 38px;
-  padding: 3px 5px;
-  border-radius: 9px;
-  background: #0d0d12;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 10px;
+  background: #000000;
   border: 1px solid var(--border-strong);
-  box-shadow: 0 6px 16px -8px rgba(229, 169, 60, 0.45);
+  box-shadow: 0 0 18px -4px rgba(201, 31, 40, 0.5);
   overflow: hidden;
   flex-shrink: 0;
 }
@@ -377,7 +377,8 @@ ul {
 .brand-logo-img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  transform: scale(1.26);
   display: block;
 }
 
@@ -632,22 +633,24 @@ ul {
 }
 
 .founder-logo-badge {
-  width: 58px;
-  height: 44px;
-  padding: 4px 6px;
-  border-radius: 11px;
-  background: #0d0d12;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 12px;
+  background: #000000;
   border: 1px solid var(--border-strong);
+  overflow: hidden;
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  box-shadow: 0 8px 20px -10px rgba(229, 169, 60, 0.4);
+  box-shadow: 0 0 20px -4px rgba(201, 31, 40, 0.48);
 }
 
 .founder-logo-img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  transform: scale(1.26);
   display: block;
 }
 
@@ -860,7 +863,7 @@ ul {
 
 .case-preview-frame:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 32px -14px rgba(229, 169, 60, 0.4);
+  box-shadow: 0 14px 32px -14px rgba(201, 31, 40, 0.4);
 }
 
 .case-preview-bar {
@@ -885,7 +888,7 @@ ul {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: rgba(229, 169, 60, 0.55);
+  background: rgba(201, 31, 40, 0.55);
   display: block;
 }
 
@@ -1029,7 +1032,7 @@ ul {
 /* Verified Honest Client Review Card */
 .review-card {
   margin-top: 1.25rem;
-  background: linear-gradient(135deg, rgba(229, 169, 60, 0.08), var(--bg-card) 48%);
+  background: linear-gradient(135deg, rgba(201, 31, 40, 0.08), var(--bg-card) 48%);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   padding: 1.7rem;
@@ -1246,7 +1249,7 @@ ul {
   align-items: flex-end;
   justify-content: space-between;
   gap: 0.75rem;
-  color: #fafaf9;
+  color: #f7f2e7;
 }
 
 .founder-photo-caption strong {
@@ -1677,7 +1680,7 @@ ul {
 
 /* Luxury CTA Banner */
 .cta-banner {
-  background: linear-gradient(135deg, rgba(229, 169, 60, 0.14), var(--bg-card) 55%);
+  background: linear-gradient(135deg, rgba(201, 31, 40, 0.14), var(--bg-card) 55%);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   padding: 2.2rem;
@@ -1933,8 +1936,8 @@ ul {
   }
 
   .brand-logo-wrap {
-    width: 46px;
-    height: 34px;
+    width: 38px;
+    height: 38px;
   }
 
   .brand-name {
@@ -2204,7 +2207,7 @@ body::after {
 }
 
 .rotating-stamp-text {
-  fill: var(--accent, #e5a93c);
+  fill: var(--accent, #c91f28);
   font-size: 9.2px;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -2248,7 +2251,7 @@ body::after {
   width: 480px;
   height: 240px;
   border-radius: 999px;
-  background: radial-gradient(circle, rgba(229, 169, 60, 0.14) 0%, rgba(229, 169, 60, 0) 70%);
+  background: radial-gradient(circle, rgba(201, 31, 40, 0.14) 0%, rgba(201, 31, 40, 0) 70%);
   pointer-events: none;
 }
 
@@ -2281,8 +2284,8 @@ body::after {
   display: inline-block;
   padding: 0.08em 0.42em;
   border-radius: 999px;
-  background: var(--accent, #e5a93c);
-  color: #08080a;
+  background: var(--accent, #c91f28);
+  color: #faf6ee;
   font-style: italic;
 }
 
@@ -2323,8 +2326,8 @@ body::after {
   height: 72px;
   border-radius: 999px;
   background: #0d0d12;
-  border: 1.5px solid rgba(229, 169, 60, 0.55);
-  box-shadow: 0 0 28px rgba(229, 169, 60, 0.28), inset 0 0 14px rgba(229, 169, 60, 0.12);
+  border: 1.5px solid rgba(201, 31, 40, 0.55);
+  box-shadow: 0 0 28px rgba(201, 31, 40, 0.28), inset 0 0 14px rgba(201, 31, 40, 0.12);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2332,9 +2335,11 @@ body::after {
 }
 
 .orbit-node-logo {
-  width: 36px;
-  height: 36px;
-  object-fit: contain;
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  transform: scale(1.22);
+  border-radius: 999px;
 }
 
 .orbit-card-value {
@@ -2390,8 +2395,9 @@ body::after {
     margin-bottom: 0.35rem;
   }
   .orbit-node-logo {
-    width: 26px;
-    height: 26px;
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
   }
   .orbit-card-value {
     font-size: 1.15rem;
@@ -2452,7 +2458,7 @@ body::after {
   font-style: italic;
   font-size: clamp(3rem, 9vw, 7.8rem);
   font-weight: 400;
-  color: rgba(229, 169, 60, 0.24);
+  color: rgba(201, 31, 40, 0.24);
 }
 
 .showcase-orbs-canvas {

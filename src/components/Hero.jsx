@@ -17,7 +17,7 @@ export default function Hero() {
   const { brand, heroMetrics } = STUDIO_DATA;
   const heroRef = useRef(null);
   const waHref = `https://wa.me/${brand.phoneRaw}?text=${encodeURIComponent(
-    "Hi Selvakumar, I visited Selva Web Studio and would like to discuss a website for my business."
+    "Hi Selvakumar, I visited Harrington Studio and would like to discuss a website for my business."
   )}`;
 
   useEffect(() => {
@@ -55,7 +55,7 @@ export default function Hero() {
             </h1>
 
             <p className="hero-lead">
-              Selva Web Studio builds high-converting web &amp; CRM systems for founders and
+              Harrington Studio builds high-converting web &amp; CRM systems for founders and
               growing brands worldwide. Led directly by Selvakumar S in Chennai, we combine luxury
               craft, 48-hour first drafts, and transparent, direct-founder pricing.
             </p>
@@ -97,7 +97,7 @@ export default function Hero() {
 
             <div className="hero-founder-card">
               <div className="founder-logo-badge">
-                <img src="/logo.png" alt="Selva Web Studio Emblem" className="founder-logo-img" />
+                <img src="/logo.png" alt="Harrington Studio Emblem" className="founder-logo-img" />
               </div>
               <div>
                 <strong>{brand.founder}</strong>

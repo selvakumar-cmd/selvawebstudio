@@ -24,7 +24,7 @@ function ScrollToTop() {
 export default function App() {
   const navigate = useNavigate();
   const [theme, setTheme] = useState(() => {
-    const saved = window.localStorage.getItem("sws_theme");
+    const saved = window.localStorage.getItem("hs_theme");
     return saved === "light" ? "light" : "dark";
   });
 
@@ -39,7 +39,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    window.localStorage.setItem("sws_theme", theme);
+    window.localStorage.setItem("hs_theme", theme);
   }, [theme]);
 
   useEffect(() => {

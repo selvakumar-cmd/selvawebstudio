@@ -7,9 +7,9 @@ import { usePageSeo } from "../hooks/usePageSeo";
 
 export default function HomePage({ onSelectPackage }) {
   usePageSeo({
-    title: "Selva Web Studio | Best Web Developer in Chennai — React & CRM Systems",
+    title: "Harrington Studio | Best Web Developer in Chennai — React & CRM Systems",
     description:
-      "Selva Web Studio by Selvakumar S — freelance React & CRM developer in Chennai building high-converting websites, e-commerce, and custom Admin CRMs with 48-hour first drafts.",
+      "Harrington Studio by Selvakumar S — freelance React & CRM developer in Chennai building high-converting websites, e-commerce, and custom Admin CRMs with 48-hour first drafts.",
     path: "/"
   });
   return (

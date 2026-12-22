@@ -10,9 +10,9 @@ export default function AboutPage() {
   const { about, brand } = STUDIO_DATA;
 
   usePageSeo({
-    title: "About Selvakumar S | Selva Web Studio — High-Converting Web & CRM Systems",
+    title: "About Selvakumar S | Harrington Studio — High-Converting Web & CRM Systems",
     description:
-      "Meet Selvakumar S, founder of Selva Web Studio. Independent full-stack web & CRM engineer delivering reliable 48-hour drafts, rapid launches, and transparent, direct-founder pricing.",
+      "Meet Selvakumar S, founder of Harrington Studio. Independent full-stack web & CRM engineer delivering reliable 48-hour drafts, rapid launches, and transparent, direct-founder pricing.",
     path: "/about"
   });
 
@@ -34,7 +34,7 @@ export default function AboutPage() {
           <div className="about-story">
             <span className="eyebrow">01 / Founder’s Story</span>
             <h2 className="section-title">
-              Why {brand.founder} started <span className="serif-italic">Selva Web Studio.</span>
+              Why {brand.founder} started <span className="serif-italic">Harrington Studio.</span>
             </h2>
             {about.storyParagraphs.map((para, idx) => (
               <p key={idx}>{para}</p>
@@ -58,7 +58,7 @@ export default function AboutPage() {
             <div className="founder-photo-wrap">
               <img
                 src="/founder.jpg"
-                alt="Selvakumar S — Founder & Principal Web Architect at Selva Web Studio"
+                alt="Selvakumar S — Founder & Principal Web Architect at Harrington Studio"
                 className="founder-photo-img"
               />
               <div className="founder-photo-caption">
@@ -68,7 +68,7 @@ export default function AboutPage() {
                   <span className="founder-photo-loc">{brand.location}</span>
                 </div>
                 <span className="founder-mini-crest">
-                  <img src="/logo.png" alt="Selva Web Studio Crest" />
+                  <img src="/logo.png" alt="Harrington Studio Crest" />
                 </span>
               </div>
             </div>

@@ -14,18 +14,18 @@ const baseHtml = fs.readFileSync(baseHtmlPath, "utf8");
 const ROUTES = [
   {
     route: "about",
-    image: "https://selvawebstudio.vercel.app/about-hero.jpg",
+    image: "https://harringtonstudio.vercel.app/about-hero.jpg",
     breadcrumbName: "About",
-    title: "About Selvakumar S | Selva Web Studio — High-Converting Web & CRM Systems",
+    title: "About Selvakumar S | Harrington Studio — High-Converting Web & CRM Systems",
     description:
-      "Meet Selvakumar S, founder of Selva Web Studio. Independent full-stack web & CRM engineer delivering reliable 48-hour drafts, rapid launches, and transparent, direct-founder pricing.",
-    heading: "About Selvakumar S — Selva Web Studio",
+      "Meet Selvakumar S, founder of Harrington Studio. Independent full-stack web & CRM engineer delivering reliable 48-hour drafts, rapid launches, and transparent, direct-founder pricing.",
+    heading: "About Selvakumar S — Harrington Studio",
     summary:
       "Independent web & CRM engineering studio in Chennai led by Selvakumar S, delivering 48-hour first drafts and transparent, direct-founder pricing."
   },
   {
     route: "services",
-    image: "https://selvawebstudio.vercel.app/services-hero.jpg",
+    image: "https://harringtonstudio.vercel.app/services-hero.jpg",
     breadcrumbName: "Services",
     extraSchema: {
       "@context": "https://schema.org",
@@ -33,28 +33,28 @@ const ROUTES = [
       name: "Custom React Websites & Admin CRM Systems",
       provider: {
         "@type": "ProfessionalService",
-        name: "Selva Web Studio",
-        url: "https://selvawebstudio.vercel.app/"
+        name: "Harrington Studio",
+        url: "https://harringtonstudio.vercel.app/"
       },
       areaServed: ["Chennai", "India", "Worldwide"],
       serviceType: "Web Development & Custom CRM Engineering"
     },
-    title: "High-Converting Web & CRM Services | Selva Web Studio",
+    title: "High-Converting Web & CRM Services | Harrington Studio",
     description:
       "Explore high-converting business websites, e-commerce booking sites, custom Admin CRMs, AI assistants, and KPI dashboards with transparent, direct-founder pricing.",
-    heading: "Services & Packages — Selva Web Studio",
+    heading: "Services & Packages — Harrington Studio",
     summary:
       "Custom React websites, e-commerce & booking catalogs, live Supabase Admin CRMs, AI assistants, analytics dashboards, and cloud care."
   },
   {
     route: "work",
-    image: "https://selvawebstudio.vercel.app/work-hero.jpg",
+    image: "https://harringtonstudio.vercel.app/work-hero.jpg",
     breadcrumbName: "Client Work",
     extraSchema: {
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
-      name: "Selva Web Studio",
-      url: "https://selvawebstudio.vercel.app/work",
+      name: "Harrington Studio",
+      url: "https://harringtonstudio.vercel.app/work",
       aggregateRating: {
         "@type": "AggregateRating",
         ratingValue: "5.0",
@@ -62,21 +62,21 @@ const ROUTES = [
         bestRating: "5"
       }
     },
-    title: "Client Work & 5/5 Verified Review | Selva Web Studio",
+    title: "Client Work & 5/5 Verified Review | Harrington Studio",
     description:
-      "Explore Selva Web Studio’s live client launches: New Look Designer Studio (Chennai couture + Supabase CRM) and ChikaraTech (India, Malaysia & Japan EdTech + Enterprise IT platform).",
-    heading: "Client Work & Verified 5/5 Review — Selva Web Studio",
+      "Explore Harrington Studio’s live client launches: New Look Designer Studio (Chennai couture + Supabase CRM) and ChikaraTech (India, Malaysia & Japan EdTech + Enterprise IT platform).",
+    heading: "Client Work & Verified 5/5 Review — Harrington Studio",
     summary:
       "Featured launches: New Look Designer Studio (7-page couture site + live Admin CRM) and ChikaraTech (JLPT N5 Japanese School & Enterprise IT hub across India, Malaysia & Japan)."
   },
   {
     route: "contact",
-    image: "https://selvawebstudio.vercel.app/contact-hero.jpg",
+    image: "https://harringtonstudio.vercel.app/contact-hero.jpg",
     breadcrumbName: "Contact",
-    title: "Request a Project Quote | Contact Selva Web Studio",
+    title: "Request a Project Quote | Contact Harrington Studio",
     description:
-      "Request transparent, direct-founder pricing from Selva Web Studio. Use our interactive scope builder to send your project brief directly via WhatsApp (+91 88380 38576) or Email.",
-    heading: "Contact & Project Scope Builder — Selva Web Studio",
+      "Request transparent, direct-founder pricing from Harrington Studio. Use our interactive scope builder to send your project brief directly via WhatsApp (+91 88380 38576) or Email.",
+    heading: "Contact & Project Scope Builder — Harrington Studio",
     summary:
       "Get a custom website or CRM quote from Selvakumar S via WhatsApp (+91 88380 38576) or email (contact.s.selvakumar@gmail.com)."
   }
@@ -87,7 +87,7 @@ function escapeAttr(str) {
 }
 
 for (const item of ROUTES) {
-  const url = `https://selvawebstudio.vercel.app/${item.route}`;
+  const url = `https://harringtonstudio.vercel.app/${item.route}`;
   const safeTitle = escapeAttr(item.title);
   const safeDesc = escapeAttr(item.description);
 
@@ -139,7 +139,7 @@ for (const item of ROUTES) {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://selvawebstudio.vercel.app/"
+            item: "https://harringtonstudio.vercel.app/"
           },
           {
             "@type": "ListItem",

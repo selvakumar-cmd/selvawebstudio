@@ -4,7 +4,7 @@ import { STUDIO_DATA } from "../data/studioData";
 export default function CtaBanner() {
   const { brand } = STUDIO_DATA;
   const waHref = `https://wa.me/${brand.phoneRaw}?text=${encodeURIComponent(
-    "Hi Selvakumar, I visited Selva Web Studio and want to start a website project for my business."
+    "Hi Selvakumar, I visited Harrington Studio and want to start a website project for my business."
   )}`;
 
   return (

@@ -6,9 +6,9 @@ import { usePageSeo } from "../hooks/usePageSeo";
 
 export default function WorkPage({ onSelectSimilar }) {
   usePageSeo({
-    title: "Client Work & 5/5 Verified Review | Selva Web Studio",
+    title: "Client Work & 5/5 Verified Review | Harrington Studio",
     description:
-      "Explore Selva Web Studio’s live client launches: New Look Designer Studio (Chennai couture + Supabase CRM) and ChikaraTech (India, Malaysia & Japan EdTech + Enterprise IT platform).",
+      "Explore Harrington Studio’s live client launches: New Look Designer Studio (Chennai couture + Supabase CRM) and ChikaraTech (India, Malaysia & Japan EdTech + Enterprise IT platform).",
     path: "/work"
   });
 
@@ -20,7 +20,7 @@ export default function WorkPage({ onSelectSimilar }) {
         titleAccent="lasting trust."
         lead="Explore our live client platforms—including New Look Designer Studio (7-page couture + Supabase CRM) and ChikaraTech (cross-border Japanese school & enterprise IT hub)."
         image="/work-hero.jpg"
-        imageAlt="Luxury dark and gold multi-device client showcase by Selva Web Studio"
+        imageAlt="Luxury dark and gold multi-device client showcase by Harrington Studio"
         badge="2 Live Flagship Launches · 5.0 ★"
       />
 

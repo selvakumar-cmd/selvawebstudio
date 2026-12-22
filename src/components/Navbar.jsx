@@ -43,14 +43,14 @@ export default function Navbar({ theme, onToggleTheme }) {
         <Link
           to="/"
           className="brand-mark"
-          aria-label="Selva Web Studio Home"
+          aria-label="Harrington Studio Home"
           onClick={() => setMobileOpen(false)}
         >
           <span className="brand-logo-wrap">
-            <img src="/logo.png" alt="Selva Web Studio Logo" className="brand-logo-img" />
+            <img src="/logo.png" alt="Harrington Studio Logo" className="brand-logo-img" />
           </span>
           <span className="brand-text">
-            <span className="brand-name">Selva Web Studio</span>
+            <span className="brand-name">Harrington Studio</span>
             <span className="brand-sub">Digital Brand &amp; Web Systems</span>
           </span>
         </Link>

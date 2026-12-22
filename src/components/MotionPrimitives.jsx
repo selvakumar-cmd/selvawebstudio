@@ -252,12 +252,12 @@ export function HeroAuroraCanvas() {
       t += 0.008;
       ctx.clearRect(0, 0, width, height);
 
-      // Existing champagne-gold (#e5a93c) & emerald (#10b981) ambient aurora
+      // Existing champagne-gold (#c91f28) & emerald (#10b981) ambient aurora
       const gx = width * (0.28 + Math.sin(t) * 0.06 + (mouseX - 0.5) * 0.08);
       const gy = height * (0.35 + Math.cos(t * 0.8) * 0.05 + (mouseY - 0.5) * 0.06);
       const grad1 = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.max(width, height) * 0.48);
-      grad1.addColorStop(0, "rgba(229, 169, 60, 0.13)");
-      grad1.addColorStop(1, "rgba(229, 169, 60, 0)");
+      grad1.addColorStop(0, "rgba(201, 31, 40, 0.13)");
+      grad1.addColorStop(1, "rgba(201, 31, 40, 0)");
       ctx.fillStyle = grad1;
       ctx.fillRect(0, 0, width, height);
 
@@ -278,7 +278,7 @@ export function HeroAuroraCanvas() {
 
         ctx.beginPath();
         ctx.arc(p.x * width, p.y * height, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(229, 169, 60, ${p.alpha})`;
+        ctx.fillStyle = `rgba(201, 31, 40, ${p.alpha})`;
         ctx.fill();
       }
 
@@ -414,7 +414,7 @@ export function RotatingStamp({
           </textPath>
         </text>
       </svg>
-      <span className="rotating-stamp-core">SWS</span>
+      <span className="rotating-stamp-core">HS</span>
     </div>
   );
 }
@@ -494,8 +494,8 @@ export function OrbitMetricsSection({ items = [] }) {
             fill="none"
             aria-hidden="true"
           >
-            <ellipse cx="500" cy="220" rx="430" ry="155" stroke="rgba(229, 169, 60, 0.22)" strokeWidth="1" />
-            <ellipse cx="500" cy="220" rx="330" ry="118" transform="rotate(-8 500 220)" stroke="rgba(229, 169, 60, 0.14)" strokeWidth="1" />
+            <ellipse cx="500" cy="220" rx="430" ry="155" stroke="rgba(201, 31, 40, 0.22)" strokeWidth="1" />
+            <ellipse cx="500" cy="220" rx="330" ry="118" transform="rotate(-8 500 220)" stroke="rgba(201, 31, 40, 0.14)" strokeWidth="1" />
             <ellipse cx="500" cy="220" rx="220" ry="78" transform="rotate(6 500 220)" stroke="rgba(255, 255, 255, 0.08)" strokeWidth="1" />
           </svg>
 
@@ -586,8 +586,8 @@ export function ShowcaseOrbsSection() {
 
         // Outer ambient gold halo
         const halo = ctx.createRadialGradient(cx, cy, r * 0.65, cx, cy, r * 1.28);
-        halo.addColorStop(0, "rgba(229, 169, 60, 0.14)");
-        halo.addColorStop(1, "rgba(229, 169, 60, 0)");
+        halo.addColorStop(0, "rgba(201, 31, 40, 0.14)");
+        halo.addColorStop(1, "rgba(201, 31, 40, 0)");
         ctx.fillStyle = halo;
         ctx.beginPath();
         ctx.arc(cx, cy, r * 1.28, 0, Math.PI * 2);
@@ -602,10 +602,10 @@ export function ShowcaseOrbsSection() {
           cy,
           r
         );
-        sphere.addColorStop(0, "rgba(229, 169, 60, 0.55)");
+        sphere.addColorStop(0, "rgba(201, 31, 40, 0.55)");
         sphere.addColorStop(0.32, "rgba(42, 34, 20, 0.88)");
         sphere.addColorStop(0.75, "rgba(10, 10, 14, 0.96)");
-        sphere.addColorStop(1, "rgba(229, 169, 60, 0.25)");
+        sphere.addColorStop(1, "rgba(201, 31, 40, 0.25)");
 
         ctx.fillStyle = sphere;
         ctx.beginPath();
@@ -613,7 +613,7 @@ export function ShowcaseOrbsSection() {
         ctx.fill();
 
         // Crisp specular rim highlight
-        ctx.strokeStyle = "rgba(229, 169, 60, 0.28)";
+        ctx.strokeStyle = "rgba(201, 31, 40, 0.28)";
         ctx.lineWidth = 1.25;
         ctx.stroke();
       }
