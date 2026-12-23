@@ -4,6 +4,7 @@ import Lenis from "lenis";
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { Footer, WhatsAppFloat } from "./components/FaqAndFooter.jsx";
+import HarringtonAssistant from "./components/HarringtonAssistant.jsx";
 import { ScrollProgressBar } from "./components/MotionPrimitives.jsx";
 import Navbar from "./components/Navbar.jsx";
 import HomePage from "./pages/HomePage.jsx";
@@ -131,6 +132,7 @@ export default function App() {
       </main>
       <Footer />
       <WhatsAppFloat />
+      <HarringtonAssistant />
       <div className={`toast ${toastMsg ? "is-visible" : ""}`} role="status" aria-live="polite">
         {toastMsg}
       </div>

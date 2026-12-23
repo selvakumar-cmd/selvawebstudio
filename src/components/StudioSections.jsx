@@ -1,4 +1,5 @@
 import { Check } from "lucide-react";
+import { useState } from "react";
 import { STUDIO_DATA } from "../data/studioData";
 import { KineticText, Reveal, TiltCard } from "./MotionPrimitives.jsx";
 
@@ -27,7 +28,19 @@ export function Industries({ sectionNum = "02" }) {
   );
 }
 
+const STAGE_OUTPUTS = {
+  "01": ["Goal & audience mapping", "Feature list & page architecture", "Written timeline & direct-founder quote"],
+  "02": ["Live interactive homepage draft", "Typography, Crimson/Brand palette & mobile flow", "Early direction check before full build"],
+  "03": ["Production React + backend/CRM code", "WhatsApp booking & SEO metadata wired in", "Prompt revisions until every detail feels right"],
+  "04": ["Fast Vercel cloud deployment + SSL", "Domain connection & device QA", "Handover walkthrough & ongoing care"]
+};
+
 export function Process({ sectionNum = "03" }) {
+  const [activeStep, setActiveStep] = useState(STUDIO_DATA.process[0].step);
+  const current =
+    STUDIO_DATA.process.find((item) => item.step === activeStep) || STUDIO_DATA.process[0];
+  const outputs = STAGE_OUTPUTS[current.step] || [];
+
   return (
     <section id="process" className="section">
       <div className="container">
@@ -40,17 +53,42 @@ export function Process({ sectionNum = "03" }) {
           </h2>
         </div>
 
-        <div className="process-grid">
-          {STUDIO_DATA.process.map((item) => (
-            <article key={item.step} className="process-card">
-              <div className="process-meta">
-                <span className="process-step">STEP {item.step}</span>
-                <span className="process-duration">{item.duration}</span>
-              </div>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-            </article>
-          ))}
+        <div className="process-interactive">
+          <div className="process-tabs" role="tablist" aria-label="Studio process stages">
+            {STUDIO_DATA.process.map((item) => (
+              <button
+                key={item.step}
+                type="button"
+                role="tab"
+                aria-selected={activeStep === item.step}
+                className={`process-tab-btn ${activeStep === item.step ? "is-active" : ""}`}
+                onClick={() => setActiveStep(item.step)}
+              >
+                <div className="process-meta">
+                  <span className="process-step">STEP {item.step}</span>
+                  <span className="process-duration">{item.duration}</span>
+                </div>
+                <strong>{item.title}</strong>
+              </button>
+            ))}
+          </div>
+
+          <div className="process-detail-panel" role="tabpanel">
+            <div className="process-detail-top">
+              <span className="eyebrow">STEP {current.step} · {current.duration}</span>
+              <span className="hsp-live-pill">Direct Founder</span>
+            </div>
+            <h3>{current.title}</h3>
+            <p>{current.description}</p>
+            <ul className="process-outputs">
+              {outputs.map((line) => (
+                <li key={line}>
+                  <Check size={15} />
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

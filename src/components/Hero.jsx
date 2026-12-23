@@ -2,6 +2,7 @@ import gsap from "gsap";
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { STUDIO_DATA } from "../data/studioData";
+import HeroSystemPreview from "./HeroSystemPreview.jsx";
 import {
   CountUpMetric,
   Emblem3DCard,
@@ -99,51 +100,7 @@ export default function Hero() {
           </div>
 
           <Emblem3DCard className="hero-panel-3d-wrap">
-            <aside className="hero-panel" aria-label="Studio Overview">
-            <div className="hero-panel-top">
-              <span>STUDIO BRIEFING</span>
-              <span>CHENNAI · INDIA</span>
-            </div>
-
-            <div className="hero-founder-card">
-              <div className="founder-logo-badge">
-                <img src="/logo.png" alt="Harrington Studio Emblem" className="founder-logo-img" />
-              </div>
-              <div>
-                <strong>{brand.founder}</strong>
-                <p className="case-industry">{brand.founderRole}</p>
-              </div>
-            </div>
-
-            <div className="hero-panel-list">
-              <div className="hero-panel-item">
-                <div>
-                  <strong>First Look in 48 Hours</strong>
-                  <span>
-                    Review an interactive draft within two days—proven with 5/5 client
-                    satisfaction.
-                  </span>
-                </div>
-              </div>
-              <div className="hero-panel-item">
-                <div>
-                  <strong>Beyond Static Brochure Sites</strong>
-                  <span>
-                    Need an Admin CRM, order tracker, lookbook gallery, or AI workflow? We build
-                    it in.
-                  </span>
-                </div>
-              </div>
-              <div className="hero-panel-item">
-                <div>
-                  <strong>Direct Founder Execution</strong>
-                  <span>
-                    Fast revisions, transparent scope, cloud launch, and ongoing support.
-                  </span>
-                </div>
-              </div>
-            </div>
-          </aside>
+            <HeroSystemPreview />
           </Emblem3DCard>
         </div>
       </section>

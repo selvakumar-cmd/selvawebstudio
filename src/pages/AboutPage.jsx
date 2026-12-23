@@ -60,6 +60,8 @@ export default function AboutPage() {
                 src="/founder.jpg"
                 alt="Selvakumar S — Founder & Principal Web Architect at Harrington Studio"
                 className="founder-photo-img"
+                loading="lazy"
+                decoding="async"
               />
               <div className="founder-photo-caption">
                 <div>

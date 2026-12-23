@@ -84,6 +84,8 @@ function CaseStudyCard({ project, onSelectSimilar }) {
                 src={project.previewImage}
                 alt={`${project.title} live website preview`}
                 className="case-preview-img"
+                loading="lazy"
+                decoding="async"
               />
             </a>
           )}

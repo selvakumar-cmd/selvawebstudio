@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { MessageCircle } from "lucide-react";
+import { ArrowUpRight, MessageCircle, Phone } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { STUDIO_DATA } from "../data/studioData";
@@ -91,6 +91,9 @@ export function Footer() {
         </div>
         <div>© {new Date().getFullYear()} {brand.name}. All rights reserved.</div>
       </div>
+      <div className="footer-wordmark" aria-hidden="true">
+        HARRINGTON
+      </div>
     </footer>
   );
 }
@@ -102,15 +105,37 @@ export function WhatsAppFloat() {
   )}`;
 
   return (
-    <a
-      className="wa-float"
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Chat on WhatsApp with Harrington Studio"
-    >
-      <MessageCircle size={20} />
-      <span>WhatsApp Us</span>
-    </a>
+    <>
+      <a
+        className="wa-float"
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp with Harrington Studio"
+      >
+        <MessageCircle size={20} />
+        <span>WhatsApp Us</span>
+      </a>
+
+      <nav className="mobile-bottom-dock" aria-label="Quick contact actions">
+        <a href={`tel:+${brand.phoneRaw}`} className="dock-btn">
+          <Phone size={16} />
+          <span>Call</span>
+        </a>
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="dock-btn dock-btn--wa"
+        >
+          <MessageCircle size={16} />
+          <span>WhatsApp</span>
+        </a>
+        <Link to="/contact" className="dock-btn dock-btn--primary">
+          <span>Get Quote</span>
+          <ArrowUpRight size={15} />
+        </Link>
+      </nav>
+    </>
   );
 }
