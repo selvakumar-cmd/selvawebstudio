@@ -296,12 +296,12 @@ export const STUDIO_DATA = {
       ]
     },
     {
-      id: "2dio-architecture",
+      id: "kestrel-architecture",
       badge: "UK Concept Showcase · Interactive Prototype",
-      title: "2Dio Architecture",
-      industry: "Architectural Practice & RIBA Consultancy · Leeds, London & UK",
-      liveUrl: "https://2dio-architecture.vercel.app/",
-      previewImage: "/2dio-architecture-preview.png",
+      title: "Kestrel Architecture",
+      industry: "Contemporary Architectural Practice & RIBA Consultancy · London & UK",
+      liveUrl: "https://kestrel-architecture.vercel.app/",
+      previewImage: "/kestrel-architecture-preview.png",
       metrics: [
         { value: "6 Works", label: "Filterable Project Dossiers" },
         { value: "3-Stage", label: "Client Brief Configurator" },
