@@ -31,6 +31,8 @@
   - Delivered: 5-route cross-border platform pairing a JLPT N5 Japanese language school (interactive Hiragana/Katakana/Kanji pronunciation studio, 4-month roadmap) with a 5-pillar Enterprise IT & Bilingual hub and dual-desk (India IST & Malaysia MYT) WhatsApp demo booking flows.
 - **Concept Showcase — Sol & Root (Vedic Apothecary D2C Storefront)** — https://sol-and-root.vercel.app
   - Showcases: Luxury editorial D2C storefront featuring 5 Sacred Lines (28 curated botanical SKUs, 15 featured previews), 4-botanical alchemy switcher, 3-tab Cosmic Rituals selector, energy aura filters, aroma-pyramid product modals, live Ritual Bag drawer with WhatsApp + Razorpay/UPI preview, and a 2-step Personal Ritual Concierge quiz.
+- **Concept Showcase — 2Dio Architecture (Leeds, London & UK Practice)** — https://2dio-architecture.vercel.app
+  - Showcases: Limestone & terracotta editorial architectural portfolio and consultation prototype featuring 6 filterable projects with slide-over 3-image dossier drawers, 3 fixed-fee tiers, RIBA Stage 0–6 process, and a 3-stage brief configurator with UK postcode validation and floor-area slider.
 
 ## Pages
 - `https://harringtonstudio.vercel.app/` — Home overview, process, packages & CTA

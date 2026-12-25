@@ -64,7 +64,7 @@ const ROUTES = [
     },
     title: "Client Work & 5/5 Verified Review | Harrington Studio",
     description:
-      "Explore Harrington Studio’s live launches & showcase: New Look Designer Studio (Chennai couture + Supabase CRM), ChikaraTech (India, Malaysia & Japan EdTech + Enterprise IT), and Sol & Root (Vedic Apothecary D2C concept storefront).",
+      "Explore Harrington Studio’s live launches & showcases: New Look Designer Studio (Chennai couture + Supabase CRM), ChikaraTech (EdTech + Enterprise IT), Sol & Root (Vedic D2C storefront), and 2Dio Architecture (UK architectural prototype).",
     heading: "Client Work & Verified 5/5 Review — Harrington Studio",
     summary:
       "Featured launches: New Look Designer Studio (7-page couture site + live Admin CRM) and ChikaraTech (JLPT N5 Japanese School & Enterprise IT hub across India, Malaysia & Japan)."

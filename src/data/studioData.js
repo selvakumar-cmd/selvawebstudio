@@ -294,6 +294,50 @@ export const STUDIO_DATA = {
         "Live Ritual Bag & WhatsApp Checkout",
         "2-Step Guided Consultation Quiz"
       ]
+    },
+    {
+      id: "2dio-architecture",
+      badge: "UK Concept Showcase · Interactive Prototype",
+      title: "2Dio Architecture",
+      industry: "Architectural Practice & RIBA Consultancy · Leeds, London & UK",
+      liveUrl: "https://2dio-architecture.vercel.app/",
+      previewImage: "/2dio-architecture-preview.png",
+      metrics: [
+        { value: "6 Works", label: "Filterable Project Dossiers" },
+        { value: "3-Stage", label: "Client Brief Configurator" },
+        { value: "95%+", label: "Planning Approval Rate" },
+        { value: "RIBA 0–6", label: "Full Practice Process" }
+      ],
+      summary:
+        "An editorial UK architectural portfolio & interactive consultation prototype pairing warm limestone typography with filterable project dossiers, slide-over 3-image galleries, transparent fixed-fee tiers, and a 3-stage brief configurator.",
+      tabs: [
+        {
+          id: "challenge",
+          label: "Design Goal",
+          heading: "The Concept Direction",
+          body: "Designed as an elevated digital showcase for a Leeds, London & nationwide UK architectural practice—replacing cluttered brochure layouts with quiet editorial precision, limestone surfaces (#F6F4EF), charcoal ink, and subtle terracotta accents."
+        },
+        {
+          id: "solution",
+          label: "What We Built",
+          heading: "Portfolio Dossiers & Fixed-Fee Clarity",
+          body: "Built 6 filterable projects across Residential, Commercial, and Cultural & Concept tabs, each opening a slide-over Project Dossier drawer with a 3-image carousel, material palette tags, metrics, and a Discuss Similar Project handoff—alongside 3 transparent fixed-fee tiers and a 9-item full scope matrix."
+        },
+        {
+          id: "system",
+          label: "Consultation Flow",
+          heading: "3-Stage Brief & Survey Booking",
+          body: "Engineered a guided 3-stage consultation flow (Commission & Scope → Site & Investment → Dossier & Appointment) featuring UK postcode validation with quick region chips (LS1, E2, M20, LU1, BA1), a 50–1,000+ m² floor area slider, live brief summary, and GMT discovery call / site survey booking."
+        }
+      ],
+      highlights: [
+        "Limestone & Terracotta Editorial UI",
+        "6 Projects with Slide-Over Dossiers",
+        "3-Stage Consultation Configurator",
+        "UK Postcode & Floor Area Slider",
+        "Fixed-Fee Tiers & RIBA Stage 0–6",
+        "5.0/5 Google Reviews Showcase"
+      ]
     }
   ],
 
