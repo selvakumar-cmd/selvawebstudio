@@ -1273,21 +1273,24 @@ ul {
 }
 
 .founder-mini-crest {
-  width: 44px;
-  height: 32px;
-  padding: 3px 5px;
-  border-radius: 8px;
-  background: rgba(13, 13, 18, 0.92);
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 9px;
+  background: #000000;
   border: 1px solid var(--border-strong);
   display: grid;
   place-items: center;
+  overflow: hidden;
   flex-shrink: 0;
+  box-shadow: 0 0 16px -4px rgba(201, 31, 40, 0.45);
 }
 
 .founder-mini-crest img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  transform: scale(1.26);
   display: block;
 }
 
@@ -1783,19 +1786,22 @@ ul {
 .footer-logo-wrap {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 30px;
-  padding: 3px 5px;
-  border-radius: 7px;
-  background: #0d0d12;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 9px;
+  background: #000000;
   border: 1px solid var(--border-strong);
+  overflow: hidden;
   flex-shrink: 0;
+  box-shadow: 0 0 16px -4px rgba(201, 31, 40, 0.45);
 }
 
 .footer-logo-img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  transform: scale(1.26);
   display: block;
 }
 
@@ -3227,7 +3233,7 @@ body::after {
   letter-spacing: 0.16em;
   line-height: 0.92;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(201, 31, 40, 0.24);
+  -webkit-text-stroke: 1px rgba(201, 31, 40, 0.36);
   user-select: none;
   pointer-events: none;
   overflow: hidden;
