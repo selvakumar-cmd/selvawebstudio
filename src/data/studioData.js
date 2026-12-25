@@ -338,6 +338,50 @@ export const STUDIO_DATA = {
         "Fixed-Fee Tiers & RIBA Stage 0–6",
         "5.0/5 Google Reviews Showcase"
       ]
+    },
+    {
+      id: "aura-heights",
+      badge: "Luxury Real Estate · 3D Architectural Showcase",
+      title: "Aura Heights",
+      industry: "3, 3.5 & 4.5 BHK Private Urban Residences · Architectural Preview",
+      liveUrl: "https://aura-heights-hazel.vercel.app/",
+      previewImage: "/aura-heights-preview.png",
+      metrics: [
+        { value: "192 Homes", label: "21 Levels · 4 Corner Units/Floor" },
+        { value: "3D WebGL", label: "Interactive Tower Masterplan" },
+        { value: "19-Chapter", label: "Video Tour & 3D Assembly" },
+        { value: "24+ Spaces", label: "10 Amenity Levels · 82% Open" }
+      ],
+      summary:
+        "A cinematic real-estate architectural showcase featuring a dual Video Tour & 3D Assembly hero stage, a floating 12-chapter timeline rail, and an interactive WebGL 3D tower model with lighting toggles and floor-tier filtering.",
+      tabs: [
+        {
+          id: "challenge",
+          label: "Design Goal",
+          heading: "The Concept Direction",
+          body: "Built to demonstrate how luxury real estate developments can move beyond static PDF brochures into an atmospheric, film-led digital experience—combining obsidian dark surfaces (#07080b), warm champagne-gold accents (#d6ab6e), and Cormorant Garamond editorial typography."
+        },
+        {
+          id: "solution",
+          label: "What We Built",
+          heading: "Film Tour & Interactive 3D Masterplan",
+          body: "Engineered a dual-mode hero stage switching cleanly between Video Tour and 3D Assembly with a 12-stop chapter jump rail, plus an Explore 3D modal featuring 360° orbit/zoom, Golden Hour & Twilight Night lighting toggles, residence-tier highlights (3, 3.5 & 4.5 BHK), and camera presets."
+        },
+        {
+          id: "system",
+          label: "Lead & Viewing Flow",
+          heading: "Floor Plan & Consultation Engine",
+          body: "Paired the architectural narrative with 3 BHK configuration tabs (2,340–3,680 sq. ft.), 10 indoor/outdoor/wellness amenity cards, a Private Viewing Enquiry form, pre-selected floor-plan consultation modal, and one-tap WhatsApp advisor handoff."
+        }
+      ],
+      highlights: [
+        "Dual Video Tour & 3D Assembly Stage",
+        "Interactive WebGL 3D Tower Model",
+        "Golden Hour & Twilight Lighting Toggle",
+        "12-Chapter Floating Timeline Rail",
+        "3, 3.5 & 4.5 BHK Tier Filtering",
+        "Private Viewing & WhatsApp Concierge"
+      ]
     }
   ],
 

@@ -33,6 +33,8 @@
   - Showcases: Luxury editorial D2C storefront featuring 5 Sacred Lines (28 curated botanical SKUs, 15 featured previews), 4-botanical alchemy switcher, 3-tab Cosmic Rituals selector, energy aura filters, aroma-pyramid product modals, live Ritual Bag drawer with WhatsApp + Razorpay/UPI preview, and a 2-step Personal Ritual Concierge quiz.
 - **Concept Showcase — Kestrel Architecture (London & UK Contemporary Practice)** — https://kestrel-architecture.vercel.app
   - Showcases: Limestone & terracotta editorial architectural portfolio and consultation prototype featuring 6 filterable projects with slide-over 3-image dossier drawers, 3 fixed-fee tiers, RIBA Stage 0–6 process, and a 3-stage brief configurator with UK postcode validation and floor-area slider.
+- **Concept Showcase — Aura Heights (Luxury 3D Real Estate Residences)** — https://aura-heights-hazel.vercel.app
+  - Showcases: Cinematic architectural preview for 192 private residences (3, 3.5 & 4.5 BHK across 21 levels) featuring a dual Video Tour & 3D Assembly hero stage, 12-chapter timeline rail, interactive WebGL 3D tower model with Golden Hour/Twilight toggles, and private viewing consultation flows.
 
 ## Pages
 - `https://harringtonstudio.vercel.app/` — Home overview, process, packages & CTA
