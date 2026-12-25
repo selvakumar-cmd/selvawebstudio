@@ -126,7 +126,7 @@ export default function ClientShowcase({
       <div className="container">
         <div className="section-header section-header--split">
           <div>
-            <span className="eyebrow">{sectionNum} / Featured Client Launches</span>
+            <span className="eyebrow">{sectionNum} / Featured Launches &amp; Showcases</span>
             <h2 className="section-title">
               Real client work, built for{" "}
               <span className="serif-italic">real business growth.</span>

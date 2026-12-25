@@ -900,9 +900,10 @@ ul {
 
 .case-preview-img {
   width: 100%;
-  height: auto;
+  aspect-ratio: 16 / 9;
   display: block;
   object-fit: cover;
+  object-position: top;
 }
 
 .case-badge {

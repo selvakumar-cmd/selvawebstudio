@@ -21,7 +21,7 @@ export default function WorkPage({ onSelectSimilar }) {
         lead="Explore our live client platforms—including New Look Designer Studio (7-page couture + Supabase CRM) and ChikaraTech (cross-border Japanese school & enterprise IT hub)."
         image="/work-hero.jpg"
         imageAlt="Luxury dark and gold multi-device client showcase by Harrington Studio"
-        badge="2 Live Flagship Launches · 5.0 ★"
+        badge="5 Featured Builds · 2 Live Launches · 5.0 ★"
       />
 
       <ClientShowcase onSelectSimilar={onSelectSimilar} showNextBanner={true} sectionNum="01" />
