@@ -29,6 +29,8 @@
   - Client Rating: 5/5 from Co-Founder Safiullah Hussain ("first look just two days later... created a website for my business in just one week... completely satisfied and give him a 5/5").
 - **Client 2 — ChikaraTech (Chikara Online Japanese School & Enterprise IT Division)** (India, Malaysia & Japan) — https://chikaratech.vercel.app
   - Delivered: 5-route cross-border platform pairing a JLPT N5 Japanese language school (interactive Hiragana/Katakana/Kanji pronunciation studio, 4-month roadmap) with a 5-pillar Enterprise IT & Bilingual hub and dual-desk (India IST & Malaysia MYT) WhatsApp demo booking flows.
+- **Concept Showcase — Sol & Root (Vedic Apothecary D2C Storefront)** — https://sol-and-root.vercel.app
+  - Showcases: Luxury editorial D2C storefront featuring 5 Sacred Lines (28 curated botanical SKUs, 15 featured previews), 4-botanical alchemy switcher, 3-tab Cosmic Rituals selector, energy aura filters, aroma-pyramid product modals, live Ritual Bag drawer with WhatsApp + Razorpay/UPI preview, and a 2-step Personal Ritual Concierge quiz.
 
 ## Pages
 - `https://harringtonstudio.vercel.app/` — Home overview, process, packages & CTA

@@ -250,6 +250,50 @@ export const STUDIO_DATA = {
         "India & Malaysia WhatsApp Desks",
         "Custom Japanese Editorial UI"
       ]
+    },
+    {
+      id: "sol-and-root",
+      badge: "Concept D2C Storefront · Studio Showcase",
+      title: "Sol & Root",
+      industry: "Luxury Vedic Apothecary & Botanical D2C · Concept Showcase",
+      liveUrl: "https://sol-and-root.vercel.app/",
+      previewImage: "/sol-and-root-preview.jpg",
+      metrics: [
+        { value: "5 Lines", label: "Sacred Botanical Collections" },
+        { value: "28 SKUs", label: "15 Featured Catalog Previews" },
+        { value: "2-Step", label: "Guided Ritual Concierge" },
+        { value: "Bag + WA", label: "Live Ritual Bag & Checkout" }
+      ],
+      summary:
+        "A luxury Vedic Apothecary concept storefront showcasing editorial warm-ivory craft, celestial ritual selectors, an aroma-filtered catalog with quick-view modals, a live Ritual Bag drawer, and a guided 2-step consultation engine.",
+      tabs: [
+        {
+          id: "challenge",
+          label: "Design Goal",
+          heading: "The Concept Direction",
+          body: "Built as an editorial D2C showcase to demonstrate how Harrington Studio transforms wellness and botanical brands into calm, tactile online storefronts—moving far beyond generic e-commerce templates with warm ivory tones, arch-framed photography, and unhurried storytelling."
+        },
+        {
+          id: "solution",
+          label: "What We Built",
+          heading: "Interactive Apothecary Experience",
+          body: "Designed a full multi-section storefront featuring 5 Sacred Lines (28 planned SKUs, 15 featured previews), a 4-botanical Vedic Sensory Alchemy switcher, a 3-tab Cosmic Rituals routine (Surya, Chandra, Shani), and category + 6-energy aura filters with detailed aroma-pyramid product modals."
+        },
+        {
+          id: "system",
+          label: "Storefront & Concierge",
+          heading: "Live Ritual Bag & Guided Quiz",
+          body: "Engineered a live Ritual Bag drawer with quantity controls, dynamic totals, WhatsApp order enquiry, and Razorpay/UPI checkout preview—paired with a 2-step Personal Ritual Concierge quiz that recommends a 3-product starting ritual on the spot."
+        }
+      ],
+      highlights: [
+        "Editorial Luxury D2C Storefront",
+        "5 Sacred Lines & 28 Botanical SKUs",
+        "Energy Aura & Aroma-Pyramid Filters",
+        "3-Tab Cosmic Rituals Selector",
+        "Live Ritual Bag & WhatsApp Checkout",
+        "2-Step Guided Consultation Quiz"
+      ]
     }
   ],
 
