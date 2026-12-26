@@ -50,8 +50,8 @@ export default function QuoteBuilder({ scope, setScope, onNotify, sectionNum = "
   };
 
   const validateRequiredFields = () => {
-    if (!form.clientName.trim() || !form.businessName.trim()) {
-      onNotify("Please enter your name and business name first.");
+    if (!form.clientName.trim()) {
+      onNotify("Please enter your name first.");
       return false;
     }
     return true;
@@ -160,7 +160,7 @@ export default function QuoteBuilder({ scope, setScope, onNotify, sectionNum = "
                 />
               </div>
               <div className="field">
-                <label htmlFor="businessName">Business / Brand Name *</label>
+                <label htmlFor="businessName">Business / Brand Name (optional)</label>
                 <input
                   id="businessName"
                   name="businessName"
@@ -168,7 +168,6 @@ export default function QuoteBuilder({ scope, setScope, onNotify, sectionNum = "
                   value={form.businessName}
                   onChange={handleFieldChange}
                   placeholder="e.g., Velan Silk House"
-                  required
                 />
               </div>
             </div>

@@ -3602,3 +3602,198 @@ body::after {
   opacity: 0.55;
   cursor: wait;
 }
+
+/* =========================================================
+   HomePage Compact Featured Proof Strip + 5/5 Review Bar
+   ========================================================= */
+.proof-all-btn {
+  align-self: flex-start;
+  white-space: nowrap;
+}
+
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (min-width: 960px) {
+  .proof-grid > .proof-card:first-child {
+    grid-column: span 2;
+  }
+  .proof-grid > .proof-card:first-child .proof-thumb-wrap {
+    flex: 1;
+  }
+  .proof-grid > .proof-card:first-child .proof-thumb {
+    height: 240px;
+    aspect-ratio: auto;
+  }
+  .proof-grid > .proof-card:nth-child(2) .proof-thumb {
+    height: 240px;
+    aspect-ratio: auto;
+  }
+}
+
+.proof-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--text);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.proof-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-glow);
+}
+
+.proof-thumb-wrap {
+  position: relative;
+  overflow: hidden;
+  background: #0d0d12;
+  border-bottom: 1px solid var(--border);
+}
+
+.proof-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.proof-card:hover .proof-thumb {
+  transform: scale(1.03);
+}
+
+.proof-pill {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(8, 8, 10, 0.86);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(8px);
+}
+
+.proof-pill.is-client {
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--emerald);
+  border-color: rgba(16, 185, 129, 0.42);
+}
+
+.proof-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.85rem 0.95rem;
+}
+
+.proof-meta strong {
+  display: block;
+  font-size: 0.94rem;
+  line-height: 1.25;
+}
+
+.proof-meta span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 0.16rem;
+}
+
+.proof-arrow {
+  color: var(--accent-bright);
+  flex-shrink: 0;
+  transition: transform var(--transition);
+}
+
+.proof-card:hover .proof-arrow {
+  transform: translate(2px, -2px);
+}
+
+.proof-review-bar {
+  margin-top: 1.25rem;
+  padding: 1.15rem 1.35rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.proof-review-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  color: var(--accent-bright);
+  white-space: nowrap;
+}
+
+.proof-review-stars strong {
+  margin-left: 0.35rem;
+  font-size: 0.84rem;
+  color: var(--text);
+}
+
+.proof-review-quote {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.proof-review-author {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.proof-review-author strong {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
+.proof-review-author span {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--text-soft);
+}
+
+@media (max-width: 959px) {
+  .proof-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .proof-review-bar {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+  .proof-review-author {
+    text-align: left;
+  }
+}
+
+@media (max-width: 639px) {
+  .proof-grid {
+    grid-template-columns: 1fr;
+  }
+  .proof-review-author {
+    white-space: normal;
+  }
+}

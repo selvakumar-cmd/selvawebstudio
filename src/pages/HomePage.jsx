@@ -1,4 +1,5 @@
 import CtaBanner from "../components/CtaBanner.jsx";
+import FeaturedProofStrip from "../components/FeaturedProofStrip.jsx";
 import Hero from "../components/Hero.jsx";
 import { OrbitMetricsSection } from "../components/MotionPrimitives.jsx";
 import { Packages, Process } from "../components/StudioSections.jsx";
@@ -16,8 +17,9 @@ export default function HomePage({ onSelectPackage }) {
     <>
       <Hero />
       <OrbitMetricsSection items={STUDIO_DATA.heroMetrics} />
-      <Process sectionNum="01" />
-      <Packages onSelectPackage={onSelectPackage} sectionNum="02" />
+      <FeaturedProofStrip sectionNum="01" />
+      <Process sectionNum="02" />
+      <Packages onSelectPackage={onSelectPackage} sectionNum="03" />
       <CtaBanner />
     </>
   );

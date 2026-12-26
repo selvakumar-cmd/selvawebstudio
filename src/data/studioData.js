@@ -10,8 +10,8 @@ export const STUDIO_DATA = {
     phoneDisplay: "+91 88380 38576",
     phoneRaw: "918838038576",
     linkedin: "https://www.linkedin.com/in/contact-selvakumar",
-    instagram: "https://www.instagram.com/harrington.studio/",
-    instagramHandle: "@harrington.studio",
+    instagram: "https://www.instagram.com/_selvaharrington_/",
+    instagramHandle: "@_selvaharrington_",
     timeZones: "IST · MYT · GST · GMT · EST",
     payments: "UPI, Bank Transfer, Wise, Payoneer & Cards"
   },
