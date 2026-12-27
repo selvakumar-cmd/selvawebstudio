@@ -66,7 +66,7 @@ export function Footer() {
             <img src="/logo.png" alt="Harrington Studio Logo" className="footer-logo-img" />
           </span>
           <span>
-            <strong>{brand.name}</strong> · Crafted by {brand.founder} · {brand.location}
+            <strong>{brand.name}</strong> · Crafted by {brand.founder} · {brand.location} · Mon–Sat 9:30 AM – 8:30 PM IST
           </span>
         </div>
         <div className="footer-links">

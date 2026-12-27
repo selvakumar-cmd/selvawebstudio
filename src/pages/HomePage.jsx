@@ -2,6 +2,7 @@ import CtaBanner from "../components/CtaBanner.jsx";
 import FeaturedProofStrip from "../components/FeaturedProofStrip.jsx";
 import Hero from "../components/Hero.jsx";
 import { OrbitMetricsSection } from "../components/MotionPrimitives.jsx";
+import QuickCallbackSection from "../components/QuickCallbackSection.jsx";
 import { Packages, Process } from "../components/StudioSections.jsx";
 import { STUDIO_DATA } from "../data/studioData";
 import { usePageSeo } from "../hooks/usePageSeo";
@@ -20,6 +21,7 @@ export default function HomePage({ onSelectPackage }) {
       <FeaturedProofStrip sectionNum="01" />
       <Process sectionNum="02" />
       <Packages onSelectPackage={onSelectPackage} sectionNum="03" />
+      <QuickCallbackSection sectionNum="04" />
       <CtaBanner />
     </>
   );

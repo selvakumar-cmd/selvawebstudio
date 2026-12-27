@@ -3797,3 +3797,96 @@ body::after {
     white-space: normal;
   }
 }
+
+/* =========================================================
+   Inline Request a Call Back Quick-Scope Form (Papweld UX)
+   ========================================================= */
+.callback-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 2rem;
+  align-items: center;
+  padding: 2.2rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-glow);
+}
+
+.callback-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.callback-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.25rem;
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.callback-trust span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.callback-trust svg {
+  color: var(--emerald);
+  flex-shrink: 0;
+}
+
+.callback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.callback-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.callback-submit {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Tighter Orbit vertical spacing */
+.orbit-section {
+  padding: 2.25rem 0 2.75rem;
+}
+
+/* Compact 2x2 Process step selector on mobile */
+@media (max-width: 959px) {
+  .callback-card {
+    grid-template-columns: 1fr;
+    padding: 1.45rem;
+    gap: 1.35rem;
+  }
+
+  .process-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .process-tab-btn {
+    padding: 0.72rem 0.75rem;
+  }
+
+  .process-tab-btn strong {
+    font-size: 0.82rem;
+    line-height: 1.25;
+  }
+}
+
+@media (max-width: 639px) {
+  .callback-row {
+    grid-template-columns: 1fr;
+  }
+}

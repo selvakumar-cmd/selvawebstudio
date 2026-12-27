@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import { STUDIO_DATA } from "../data/studioData";
 import HeroSystemPreview from "./HeroSystemPreview.jsx";
 import {
-  CountUpMetric,
   Emblem3DCard,
   Hero3DGridFloor,
   Hero3DWireframeCanvas,
@@ -76,23 +75,15 @@ export default function Hero() {
                   Get a Free Project Quote
                 </Link>
               </MagneticButton>
-              <a
-                href={waHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn--secondary"
-              >
-                Chat on WhatsApp
-              </a>
-              <Link to="/work" className="btn btn--ghost">
-                See Client Launches &amp; Review
+              <Link to="/work" className="btn btn--secondary">
+                Explore Client Launches
               </Link>
             </div>
 
             <div className="hero-metrics">
               {heroMetrics.map((metric) => (
                 <div key={metric.label}>
-                  <CountUpMetric value={metric.value} className="hero-metric-val" />
+                  <span className="hero-metric-val">{metric.value}</span>
                   <span className="hero-metric-label">{metric.label}</span>
                 </div>
               ))}

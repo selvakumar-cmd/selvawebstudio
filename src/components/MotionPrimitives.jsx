@@ -315,16 +315,16 @@ export function KineticText({ text, className = "", as: Tag = "span" }) {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         words,
-        { yPercent: 115, opacity: 0 },
+        { yPercent: 55, opacity: 0.15 },
         {
           yPercent: 0,
           opacity: 1,
-          duration: 0.72,
-          stagger: 0.045,
-          ease: "power3.out",
+          duration: 0.45,
+          stagger: 0.03,
+          ease: "power2.out",
           scrollTrigger: {
             trigger: el,
-            start: "top 88%",
+            start: "top 95%",
             once: true
           }
         }
