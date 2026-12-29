@@ -1,4 +1,4 @@
-import { MessageCircle, Send, Sparkles, X } from "lucide-react";
+import { MessageCircle, Send, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { STUDIO_DATA } from "../data/studioData";
 
@@ -143,7 +143,7 @@ export default function HarringtonAssistant() {
   const [messages, setMessages] = useState([
     {
       role: "ai",
-      text: "Hi! I'm Harrington Assistant. Ask me anything about our 48-hour draft, custom websites, Admin CRMs, or write in English / Tanglish!"
+      text: "Welcome to Harrington Studio. Ask about our 48-hour first draft, process, live builds, or direct-founder pricing—or message Selvakumar directly on WhatsApp."
     }
   ]);
   const endRef = useRef(null);
@@ -236,13 +236,13 @@ export default function HarringtonAssistant() {
           <header className="hai-head">
             <div className="hai-head-id">
               <span className="hai-avatar" aria-hidden="true">
-                <Sparkles size={15} />
+                <MessageCircle size={14} />
               </span>
               <div>
-                <strong>Harrington Assistant</strong>
+                <strong>Studio Concierge</strong>
                 <span className="hai-status">
                   <span className="hai-dot" aria-hidden="true" />
-                  Replies instantly
+                  Quick answers · Direct handoff
                 </span>
               </div>
             </div>
@@ -319,13 +319,13 @@ export default function HarringtonAssistant() {
         type="button"
         className="hai-trigger"
         aria-expanded={open}
-        aria-label="Ask Harrington AI"
+        aria-label="Studio Concierge"
         onClick={() => setOpen((v) => !v)}
       >
         <span className="hai-trigger-icon" aria-hidden="true">
-          {open ? <X size={16} /> : <Sparkles size={16} />}
+          {open ? <X size={15} /> : <MessageCircle size={15} />}
         </span>
-        <span className="hai-trigger-label">Ask Harrington AI</span>
+        <span className="hai-trigger-label">Concierge</span>
         <span className="hai-dot" aria-hidden="true" />
       </button>
     </div>

@@ -1,110 +1,96 @@
-import gsap from "gsap";
-import { useEffect, useRef } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { STUDIO_DATA } from "../data/studioData";
-import HeroSystemPreview from "./HeroSystemPreview.jsx";
-import {
-  Emblem3DCard,
-  Hero3DGridFloor,
-  Hero3DWireframeCanvas,
-  HeroAuroraCanvas,
-  MagneticButton
-} from "./MotionPrimitives.jsx";
 
-const TICKER_ITEMS = [
-  "Business & Brand Websites",
-  "E-Commerce & Booking Sites",
-  "Live Admin CRM & Order Trackers",
-  "AI Assistants & Automations",
-  "KPI & Analytics Dashboards",
-  "48-Hour First Visual Draft"
-];
+const SHORT_LABELS = {
+  "new-look-designer-studio": "New Look",
+  chikaratech: "ChikaraTech",
+  "sol-and-root": "Sol & Root",
+  "kestrel-architecture": "Kestrel"
+};
 
 export default function Hero() {
-  const { brand, heroMetrics } = STUDIO_DATA;
-  const heroRef = useRef(null);
-  const waHref = `https://wa.me/${brand.phoneRaw}?text=${encodeURIComponent(
-    "Hi Selvakumar, I visited Harrington Studio and would like to discuss a website for my business."
-  )}`;
-
-  useEffect(() => {
-    if (!heroRef.current) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from(".hero-stagger", {
-        opacity: 0,
-        y: 18,
-        duration: 0.65,
-        stagger: 0.08,
-        ease: "power3.out",
-        clearProps: "transform"
-      });
-    }, heroRef);
-
-    return () => ctx.revert();
-  }, []);
+  const { clientProjects } = STUDIO_DATA;
+  const featured = clientProjects.slice(0, 4);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const activeProject = featured[activeIdx] || featured[0];
 
   return (
-    <>
-      <section ref={heroRef} className="hero">
-        <HeroAuroraCanvas />
-        <Hero3DGridFloor />
-        <Hero3DWireframeCanvas />
-        <div className="container hero-grid">
-          <div>
-            <div className="status-pill hero-stagger">
-              <span className="status-dot" aria-hidden="true" />
-              <span>Accepting New Client Projects · Chennai &amp; Remote Worldwide</span>
-            </div>
+    <section className="hero atelier-hero">
+      <div className="container atelier-hero-inner">
+        <div className="atelier-hero-top">
+          <span className="atelier-meta">Chennai · Remote Worldwide</span>
+          <span className="atelier-meta">Independent Web &amp; CRM Practice</span>
+        </div>
 
-            <h1 className="hero-title">
-              Websites &amp; custom systems that turn visitors into{" "}
-              <span className="serif-italic">paying clients.</span>
+        <div className="atelier-hero-grid">
+          <div className="atelier-hero-copy">
+            <h1 className="hero-title atelier-title">
+              Websites &amp; custom systems built to convert{" "}
+              <span className="serif-italic">discerning clients.</span>
             </h1>
 
-            <p className="hero-lead">
-              Harrington Studio builds high-converting web &amp; CRM systems for founders and
-              growing brands worldwide. Led directly by Selvakumar S in Chennai, we combine luxury
-              craft, 48-hour first drafts, and transparent, direct-founder pricing.
+            <p className="hero-lead atelier-lead">
+              Harrington Studio partners directly with founders across India and worldwide—pairing
+              calm editorial craft, 48-hour first drafts, and production React &amp; CRM
+              engineering with transparent, direct-founder pricing.
             </p>
 
-            <div className="hero-ctas hero-stagger">
-              <MagneticButton>
-                <Link to="/contact" className="btn btn--primary">
-                  Get a Free Project Quote
-                </Link>
-              </MagneticButton>
-              <Link to="/work" className="btn btn--secondary">
-                Explore Client Launches
+            <div className="hero-ctas atelier-ctas">
+              <Link to="/contact" className="btn btn--primary">
+                Start a Project
               </Link>
-            </div>
-
-            <div className="hero-metrics">
-              {heroMetrics.map((metric) => (
-                <div key={metric.label}>
-                  <span className="hero-metric-val">{metric.value}</span>
-                  <span className="hero-metric-label">{metric.label}</span>
-                </div>
-              ))}
+              <Link to="/work" className="btn btn--secondary">
+                Selected Work ({clientProjects.length})
+              </Link>
             </div>
           </div>
 
-          <Emblem3DCard className="hero-panel-3d-wrap">
-            <HeroSystemPreview />
-          </Emblem3DCard>
-        </div>
-      </section>
+          {activeProject && (
+            <div className="atelier-showcase">
+              <a
+                href={activeProject.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="atelier-frame"
+                aria-label={`Open live site: ${activeProject.title}`}
+              >
+                <img
+                  src={activeProject.previewImage}
+                  alt={`${activeProject.title} — ${activeProject.industry}`}
+                  className="atelier-frame-img"
+                />
+                <div className="atelier-frame-bar">
+                  <div>
+                    <strong>{activeProject.title}</strong>
+                    <span>{activeProject.metrics[0]?.value} · {activeProject.metrics[1]?.value}</span>
+                  </div>
+                  <span className="atelier-frame-link">
+                    0{activeIdx + 1} / 0{featured.length} · Visit <ArrowUpRight size={13} />
+                  </span>
+                </div>
+              </a>
 
-      <div className="studio-ticker" aria-hidden="true">
-        <div className="ticker-track">
-          {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, index) => (
-            <span key={index} className="ticker-item">
-              <span className="ticker-star">✦</span> {item}
-            </span>
-          ))}
+              <div className="atelier-switcher" role="tablist" aria-label="Preview featured builds">
+                {featured.map((proj, idx) => (
+                  <button
+                    key={proj.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === activeIdx}
+                    className={`atelier-switch-btn ${idx === activeIdx ? "is-active" : ""}`}
+                    onClick={() => setActiveIdx(idx)}
+                  >
+                    <span className="atelier-switch-num">0{idx + 1}</span>
+                    <span className="atelier-switch-name">{SHORT_LABELS[proj.id] || proj.title}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
-    </>
+    </section>
   );
 }

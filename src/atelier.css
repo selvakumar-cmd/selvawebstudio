@@ -1,0 +1,816 @@
+/* ==========================================================================
+   Harrington Studio — Matte Atelier Editorial Design System
+   Restraint over spectacle. Architectural hairlines, matte surfaces, zero AI glow.
+   ========================================================================== */
+
+:root {
+  --bg: #0b0b0c;
+  --bg-elevated: #111113;
+  --bg-card: #111113;
+  --bg-glass: rgba(11, 11, 12, 0.92);
+  --surface-hover: #17171a;
+  --border: rgba(242, 237, 228, 0.11);
+  --border-strong: rgba(242, 237, 228, 0.24);
+  --specular: none;
+
+  --text: #f2ede4;
+  --text-muted: #9e978b;
+  --text-soft: #736d63;
+
+  --accent: #a82027;
+  --accent-bright: #cf3d45;
+  --accent-dim: rgba(168, 32, 39, 0.12);
+  --accent-ink: #f7f2e9;
+
+  --emerald: #4b9c74;
+  --emerald-dim: rgba(75, 156, 116, 0.12);
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-pill: 3px;
+
+  --shadow-card: none;
+  --shadow-glow: none;
+}
+
+[data-theme="light"] {
+  --bg: #f6f2ea;
+  --bg-elevated: #efeae0;
+  --bg-card: #faf7f2;
+  --bg-glass: rgba(246, 242, 234, 0.94);
+  --surface-hover: #eae3d5;
+  --border: rgba(20, 19, 17, 0.12);
+  --border-strong: rgba(20, 19, 17, 0.28);
+
+  --text: #141311;
+  --text-muted: #565047;
+  --text-soft: #7a7266;
+
+  --accent: #8f1a20;
+  --accent-bright: #751318;
+  --accent-dim: rgba(143, 26, 32, 0.08);
+  --accent-ink: #faf7f2;
+}
+
+/* Kill AI-template grid lines, neon blobs, and pulsing shadows */
+body::before,
+.hero::before,
+.hero::after,
+.hero-aurora-canvas,
+.hero-3d-floor,
+.hero-3d-wireframe,
+.scroll-progress-bar {
+  display: none !important;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  letter-spacing: -0.005em;
+}
+
+/* Clean, matte sticky header */
+.site-header {
+  background: var(--bg-glass);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+
+.brand-logo-wrap,
+.footer-logo-wrap,
+.founder-logo-badge,
+.founder-mini-crest {
+  border-radius: 4px;
+  box-shadow: none !important;
+  border-color: var(--border-strong);
+}
+
+.brand-name {
+  letter-spacing: 0.08em;
+}
+
+.nav-links a::after {
+  height: 1px;
+  background: var(--accent);
+}
+
+/* Flat, authoritative buttons — zero neon halos */
+.btn {
+  border-radius: 3px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  box-shadow: none !important;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.btn--primary {
+  background: var(--text);
+  color: var(--bg);
+  border: 1px solid var(--text);
+}
+
+.btn--primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  transform: none;
+}
+
+.btn--secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+
+.btn--secondary:hover {
+  background: var(--surface-hover);
+  border-color: var(--text);
+  transform: none;
+}
+
+/* Architectural Atelier Hero */
+.atelier-hero {
+  padding: clamp(2.5rem, 5vw, 4.25rem) 0 clamp(2.75rem, 5vw, 4.5rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.atelier-hero-inner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 3.5vw, 2.85rem);
+}
+
+.atelier-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.atelier-meta {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.atelier-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
+}
+
+.atelier-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 4.3vw, 3.65rem);
+  font-weight: 600;
+  line-height: 1.09;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  margin: 0;
+}
+
+.atelier-title .serif-italic {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.08em;
+  color: var(--accent-bright);
+  letter-spacing: 0;
+}
+
+.atelier-lead {
+  margin-top: 1.35rem;
+  max-width: 50ch;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.atelier-ctas {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Real Work Showcase Frame */
+.atelier-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.atelier-frame {
+  display: block;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 220ms ease;
+}
+
+.atelier-frame:hover {
+  border-color: var(--text);
+}
+
+.atelier-frame-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atelier-frame:hover .atelier-frame-img {
+  transform: scale(1.025);
+}
+
+.atelier-frame-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg-card);
+}
+
+.atelier-frame-bar strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.atelier-frame-bar span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 0.1rem;
+}
+
+.atelier-frame-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text) !important;
+  flex-shrink: 0;
+}
+
+.atelier-switcher {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.atelier-switch-btn {
+  text-align: left;
+  padding: 0.62rem 0.65rem;
+  border-radius: 3px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+}
+
+.atelier-switch-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.atelier-switch-btn.is-active {
+  border-color: var(--text);
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.atelier-switch-num {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-bright);
+}
+
+.atelier-switch-name {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  margin-top: 0.18rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Editorial Metrics Ledger */
+.atelier-ledger {
+  border-bottom: 1px solid var(--border);
+}
+
+.ledger-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.ledger-cell {
+  padding: 2rem 1.5rem;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ledger-cell:first-child {
+  padding-left: 0;
+}
+
+.ledger-cell:last-child {
+  border-right: 0;
+}
+
+.ledger-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.15;
+}
+
+.ledger-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Swiss-Grid Editorial Service Rows */
+.atelier-service-list {
+  border-top: 1px solid var(--border);
+}
+
+.atelier-service-row {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1.25fr) minmax(0, 0.95fr);
+  gap: 1.75rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+}
+
+.atelier-srv-index {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: var(--accent-bright);
+  padding-top: 0.28rem;
+}
+
+.atelier-srv-main .service-title {
+  margin-bottom: 0.45rem;
+}
+
+.atelier-srv-main .service-ideal {
+  margin-top: 0.65rem;
+  font-size: 0.78rem;
+  color: var(--text-soft);
+}
+
+.atelier-srv-deliverables {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  padding-top: 0.2rem;
+}
+
+.atelier-srv-deliverables li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+}
+
+.atelier-srv-deliverables li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--text-soft);
+}
+
+/* Matte, restrained cards across all sections */
+.proof-card,
+.process-tab-btn,
+.process-detail-panel,
+.package-card,
+.callback-card,
+.cta-banner,
+.case-card,
+.faq-item,
+.industry-card,
+.hai-panel {
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+
+.proof-card:hover,
+.package-card:hover {
+  transform: none;
+  border-color: var(--border-strong);
+  box-shadow: none !important;
+}
+
+.proof-review-bar {
+  border-radius: 4px;
+  border-color: var(--border);
+  background: var(--bg-elevated);
+}
+
+.proof-pill {
+  border-radius: 2px;
+  backdrop-filter: none;
+  background: #0b0b0c;
+  border-color: var(--border-strong);
+}
+
+.process-tab-btn.is-active {
+  border-color: var(--text);
+  background: var(--surface-hover);
+  box-shadow: none !important;
+}
+
+.process-tab-btn:hover {
+  transform: none;
+}
+
+/* Remove artificial card stagger offset */
+@media (min-width: 960px) {
+  .packages-grid > *:nth-child(2n) {
+    transform: none;
+  }
+}
+
+.cta-banner {
+  border: 1px solid var(--border-strong);
+  padding: clamp(2rem, 4vw, 3.25rem);
+}
+
+/* Quiet matte floating assistant & WhatsApp */
+.hai-trigger {
+  border-radius: 3px;
+  box-shadow: none !important;
+  background: var(--bg-card);
+  border-color: var(--border-strong);
+  backdrop-filter: none;
+}
+
+.hai-trigger:hover {
+  transform: none;
+  border-color: var(--text);
+  box-shadow: none !important;
+}
+
+.hai-trigger-icon,
+.hai-avatar {
+  border-radius: 3px;
+}
+
+.hai-dot {
+  box-shadow: none !important;
+}
+
+.wa-float {
+  border-radius: 3px;
+  box-shadow: none !important;
+}
+
+/* Subtle matte footer watermark */
+.footer-wordmark {
+  -webkit-text-stroke: 1px rgba(242, 237, 228, 0.09);
+}
+
+[data-theme="light"] .footer-wordmark {
+  -webkit-text-stroke: 1px rgba(20, 19, 17, 0.12);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 959px) {
+  .atelier-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .atelier-switcher {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ledger-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ledger-cell {
+    padding: 1.35rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ledger-cell:first-child,
+  .ledger-cell:nth-child(3) {
+    padding-left: 0;
+  }
+
+  .ledger-cell:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .atelier-service-row {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    padding: 1.5rem 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .atelier-hero-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .mobile-bottom-dock {
+    border-radius: 4px;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    box-shadow: none;
+  }
+
+  .dock-btn {
+    border-radius: 3px;
+  }
+}
+
+/* ==========================================================================
+   Fine-Art Editorial Polish (Tactile, Quiet, Hand-Set Luxury — Zero AI Feel)
+   ========================================================================== */
+
+/* Subtle analog paper/film grain (no glow, pure matte depth) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+[data-theme="light"] body::after {
+  opacity: 0.025;
+}
+
+/* Generous editorial pacing & book-set typography */
+.section {
+  padding: clamp(4rem, 7vw, 6.25rem) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-title,
+.atelier-title,
+.page-hero-title {
+  text-wrap: balance;
+}
+
+.atelier-title {
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.atelier-title .serif-italic {
+  font-size: 1.12em;
+  font-weight: 600;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+/* Weighted gallery-film hover on all real photography */
+.atelier-frame-img,
+.proof-thumb,
+.case-preview-img {
+  filter: contrast(1.03) saturate(0.92);
+  transition: transform 720ms cubic-bezier(0.19, 1, 0.22, 1), filter 520ms ease;
+}
+
+.atelier-frame:hover .atelier-frame-img,
+.proof-card:hover .proof-thumb,
+.case-card:hover .case-preview-img {
+  filter: contrast(1.04) saturate(1.05);
+}
+
+/* Hand-set letterpress button feel */
+.btn {
+  padding: 0.82rem 1.45rem;
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+  transition: background-color 240ms cubic-bezier(0.19, 1, 0.22, 1),
+    border-color 240ms cubic-bezier(0.19, 1, 0.22, 1),
+    color 240ms ease;
+}
+
+.btn--sm {
+  padding: 0.62rem 1.1rem;
+  font-size: 0.78rem;
+}
+
+/* Refined package cards — quiet double-rule top accent on popular tier */
+.package-card {
+  border: 1px solid var(--border);
+  padding: 2rem 1.75rem;
+}
+
+.package-card.is-popular {
+  border-color: var(--border-strong);
+  border-top: 2px solid var(--accent);
+}
+
+/* Refined FAQ hairlines */
+.faq-item {
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0 !important;
+  background: transparent;
+}
+
+.faq-item:first-child {
+  border-top: 1px solid var(--border);
+}
+
+.faq-question {
+  padding: 1.35rem 0;
+}
+
+.faq-answer {
+  padding: 0 0 1.35rem;
+}
+
+/* Quiet editorial footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.footer-links a {
+  text-decoration: none;
+  position: relative;
+}
+
+.footer-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 1px;
+  background: var(--text);
+  transition: width 260ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.footer-links a:hover::after {
+  width: 100%;
+}
+
+/* Calm matte online indicator (no neon glow) */
+.hai-dot {
+  width: 6px;
+  height: 6px;
+  opacity: 0.9;
+}
+
+.hai-trigger {
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  padding: 0.6rem 0.95rem 0.6rem 0.7rem;
+}
+
+/* Calm hover lift on hairline showcase switcher */
+.atelier-switch-btn.is-active {
+  border-top: 2px solid var(--accent);
+}
+
+/* Clean custom selection color */
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ==========================================================================
+   2/10 AI Presence — Quiet Human-Crafted Luxury Refinement
+   ========================================================================== */
+
+/* Replace loud neon green WhatsApp sticker with matte Obsidian + Bone Cream pill */
+.wa-float {
+  background: var(--bg-card) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 3px !important;
+  padding: 0.62rem 1rem !important;
+  font-size: 0.78rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.04em !important;
+  box-shadow: none !important;
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+
+.wa-float:hover {
+  background: var(--surface-hover) !important;
+  border-color: var(--text) !important;
+  transform: none !important;
+}
+
+.wa-float svg {
+  color: var(--text);
+}
+
+/* Quiet matte Concierge launcher (zero sparkle/glow/neon) */
+.hai-trigger {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 3px !important;
+  font-size: 0.78rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.04em !important;
+  padding: 0.56rem 0.95rem 0.56rem 0.62rem !important;
+}
+
+.hai-trigger-icon,
+.hai-avatar {
+  background: var(--text) !important;
+  color: var(--bg) !important;
+  border-radius: 2px !important;
+}
+
+.hai-dot {
+  background: var(--accent) !important;
+  box-shadow: none !important;
+}
+
+/* Calm monochrome status pills on project thumbnails (no loud green glow) */
+.proof-pill,
+.proof-pill.is-client {
+  background: rgba(11, 11, 12, 0.9) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border-strong) !important;
+  font-size: 0.58rem !important;
+  letter-spacing: 0.14em !important;
+  padding: 0.24rem 0.55rem !important;
+}
+
+.proof-pill.is-client {
+  border-left: 2px solid var(--accent) !important;
+}
+
+/* Quiet editorial mobile bottom dock */
+.dock-btn--wa {
+  background: var(--surface-hover) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border);
+}
+
+.dock-btn--primary {
+  background: var(--text) !important;
+  color: var(--bg) !important;
+}
+
+/* Remove extra sparkle/neon contrast in Navbar CTA */
+.nav-cta {
+  border-radius: 3px !important;
+  box-shadow: none !important;
+}
+
+/* Subtle luxury typography restraint inside Showcase Switcher */
+.atelier-switch-btn {
+  padding: 0.7rem 0.72rem;
+}
+
+.atelier-switch-name {
+  letter-spacing: 0.015em;
+}
