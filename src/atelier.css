@@ -919,3 +919,46 @@ body::after {
   object-position: center top;
   display: block;
 }
+
+/* ==========================================================================
+   Deep Espresso Luxury Footer with Crisp Visible White HARRINGTON Wordmark
+   ========================================================================== */
+[data-theme="light"] .site-footer {
+  background: #1b1612;
+  color: #e9e2d4;
+  border-top: 1px solid rgba(246, 242, 234, 0.14);
+}
+
+[data-theme="light"] .site-footer strong {
+  color: #f6f2ea;
+}
+
+[data-theme="light"] .site-footer .footer-links a {
+  color: #d6cbb9;
+}
+
+[data-theme="light"] .site-footer .footer-links a:hover {
+  color: #f6f2ea;
+}
+
+[data-theme="light"] .site-footer .footer-links a::after {
+  background: #f6f2ea;
+}
+
+[data-theme="light"] .site-footer .footer-logo-wrap {
+  border-color: rgba(246, 242, 234, 0.24);
+}
+
+.footer-wordmark {
+  color: #f6f2ea !important;
+  -webkit-text-stroke: 0 !important;
+  opacity: 0.94;
+  letter-spacing: 0.14em;
+  margin-top: 2rem;
+}
+
+[data-theme="dark"] .footer-wordmark {
+  color: #f3ede2 !important;
+  -webkit-text-stroke: 0 !important;
+  opacity: 0.92;
+}
