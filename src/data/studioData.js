@@ -213,7 +213,7 @@ export const STUDIO_DATA = {
       title: "ChikaraTech",
       industry: "Japanese Language School & Enterprise IT Division · India, Malaysia & Japan",
       liveUrl: "https://chikaratech.vercel.app/",
-      previewImage: "/chikaratech-preview.jpg",
+      previewImage: "/chikaratech-preview.png",
       metrics: [
         { value: "5 Pages", label: "Course, Trainer & IT Hub" },
         { value: "4-Tab", label: "Kana & Kanji Audio Studio" },

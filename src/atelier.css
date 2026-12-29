@@ -3,27 +3,28 @@
    Restraint over spectacle. Architectural hairlines, matte surfaces, zero AI glow.
    ========================================================================== */
 
-:root {
-  --bg: #0b0b0c;
-  --bg-elevated: #111113;
-  --bg-card: #111113;
-  --bg-glass: rgba(11, 11, 12, 0.92);
-  --surface-hover: #17171a;
-  --border: rgba(242, 237, 228, 0.11);
-  --border-strong: rgba(242, 237, 228, 0.24);
+:root,
+[data-theme="light"] {
+  --bg: #f6f2ea;
+  --bg-elevated: #efe9dc;
+  --bg-card: #fcfaf5;
+  --bg-glass: rgba(246, 242, 234, 0.94);
+  --surface-hover: #eae2d2;
+  --border: rgba(27, 22, 18, 0.12);
+  --border-strong: rgba(27, 22, 18, 0.28);
   --specular: none;
 
-  --text: #f2ede4;
-  --text-muted: #9e978b;
-  --text-soft: #736d63;
+  --text: #1b1612;
+  --text-muted: #594f46;
+  --text-soft: #7a6e62;
 
-  --accent: #a82027;
-  --accent-bright: #cf3d45;
-  --accent-dim: rgba(168, 32, 39, 0.12);
-  --accent-ink: #f7f2e9;
+  --accent: #9a7b4f;
+  --accent-bright: #7d6139;
+  --accent-dim: rgba(154, 123, 79, 0.12);
+  --accent-ink: #faf6ef;
 
-  --emerald: #4b9c74;
-  --emerald-dim: rgba(75, 156, 116, 0.12);
+  --emerald: #2e6b4e;
+  --emerald-dim: rgba(46, 107, 78, 0.12);
 
   --radius-sm: 2px;
   --radius-md: 4px;
@@ -34,23 +35,26 @@
   --shadow-glow: none;
 }
 
-[data-theme="light"] {
-  --bg: #f6f2ea;
-  --bg-elevated: #efeae0;
-  --bg-card: #faf7f2;
-  --bg-glass: rgba(246, 242, 234, 0.94);
-  --surface-hover: #eae3d5;
-  --border: rgba(20, 19, 17, 0.12);
-  --border-strong: rgba(20, 19, 17, 0.28);
+[data-theme="dark"] {
+  --bg: #14110e;
+  --bg-elevated: #1c1814;
+  --bg-card: #1c1814;
+  --bg-glass: rgba(20, 17, 14, 0.92);
+  --surface-hover: #26201b;
+  --border: rgba(246, 242, 234, 0.12);
+  --border-strong: rgba(246, 242, 234, 0.26);
 
-  --text: #141311;
-  --text-muted: #565047;
-  --text-soft: #7a7266;
+  --text: #f3ede2;
+  --text-muted: #a69c8e;
+  --text-soft: #7c7266;
 
-  --accent: #8f1a20;
-  --accent-bright: #751318;
-  --accent-dim: rgba(143, 26, 32, 0.08);
-  --accent-ink: #faf7f2;
+  --accent: #b89867;
+  --accent-bright: #cfb282;
+  --accent-dim: rgba(184, 152, 103, 0.14);
+  --accent-ink: #14110e;
+
+  --emerald: #5fa381;
+  --emerald-dim: rgba(95, 163, 129, 0.14);
 }
 
 /* Kill AI-template grid lines, neon blobs, and pulsing shadows */
@@ -498,11 +502,11 @@ body {
 
 /* Subtle matte footer watermark */
 .footer-wordmark {
-  -webkit-text-stroke: 1px rgba(242, 237, 228, 0.09);
+  -webkit-text-stroke: 1px rgba(27, 22, 18, 0.12);
 }
 
-[data-theme="light"] .footer-wordmark {
-  -webkit-text-stroke: 1px rgba(20, 19, 17, 0.12);
+[data-theme="dark"] .footer-wordmark {
+  -webkit-text-stroke: 1px rgba(243, 237, 226, 0.1);
 }
 
 /* Mobile responsiveness */
@@ -773,12 +777,12 @@ body::after {
   box-shadow: none !important;
 }
 
-/* Calm monochrome status pills on project thumbnails (no loud green glow) */
+/* Calm editorial status pills on project thumbnails */
 .proof-pill,
 .proof-pill.is-client {
-  background: rgba(11, 11, 12, 0.9) !important;
-  color: var(--text) !important;
-  border: 1px solid var(--border-strong) !important;
+  background: rgba(27, 22, 18, 0.9) !important;
+  color: #f6f2ea !important;
+  border: 1px solid rgba(246, 242, 234, 0.22) !important;
   font-size: 0.58rem !important;
   letter-spacing: 0.14em !important;
   padding: 0.24rem 0.55rem !important;
@@ -813,4 +817,105 @@ body::after {
 
 .atelier-switch-name {
   letter-spacing: 0.015em;
+}
+
+/* ==========================================================================
+   Alternating Editorial Band Rhythm (Ivory → Deep Espresso → Warm Sand)
+   & Exact Uncropped 16:9 Showcase Framing
+   ========================================================================== */
+
+/* Deep Espresso signature metrics ledger band */
+[data-theme="light"] .atelier-ledger {
+  background: #1b1612;
+  border-color: rgba(246, 242, 234, 0.14);
+}
+
+[data-theme="light"] .atelier-ledger .ledger-cell {
+  border-right-color: rgba(246, 242, 234, 0.14);
+}
+
+[data-theme="light"] .atelier-ledger .ledger-value {
+  color: #f6f2ea;
+}
+
+[data-theme="light"] .atelier-ledger .ledger-label {
+  color: #c2b6a4;
+}
+
+/* Soft Warm Sand contrast band for Process section */
+[data-theme="light"] #process {
+  background: #efe9dc;
+}
+
+/* Deep Espresso signature Callback section */
+[data-theme="light"] .callback-card {
+  background: #1b1612;
+  border-color: #1b1612;
+  color: #f6f2ea;
+}
+
+[data-theme="light"] .callback-card .eyebrow {
+  color: #c9ab78;
+}
+
+[data-theme="light"] .callback-card .section-title {
+  color: #f6f2ea;
+}
+
+[data-theme="light"] .callback-card .serif-italic {
+  color: #d6b884;
+}
+
+[data-theme="light"] .callback-card .section-subtitle,
+[data-theme="light"] .callback-card .callback-trust {
+  color: #c6bba9;
+}
+
+[data-theme="light"] .callback-card .callback-trust svg {
+  color: #d6b884;
+}
+
+[data-theme="light"] .callback-card label {
+  color: #e6dfd2;
+}
+
+[data-theme="light"] .callback-card input,
+[data-theme="light"] .callback-card textarea {
+  background: #27201a;
+  border-color: rgba(246, 242, 234, 0.18);
+  color: #f6f2ea;
+}
+
+[data-theme="light"] .callback-card input::placeholder,
+[data-theme="light"] .callback-card textarea::placeholder {
+  color: #9e9280;
+}
+
+[data-theme="light"] .callback-card .btn--primary {
+  background: #f6f2ea;
+  color: #1b1612;
+  border-color: #f6f2ea;
+}
+
+[data-theme="light"] .callback-card .btn--primary:hover {
+  background: #c9ab78;
+  border-color: #c9ab78;
+  color: #1b1612;
+}
+
+/* Keep pills cleanly inside bottom-left of frame? No — top-left compact without obscuring headlines */
+.proof-pill {
+  top: 0.5rem;
+  left: 0.5rem;
+  font-size: 0.54rem !important;
+  padding: 0.18rem 0.45rem !important;
+}
+
+/* Ensure all 5 proof thumbs always show full horizontal composition */
+.proof-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
 }

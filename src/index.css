@@ -3618,19 +3618,24 @@ body::after {
 }
 
 @media (min-width: 960px) {
-  .proof-grid > .proof-card:first-child {
+  .proof-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .proof-grid > .proof-card:nth-child(1),
+  .proof-grid > .proof-card:nth-child(2) {
+    grid-column: span 3;
+  }
+  .proof-grid > .proof-card:nth-child(3),
+  .proof-grid > .proof-card:nth-child(4),
+  .proof-grid > .proof-card:nth-child(5) {
     grid-column: span 2;
   }
-  .proof-grid > .proof-card:first-child .proof-thumb-wrap {
-    flex: 1;
-  }
-  .proof-grid > .proof-card:first-child .proof-thumb {
-    height: 240px;
-    aspect-ratio: auto;
-  }
-  .proof-grid > .proof-card:nth-child(2) .proof-thumb {
-    height: 240px;
-    aspect-ratio: auto;
+  .proof-grid .proof-thumb {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center top;
   }
 }
 

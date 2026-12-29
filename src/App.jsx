@@ -25,8 +25,8 @@ function ScrollToTop() {
 export default function App() {
   const navigate = useNavigate();
   const [theme, setTheme] = useState(() => {
-    const saved = window.localStorage.getItem("hs_theme");
-    return saved === "light" ? "light" : "dark";
+    const saved = window.localStorage.getItem("hs_theme_v2");
+    return saved === "dark" ? "dark" : "light";
   });
 
   const [scope, setScope] = useState({
@@ -40,7 +40,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    window.localStorage.setItem("hs_theme", theme);
+    window.localStorage.setItem("hs_theme_v2", theme);
   }, [theme]);
 
   useEffect(() => {
