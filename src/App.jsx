@@ -25,8 +25,8 @@ function ScrollToTop() {
 export default function App() {
   const navigate = useNavigate();
   const [theme, setTheme] = useState(() => {
-    const saved = window.localStorage.getItem("hs_theme_v3");
-    return saved === "light" ? "light" : "dark";
+    const saved = window.localStorage.getItem("hs_theme_v4");
+    return saved === "dark" ? "dark" : "light";
   });
 
   const [scope, setScope] = useState({
@@ -40,7 +40,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    window.localStorage.setItem("hs_theme_v3", theme);
+    window.localStorage.setItem("hs_theme_v4", theme);
   }, [theme]);
 
   useEffect(() => {
@@ -72,7 +72,7 @@ export default function App() {
   const toggleTheme = () => {
     setTheme((prev) => {
       const next = prev === "light" ? "dark" : "light";
-      notify(next === "light" ? "Switched to Light Studio Theme" : "Switched to Obsidian Dark Theme");
+      notify(next === "light" ? "Switched to White & Teal Theme" : "Switched to Deep Teal Dark Theme");
       return next;
     });
   };

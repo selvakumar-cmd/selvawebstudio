@@ -1,36 +1,37 @@
 /* ==========================================================================
-   Harrington Studio — Flagship Tech & Design Agency System
-   Inspired by Stripe, Linear, HooBank & Swiss-Grid Portfolio Precision.
+   Harrington Studio — Crisp White & Deep Teal Agency System (2027 Trend)
+   Clean architectural light editorial aesthetic with optional Deep Teal dark mode.
    Zero WebGL/canvas loops · Zero scroll-blocking reveals · 60fps on low-end phones.
    ========================================================================== */
 
 :root,
-[data-theme="dark"] {
-  --bg: #070b14;
-  --bg-alt: #0b111e;
-  --bg-elevated: #0f1727;
-  --bg-card: #101829;
-  --bg-glass: rgba(7, 11, 20, 0.86);
-  --surface-hover: #151f33;
-  --border: rgba(226, 232, 240, 0.09);
-  --border-strong: rgba(226, 232, 240, 0.19);
-  --specular: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+[data-theme="light"] {
+  --bg: #ffffff;
+  --bg-alt: #f2f7f7;
+  --bg-elevated: #ffffff;
+  --bg-card: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.9);
+  --surface-hover: #e8f3f2;
+  --border: rgba(11, 46, 48, 0.1);
+  --border-strong: rgba(11, 46, 48, 0.22);
+  --specular: none;
 
-  --text: #f1f5f9;
-  --text-muted: #94a3b8;
-  --text-soft: #64748b;
+  --text: #0b2023;
+  --text-muted: #415a5e;
+  --text-soft: #5a7478;
 
-  --accent: #38bdf8;
-  --accent-bright: #67e8f9;
-  --accent-dim: rgba(56, 189, 248, 0.11);
-  --accent-ink: #04101c;
-  --accent-grad: linear-gradient(125deg, #e0f2fe 0%, #67e8f9 45%, #38bdf8 100%);
+  --accent: #0f766e;
+  --accent-bright: #0d5e58;
+  --accent-dim: rgba(15, 118, 110, 0.09);
+  --accent-ink: #ffffff;
+  --accent-grad: linear-gradient(125deg, #0b534e 0%, #0f766e 58%, #0d9488 100%);
 
-  --emerald: #34d399;
-  --emerald-dim: rgba(52, 211, 153, 0.12);
+  --emerald: #059669;
+  --emerald-dim: rgba(5, 150, 105, 0.1);
 
-  /* Modern Billion-Dollar Grotesk (replaces heritage serif Cinzel) */
+  /* Modern Grotesk Typography */
   --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display-ornate: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-serif: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   --radius-sm: 6px;
@@ -38,42 +39,49 @@
   --radius-lg: 16px;
   --radius-pill: 999px;
 
+  --shadow-card: 0 1px 2px rgba(11, 32, 35, 0.04);
+  --shadow-glow: 0 18px 42px -22px rgba(15, 118, 110, 0.26);
+  --shadow-frame: 0 24px 60px -30px rgba(11, 32, 35, 0.18);
+  --shadow-float: 0 14px 36px -14px rgba(11, 32, 35, 0.2);
+
+  --card-sheen: #ffffff;
+}
+
+[data-theme="dark"] {
+  --bg: #071a1c;
+  --bg-alt: #0a2326;
+  --bg-elevated: #0e2e32;
+  --bg-card: #0c292c;
+  --bg-glass: rgba(7, 26, 28, 0.88);
+  --surface-hover: #13393d;
+  --border: rgba(204, 240, 236, 0.1);
+  --border-strong: rgba(204, 240, 236, 0.22);
+  --specular: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  --text: #f0faf9;
+  --text-muted: #9cc0be;
+  --text-soft: #6e9896;
+
+  --accent: #2dd4bf;
+  --accent-bright: #5eead4;
+  --accent-dim: rgba(45, 212, 191, 0.12);
+  --accent-ink: #042120;
+  --accent-grad: linear-gradient(125deg, #ccfbf1 0%, #5eead4 48%, #14b8a6 100%);
+
+  --emerald: #34d399;
+  --emerald-dim: rgba(52, 211, 153, 0.12);
+
   --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
-  --shadow-glow: 0 18px 50px -24px rgba(56, 189, 248, 0.25);
+  --shadow-glow: 0 18px 50px -24px rgba(45, 212, 191, 0.24);
+  --shadow-frame: 0 28px 64px -28px rgba(0, 0, 0, 0.72);
+  --shadow-float: 0 14px 36px -14px rgba(0, 0, 0, 0.72);
 
   --card-sheen: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.055) 0%,
+    rgba(255, 255, 255, 0.05) 0%,
     rgba(255, 255, 255, 0.012) 48%,
-    rgba(15, 23, 39, 0.92) 100%
+    rgba(12, 41, 44, 0.94) 100%
   );
-}
-
-[data-theme="light"] {
-  --bg: #f8fafc;
-  --bg-alt: #f1f5f9;
-  --bg-elevated: #ffffff;
-  --bg-card: #ffffff;
-  --bg-glass: rgba(248, 250, 252, 0.9);
-  --surface-hover: #f1f5f9;
-  --border: rgba(15, 23, 42, 0.1);
-  --border-strong: rgba(15, 23, 42, 0.22);
-  --specular: none;
-
-  --text: #0f172a;
-  --text-muted: #475569;
-  --text-soft: #64748b;
-
-  --accent: #0284c7;
-  --accent-bright: #0369a1;
-  --accent-dim: rgba(2, 132, 199, 0.1);
-  --accent-ink: #ffffff;
-  --accent-grad: linear-gradient(125deg, #0f172a 0%, #0284c7 100%);
-
-  --emerald: #059669;
-  --emerald-dim: rgba(5, 150, 105, 0.1);
-
-  --card-sheen: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
 }
 
 /* Kill heavy JS/canvas/noise loops — pure zero-lag compositor visuals */
@@ -95,11 +103,15 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Frosted glass sticky header (Stripe / Linear / Ganesh style) */
+/* Frosted glass sticky header */
 .site-header {
   background: var(--bg-glass);
   border-bottom: 1px solid var(--border);
   backdrop-filter: saturate(140%) blur(12px);
+}
+
+.site-header.is-scrolled {
+  box-shadow: 0 8px 28px -22px rgba(11, 32, 35, 0.2);
 }
 
 .brand-logo-wrap,
@@ -114,12 +126,23 @@ body {
 .brand-name {
   font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
+  color: var(--text);
+}
+
+.brand-sub {
+  color: var(--text-soft);
 }
 
 .nav-links a {
   font-weight: 500;
   font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.nav-links a:hover,
+.nav-links a.is-active {
+  color: var(--accent-bright);
 }
 
 .nav-links a::after {
@@ -127,7 +150,19 @@ body {
   background: var(--accent);
 }
 
-/* Billion-dollar modern crisp buttons */
+.theme-toggle {
+  background: var(--bg-alt);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent-bright);
+  background: var(--accent-dim);
+}
+
+/* Modern crisp buttons */
 .btn {
   border-radius: 999px;
   font-weight: 600;
@@ -147,16 +182,15 @@ body {
 
 .btn--primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 10px 28px -10px rgba(56, 189, 248, 0.55) !important;
+  box-shadow: 0 10px 26px -10px rgba(15, 118, 110, 0.45) !important;
 }
 
-[data-theme="light"] .btn--primary {
-  background: #0f172a;
-  color: #ffffff;
+[data-theme="dark"] .btn--primary:hover {
+  box-shadow: 0 10px 28px -10px rgba(45, 212, 191, 0.5) !important;
 }
 
 .btn--secondary {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-card);
   color: var(--text);
   border: 1px solid var(--border-strong);
 }
@@ -164,6 +198,7 @@ body {
 .btn--secondary:hover {
   background: var(--surface-hover);
   border-color: var(--accent);
+  color: var(--accent-bright);
   transform: translateY(-1px);
 }
 
@@ -172,21 +207,22 @@ body {
   font-size: 0.8rem;
 }
 
-/* Hero with pure CSS atmospheric studio lighting (0% GPU loop cost!) */
+/* Hero with pure CSS atmospheric lighting (0% GPU loop cost!) */
 .atelier-hero {
   position: relative;
   overflow: hidden;
   padding: clamp(2rem, 3.8vw, 3.25rem) 0 clamp(2.5rem, 4.5vw, 3.75rem);
   background:
-    radial-gradient(62% 58% at 78% 28%, rgba(56, 189, 248, 0.14), transparent 72%),
-    radial-gradient(45% 42% at 14% 12%, rgba(99, 102, 241, 0.1), transparent 70%),
+    radial-gradient(60% 58% at 82% 20%, rgba(15, 118, 110, 0.065), transparent 72%),
+    radial-gradient(42% 38% at 8% 8%, rgba(20, 184, 166, 0.05), transparent 70%),
     var(--bg);
   border-bottom: 1px solid var(--border);
 }
 
-[data-theme="light"] .atelier-hero {
+[data-theme="dark"] .atelier-hero {
   background:
-    radial-gradient(62% 58% at 78% 28%, rgba(2, 132, 199, 0.09), transparent 72%),
+    radial-gradient(62% 58% at 78% 28%, rgba(45, 212, 191, 0.13), transparent 72%),
+    radial-gradient(45% 42% at 14% 12%, rgba(15, 118, 110, 0.16), transparent 70%),
     var(--bg);
 }
 
@@ -245,6 +281,7 @@ body {
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: -0.032em;
+  color: var(--text);
   text-wrap: balance;
 }
 
@@ -252,7 +289,7 @@ body {
   font-family: var(--font-display);
   font-style: normal;
   font-weight: 700;
-  color: var(--accent-bright);
+  color: var(--accent);
 }
 
 .eyebrow {
@@ -279,7 +316,7 @@ body {
   gap: 0.75rem;
 }
 
-/* Metallic dark glass showcase frame (HooBank / Linear inspired) */
+/* Crisp architectural showcase frame */
 .atelier-showcase {
   display: flex;
   flex-direction: column;
@@ -294,8 +331,8 @@ body {
   overflow: hidden;
   text-decoration: none;
   color: var(--text);
-  box-shadow: 0 28px 64px -28px rgba(0, 0, 0, 0.75);
-  transition: border-color 220ms ease, transform 240ms ease;
+  box-shadow: var(--shadow-frame);
+  transition: border-color 220ms ease, transform 240ms ease, box-shadow 220ms ease;
 }
 
 .atelier-frame:hover {
@@ -330,6 +367,7 @@ body {
   display: block;
   font-size: 0.94rem;
   font-weight: 600;
+  color: var(--text);
 }
 
 .atelier-frame-bar span {
@@ -399,7 +437,7 @@ body {
   white-space: nowrap;
 }
 
-/* Crisp alternating section band rhythm (Ganesh / IT-Company style) */
+/* Alternating White / Soft Teal-Mist section rhythm */
 .atelier-ledger {
   background: var(--bg-alt);
   border-bottom: 1px solid var(--border);
@@ -439,6 +477,7 @@ body {
 .ledger-label {
   font-family: var(--font-mono);
   font-size: 0.68rem;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent-bright);
@@ -447,6 +486,7 @@ body {
 .section {
   padding: clamp(3.75rem, 6.5vw, 5.75rem) 0;
   border-bottom: 1px solid var(--border);
+  background: var(--bg);
 }
 
 #process {
@@ -457,7 +497,7 @@ body {
   background: var(--bg-alt);
 }
 
-/* Metallic dark glass cards across all sections */
+/* Clean crisp cards across all sections */
 .proof-card,
 .process-tab-btn,
 .process-detail-panel,
@@ -474,7 +514,9 @@ body {
 }
 
 .proof-card:hover,
-.package-card:hover {
+.package-card:hover,
+.case-card:hover,
+.industry-card:hover {
   border-color: var(--accent);
   box-shadow: var(--shadow-glow);
   transform: translateY(-2px);
@@ -482,7 +524,7 @@ body {
 
 .package-card.is-popular {
   border-color: var(--accent);
-  box-shadow: 0 22px 54px -26px rgba(56, 189, 248, 0.35);
+  box-shadow: 0 22px 48px -26px rgba(15, 118, 110, 0.32);
 }
 
 .proof-thumb {
@@ -499,24 +541,36 @@ body {
   left: 0.55rem;
   border-radius: 999px;
   font-size: 0.58rem !important;
+  font-weight: 600 !important;
   letter-spacing: 0.08em !important;
-  padding: 0.22rem 0.6rem !important;
-  background: rgba(7, 11, 20, 0.88) !important;
-  color: #f1f5f9 !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  padding: 0.24rem 0.65rem !important;
+  background: rgba(7, 37, 38, 0.88) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
   backdrop-filter: blur(8px);
 }
 
 .proof-pill.is-client {
-  border-color: rgba(56, 189, 248, 0.48) !important;
-  color: #67e8f9 !important;
+  background: #0f766e !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .proof-pill.is-client {
+  background: rgba(7, 37, 38, 0.9) !important;
+  border-color: rgba(45, 212, 191, 0.5) !important;
+  color: #5eead4 !important;
 }
 
 .proof-review-bar {
   border-radius: 14px;
-  background: var(--bg-card);
+  background: var(--bg-alt);
   border: 1px solid var(--border);
   border-left: 3px solid var(--accent);
+}
+
+.proof-review-stars {
+  color: var(--accent);
 }
 
 .process-tab-btn.is-active {
@@ -561,6 +615,7 @@ body {
 .atelier-srv-main .service-title {
   margin-bottom: 0.45rem;
   font-weight: 700;
+  color: var(--text);
 }
 
 .atelier-srv-main .service-ideal {
@@ -595,40 +650,72 @@ body {
 .callback-card {
   padding: 2.35rem;
   border-color: var(--border-strong);
+  box-shadow: var(--shadow-card);
 }
 
 .cta-banner {
   background:
-    radial-gradient(60% 100% at 88% 50%, rgba(56, 189, 248, 0.14), transparent 70%),
-    var(--card-sheen);
+    radial-gradient(60% 100% at 88% 50%, rgba(15, 118, 110, 0.08), transparent 70%),
+    var(--bg-alt);
   border: 1px solid var(--border-strong);
   padding: clamp(2.1rem, 4vw, 3.25rem);
 }
 
-/* Crisp dark footer + bold visible white HARRINGTON wordmark */
+.cta-banner h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.cta-banner h2 .serif-italic,
+.cta-banner h2 span {
+  font-family: var(--font-display) !important;
+  font-style: normal !important;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+[data-theme="dark"] .cta-banner {
+  background:
+    radial-gradient(60% 100% at 88% 50%, rgba(45, 212, 191, 0.14), transparent 70%),
+    var(--card-sheen);
+}
+
+/* Signature Deep Teal footer anchor + bold visible white HARRINGTON wordmark */
 .site-footer {
-  background: #05080f;
-  color: #cbd5e1;
-  border-top: 1px solid var(--border);
+  background: #072526;
+  color: #cbe3e1;
+  border-top: 1px solid rgba(204, 240, 236, 0.12);
+}
+
+.site-footer .footer-inner,
+.site-footer .footer-brand,
+.site-footer .footer-brand span {
+  color: #b9dad7 !important;
 }
 
 .site-footer strong {
-  color: #f8fafc;
+  color: #f4fbfa !important;
 }
 
 .site-footer .footer-links a {
-  color: #94a3b8;
+  color: #b9dad7;
   text-decoration: none;
 }
 
 .site-footer .footer-links a:hover {
-  color: #38bdf8;
+  color: #5eead4;
+}
+
+.site-footer .footer-logo-wrap {
+  border-color: rgba(255, 255, 255, 0.22);
 }
 
 .footer-wordmark {
-  color: #f8fafc !important;
+  color: #f4fbfa !important;
   -webkit-text-stroke: 0 !important;
-  opacity: 0.94;
+  opacity: 0.95;
   font-family: var(--font-display);
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -636,6 +723,14 @@ body {
 }
 
 /* Sleek floating controls */
+.hai-panel {
+  box-shadow: 0 24px 60px -18px rgba(11, 32, 35, 0.28), 0 0 0 1px rgba(15, 118, 110, 0.12) !important;
+}
+
+[data-theme="dark"] .hai-panel {
+  box-shadow: 0 26px 64px -18px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(45, 212, 191, 0.2) !important;
+}
+
 .hai-trigger {
   border-radius: 999px !important;
   background: var(--bg-card) !important;
@@ -644,7 +739,7 @@ body {
   font-size: 0.8rem !important;
   font-weight: 600 !important;
   padding: 0.56rem 0.98rem 0.56rem 0.62rem !important;
-  box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.8) !important;
+  box-shadow: var(--shadow-float) !important;
 }
 
 .hai-trigger:hover {
@@ -671,6 +766,12 @@ body {
   border: 0 !important;
   border-radius: 999px !important;
   box-shadow: 0 14px 30px -10px rgba(37, 211, 102, 0.45) !important;
+}
+
+.mobile-drawer {
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-strong);
+  box-shadow: 0 20px 44px -20px rgba(11, 32, 35, 0.25);
 }
 
 ::selection {
@@ -725,6 +826,7 @@ body {
     left: 0.5rem;
     right: 0.5rem;
     bottom: 0.5rem;
+    box-shadow: 0 14px 32px -12px rgba(11, 32, 35, 0.24) !important;
   }
 
   .dock-btn {
@@ -734,5 +836,9 @@ body {
   .dock-btn--primary {
     background: var(--accent-grad) !important;
     color: var(--accent-ink) !important;
+  }
+
+  .site-footer {
+    padding-bottom: 8.2rem;
   }
 }
