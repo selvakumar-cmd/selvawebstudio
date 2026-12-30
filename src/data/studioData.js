@@ -18,7 +18,7 @@ export const STUDIO_DATA = {
 
   heroMetrics: [
     { value: "48 Hrs", label: "First Visual Draft" },
-    { value: "1 Week", label: "Flagship Launch Speed" },
+    { value: "Fast", label: "Rapid Launch Delivery" },
     { value: "5.0 ★", label: "Verified Client Rating" }
   ],
 
@@ -29,11 +29,11 @@ export const STUDIO_DATA = {
     storyParagraphs: [
       "Most founders and business owners face a frustrating trade-off online: either hire an unreliable freelancer who misses deadlines and ships broken templates, or pay a bloated agency where slow account-manager handoffs stretch a two-week build into months.",
       "I work independently from my home workspace in Chennai—handling every stage directly with you, from strategy and UI craft to full-stack React & Admin CRM engineering and live cloud launch. 100% of your investment goes straight into speed, reliability, and conversion.",
-      "Within 48 hours of kickoff, you see a real interactive first look of your website—proven by our 1-week launch and verified 5/5 client review from New Look Designer Studio."
+      "Within 48 hours of kickoff, you see a real interactive first look of your website—followed by fast, direct-founder execution proven by our verified 5/5 client review from New Look Designer Studio."
     ],
     founderStats: [
       { value: "2 Days", label: "First Interactive Draft" },
-      { value: "7 Days", label: "Full Client Launch Proven" },
+      { value: "Fast", label: "Rapid Launch Delivery" },
       { value: "100%", label: "Direct Founder Execution" },
       { value: "24 Hrs", label: "Revision Turnaround" }
     ],
@@ -430,14 +430,14 @@ export const STUDIO_DATA = {
     {
       step: "03",
       title: "Build & Rapid Revisions",
-      duration: "Days 3–6",
+      duration: "Build Phase",
       description:
         "Clean React frontend + backend engineering with WhatsApp booking, galleries, or Admin CRMs—refined promptly based on your feedback."
     },
     {
       step: "04",
       title: "Launch, Handover & Care",
-      duration: "Day 7+",
+      duration: "Launch Day",
       description:
         "We deploy to fast cloud hosting, connect your domain & SSL, test across devices, and guide your team on managing updates."
     }
@@ -448,7 +448,7 @@ export const STUDIO_DATA = {
       id: "starter-brand",
       name: "Starter Brand Website",
       badge: "Fast Launch",
-      timeline: "5–7 Days",
+      timeline: "Fast Turnaround",
       idealFor: "Consultants, local businesses & service providers",
       projectType: "Business Website",
       summary:
@@ -512,7 +512,7 @@ export const STUDIO_DATA = {
     },
     {
       q: "How fast can I see a first look of my website?",
-      a: "We deliver an interactive first draft within 48 hours of kickoff so you can review the look, feel, and structure early—and we turned around the complete 7-page New Look Designer Studio launch in just one week."
+      a: "We deliver an interactive first draft within 48 hours of kickoff so you can review the look, feel, and structure early—followed by fast, milestone-based delivery matched to your exact scope."
     },
     {
       q: "Can I see a real client website and verified review?",

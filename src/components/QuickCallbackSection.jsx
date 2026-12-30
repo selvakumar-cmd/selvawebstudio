@@ -1,6 +1,7 @@
-import { ArrowUpRight, MessageCircle, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Mail, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { STUDIO_DATA } from "../data/studioData";
+import { KineticText } from "./MotionPrimitives.jsx";
 
 export default function QuickCallbackSection({ sectionNum = "04" }) {
   const { brand } = STUDIO_DATA;
@@ -40,26 +41,36 @@ export default function QuickCallbackSection({ sectionNum = "04" }) {
   return (
     <section id="callback" className="section callback-section">
       <div className="container">
-        <div className="callback-card">
-          <div className="callback-copy">
-            <span className="eyebrow">{sectionNum} / Request a Call Back</span>
-            <h2 className="section-title">
-              Tell us what you need—get a{" "}
-              <span className="serif-italic">direct founder reply.</span>
-            </h2>
-            <p className="section-subtitle">
-              Skip long forms. Share your business type and goal in 15 seconds and receive a
-              clear timeline &amp; 48-hour draft plan directly from {brand.founder}.
-            </p>
-            <div className="callback-trust">
-              <span>
-                <ShieldCheck size={15} /> Direct reply from {brand.founder} · No spam
-              </span>
-              <span>Mon–Sat · 9:30 AM – 8:30 PM IST</span>
+        <div className="callback-split">
+          <div className="callback-aside">
+            <div>
+              <span className="eyebrow eyebrow--light">{sectionNum} / Request a Call Back</span>
+              <h2 className="section-title callback-aside-title">
+                <KineticText text="Direct line to the founder building your site." />
+              </h2>
+              <p className="callback-aside-lead">
+                Share your business type and goal in 15 seconds. You receive a clear written scope,
+                timeline, and 48-hour first-draft plan directly from {brand.founder}.
+              </p>
+            </div>
+
+            <div className="callback-direct-list">
+              <a href={`tel:+${brand.phoneRaw}`} className="callback-direct-item">
+                <Phone size={15} />
+                <span>{brand.phoneDisplay}</span>
+              </a>
+              <a href={`mailto:${brand.email}`} className="callback-direct-item">
+                <Mail size={15} />
+                <span>{brand.email}</span>
+              </a>
+              <div className="callback-trust-note">
+                <ShieldCheck size={15} />
+                <span>Mon–Sat · 9:30 AM – 8:30 PM IST · Zero spam</span>
+              </div>
             </div>
           </div>
 
-          <form className="callback-form" onSubmit={handleSubmit}>
+          <form className="callback-form-panel" onSubmit={handleSubmit}>
             <div className="callback-row">
               <div className="field">
                 <label htmlFor="cb-name">Your Name *</label>
@@ -91,7 +102,7 @@ export default function QuickCallbackSection({ sectionNum = "04" }) {
               <textarea
                 id="cb-req"
                 name="requirement"
-                rows={3}
+                rows={4}
                 value={form.requirement}
                 onChange={onChange}
                 placeholder="Business type, pages or Admin CRM needs, target launch week..."

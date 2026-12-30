@@ -10,8 +10,16 @@ const SHORT_LABELS = {
   "kestrel-architecture": "Kestrel"
 };
 
+function getDisplayHost(url) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
+
 export default function Hero() {
-  const { clientProjects } = STUDIO_DATA;
+  const { brand, clientProjects } = STUDIO_DATA;
   const featured = clientProjects.slice(0, 4);
   const [activeIdx, setActiveIdx] = useState(0);
   const activeProject = featured[activeIdx] || featured[0];
@@ -20,8 +28,11 @@ export default function Hero() {
     <section className="hero atelier-hero">
       <div className="container atelier-hero-inner">
         <div className="atelier-hero-top">
-          <span className="atelier-meta">Chennai · Remote Worldwide</span>
-          <span className="atelier-meta">Independent Web &amp; CRM Practice</span>
+          <span className="atelier-availability">
+            <span className="atelier-live-dot" aria-hidden="true" />
+            Accepting New Client Projects · Chennai &amp; Remote Worldwide
+          </span>
+          <span className="atelier-meta">Est. Direct-Founder Studio</span>
         </div>
 
         <div className="atelier-hero-grid">
@@ -39,11 +50,19 @@ export default function Hero() {
 
             <div className="hero-ctas atelier-ctas">
               <Link to="/contact" className="btn btn--primary">
-                Start a Project
+                Start a Project <ArrowUpRight size={15} />
               </Link>
               <Link to="/work" className="btn btn--secondary">
                 Selected Work ({clientProjects.length})
               </Link>
+            </div>
+
+            <div className="atelier-trust-line">
+              <span>Direct with {brand.founder}</span>
+              <span className="atelier-sep" aria-hidden="true">·</span>
+              <span>5.0 ★ Verified Review</span>
+              <span className="atelier-sep" aria-hidden="true">·</span>
+              <span>No agency handoffs</span>
             </div>
           </div>
 
@@ -56,18 +75,35 @@ export default function Hero() {
                 className="atelier-frame"
                 aria-label={`Open live site: ${activeProject.title}`}
               >
-                <img
-                  src={activeProject.previewImage}
-                  alt={`${activeProject.title} — ${activeProject.industry}`}
-                  className="atelier-frame-img"
-                />
+                <div className="atelier-browser-bar" aria-hidden="true">
+                  <div className="atelier-browser-dots">
+                    <span />
+                    <span />
+                    <span />
+                  </div>
+                  <div className="atelier-browser-url">
+                    {getDisplayHost(activeProject.liveUrl)}
+                  </div>
+                  <ArrowUpRight size={13} className="atelier-browser-ext" />
+                </div>
+
+                <div className="atelier-frame-media">
+                  <img
+                    src={activeProject.previewImage}
+                    alt={`${activeProject.title} — ${activeProject.industry}`}
+                    className="atelier-frame-img"
+                  />
+                </div>
+
                 <div className="atelier-frame-bar">
                   <div>
                     <strong>{activeProject.title}</strong>
-                    <span>{activeProject.metrics[0]?.value} · {activeProject.metrics[1]?.value}</span>
+                    <span>
+                      {activeProject.metrics[0]?.value} · {activeProject.metrics[1]?.value}
+                    </span>
                   </div>
                   <span className="atelier-frame-link">
-                    0{activeIdx + 1} / 0{featured.length} · Visit <ArrowUpRight size={13} />
+                    0{activeIdx + 1} / 0{featured.length} · Visit Live <ArrowUpRight size={13} />
                   </span>
                 </div>
               </a>
@@ -83,7 +119,9 @@ export default function Hero() {
                     onClick={() => setActiveIdx(idx)}
                   >
                     <span className="atelier-switch-num">0{idx + 1}</span>
-                    <span className="atelier-switch-name">{SHORT_LABELS[proj.id] || proj.title}</span>
+                    <span className="atelier-switch-name">
+                      {SHORT_LABELS[proj.id] || proj.title}
+                    </span>
                   </button>
                 ))}
               </div>

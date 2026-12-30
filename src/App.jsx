@@ -4,13 +4,12 @@ import Lenis from "lenis";
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { Footer, WhatsAppFloat } from "./components/FaqAndFooter.jsx";
-import HarringtonAssistant from "./components/HarringtonAssistant.jsx";
-import { ScrollProgressBar } from "./components/MotionPrimitives.jsx";
 import Navbar from "./components/Navbar.jsx";
 import HomePage from "./pages/HomePage.jsx";
 
 const AboutPage = lazy(() => import("./pages/AboutPage.jsx"));
 const ContactPage = lazy(() => import("./pages/ContactPage.jsx"));
+const PricingPage = lazy(() => import("./pages/PricingPage.jsx"));
 const ServicesPage = lazy(() => import("./pages/ServicesPage.jsx"));
 const WorkPage = lazy(() => import("./pages/WorkPage.jsx"));
 
@@ -57,7 +56,17 @@ export default function App() {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
-    return () => {
+    const handleApplyEstimate = ({ projectType, packageName }) => {
+    setScope((prev) => ({
+      ...prev,
+      projectType,
+      packageName
+    }));
+    navigate("/contact");
+    notify(`Estimate loaded: ${packageName}`);
+  };
+
+  return () => {
       gsap.ticker.remove(tick);
       lenis.destroy();
     };
@@ -72,7 +81,7 @@ export default function App() {
   const toggleTheme = () => {
     setTheme((prev) => {
       const next = prev === "light" ? "dark" : "light";
-      notify(next === "light" ? "Switched to White & Teal Theme" : "Switched to Deep Teal Dark Theme");
+      notify(next === "light" ? "Switched to Soft Half-White Theme" : "Switched to Obsidian Dark Theme");
       return next;
     });
   };
@@ -101,9 +110,18 @@ export default function App() {
     );
   };
 
+  const handleApplyEstimate = ({ projectType, packageName }) => {
+    setScope((prev) => ({
+      ...prev,
+      projectType,
+      packageName
+    }));
+    navigate("/contact");
+    notify(`Estimate loaded: ${packageName}`);
+  };
+
   return (
     <>
-      <ScrollProgressBar />
       <ScrollToTop />
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <main id="top">
@@ -119,6 +137,10 @@ export default function App() {
             element={<ServicesPage onSelectPackage={handleSelectPackage} />}
           />
           <Route
+            path="/pricing"
+            element={<PricingPage onApplyEstimate={handleApplyEstimate} />}
+          />
+          <Route
             path="/work"
             element={<WorkPage onSelectSimilar={handleSelectSimilar} />}
           />
@@ -132,7 +154,6 @@ export default function App() {
       </main>
       <Footer />
       <WhatsAppFloat />
-      <HarringtonAssistant />
       <div className={`toast ${toastMsg ? "is-visible" : ""}`} role="status" aria-live="polite">
         {toastMsg}
       </div>

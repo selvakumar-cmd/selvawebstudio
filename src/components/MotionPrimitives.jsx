@@ -396,7 +396,7 @@ export function CountUpMetric({ value, className = "" }) {
  * Rotating circular studio stamp (eurouplift.com style) in Champagne Gold.
  */
 export function RotatingStamp({
-  label = "48-HR DRAFT • 1-WEEK LAUNCH • 5.0 ★ RATED • ",
+  label = "48-HR DRAFT • FAST DELIVERY • 5.0 ★ RATED • ",
   className = ""
 }) {
   return (
@@ -504,7 +504,7 @@ export function OrbitMetricsSection({ items = [] }) {
               Let the <span className="orbit-hub-pill">results</span> speak.
             </h2>
             <p className="orbit-hub-sub">
-              48-hour first visual drafts, 1-week launches, and direct-founder execution.
+              48-hour first visual drafts, fast production delivery, and direct-founder execution.
             </p>
             <a href="/contact" className="btn btn--primary orbit-hub-cta">
               Get Started

@@ -1,3 +1,4 @@
+import AdvancedSolutions from "../components/AdvancedSolutions.jsx";
 import CtaBanner from "../components/CtaBanner.jsx";
 import PageHero from "../components/PageHero.jsx";
 import Services from "../components/Services.jsx";
@@ -28,6 +29,7 @@ export default function ServicesPage({ onSelectPackage }) {
       <Services sectionNum="01" />
       <Industries sectionNum="02" />
       <Packages onSelectPackage={onSelectPackage} sectionNum="03" />
+      <AdvancedSolutions sectionNum="04" />
       <CtaBanner />
     </>
   );

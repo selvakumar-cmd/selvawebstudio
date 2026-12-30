@@ -47,6 +47,17 @@ const ROUTES = [
       "Custom React websites, e-commerce & booking catalogs, live Supabase Admin CRMs, AI assistants, analytics dashboards, and cloud care."
   },
   {
+    route: "pricing",
+    image: "https://harringtonstudio.vercel.app/services-hero.jpg",
+    breadcrumbName: "Pricing",
+    title: "Pricing Calculator | Harrington Studio — Transparent Website Estimates",
+    description:
+      "Build your own website estimate with our interactive menu-card pricing calculator. Starter ₹10k–₹15k, Recommended ₹55k, Digital Marketing add-on ₹10k, and custom Admin CRMs.",
+    heading: "Interactive Pricing Calculator — Harrington Studio",
+    summary:
+      "Estimate your website project live: Single-page Starter (₹10k–₹15k), Recommended Multi-Page + SEO (₹55k), Digital Marketing add-on (₹10k), and custom Admin Panels."
+  },
+  {
     route: "work",
     image: "https://harringtonstudio.vercel.app/work-hero.jpg",
     breadcrumbName: "Client Work",

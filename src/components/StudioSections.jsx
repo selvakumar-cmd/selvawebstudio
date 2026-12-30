@@ -1,7 +1,8 @@
-import { Check } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { STUDIO_DATA } from "../data/studioData";
-import { KineticText, Reveal, TiltCard } from "./MotionPrimitives.jsx";
+import { KineticText } from "./MotionPrimitives.jsx";
 
 export function Industries({ sectionNum = "02" }) {
   return (
@@ -23,19 +24,41 @@ export function Industries({ sectionNum = "02" }) {
             </div>
           ))}
         </div>
+
+        <div className="pkg-calc-link-row">
+          <Link to="/pricing" className="btn btn--secondary btn--sm">
+            Open Interactive Pricing Calculator <ArrowUpRight size={15} />
+          </Link>
+        </div>
       </div>
     </section>
   );
 }
 
 const STAGE_OUTPUTS = {
-  "01": ["Goal & audience mapping", "Feature list & page architecture", "Written timeline & direct-founder quote"],
-  "02": ["Live interactive homepage draft", "Typography, Crimson/Brand palette & mobile flow", "Early direction check before full build"],
-  "03": ["Production React + backend/CRM code", "WhatsApp booking & SEO metadata wired in", "Prompt revisions until every detail feels right"],
-  "04": ["Fast Vercel cloud deployment + SSL", "Domain connection & device QA", "Handover walkthrough & ongoing care"]
+  "01": [
+    "Goal & audience mapping",
+    "Feature list & page architecture",
+    "Written timeline & direct-founder quote"
+  ],
+  "02": [
+    "Live interactive homepage draft",
+    "Bespoke typography, palette & mobile flow",
+    "Early direction check before full build"
+  ],
+  "03": [
+    "Production React + backend/CRM code",
+    "WhatsApp booking & SEO metadata wired in",
+    "Prompt revisions until every detail feels right"
+  ],
+  "04": [
+    "Fast Vercel cloud deployment + SSL",
+    "Domain connection & device QA",
+    "Handover walkthrough & ongoing care"
+  ]
 };
 
-export function Process({ sectionNum = "03" }) {
+export function Process({ sectionNum = "02" }) {
   const [activeStep, setActiveStep] = useState(STUDIO_DATA.process[0].step);
   const current =
     STUDIO_DATA.process.find((item) => item.step === activeStep) || STUDIO_DATA.process[0];
@@ -65,7 +88,7 @@ export function Process({ sectionNum = "03" }) {
                 onClick={() => setActiveStep(item.step)}
               >
                 <div className="process-meta">
-                  <span className="process-step">STEP {item.step}</span>
+                  <span className="process-step">{item.step}</span>
                   <span className="process-duration">{item.duration}</span>
                 </div>
                 <strong>{item.title}</strong>
@@ -75,7 +98,9 @@ export function Process({ sectionNum = "03" }) {
 
           <div className="process-detail-panel" role="tabpanel">
             <div className="process-detail-top">
-              <span className="eyebrow">STEP {current.step} · {current.duration}</span>
+              <span className="eyebrow">
+                Phase {current.step} · {current.duration}
+              </span>
               <span className="hsp-live-pill">Direct Founder</span>
             </div>
             <h3>{current.title}</h3>
@@ -95,57 +120,62 @@ export function Process({ sectionNum = "03" }) {
   );
 }
 
-export function Packages({ onSelectPackage, sectionNum = "04" }) {
+export function Packages({ onSelectPackage, sectionNum = "03" }) {
   return (
     <section id="packages" className="section">
       <div className="container">
         <div className="section-header section-header--split">
           <div>
-            <span className="eyebrow">{sectionNum} / Engagement Packages</span>
+            <span className="eyebrow">{sectionNum} / Engagement Scopes</span>
             <h2 className="section-title">
               <KineticText text="Clear scopes built around your" />{" "}
               <span className="serif-italic">growth stage.</span>
             </h2>
           </div>
           <p className="section-subtitle">
-            Select a package below to pre-fill your scope brief and receive a tailored quote via
-            WhatsApp or Email.
+            Select a scope below to pre-fill your project brief and receive a tailored written
+            quote directly from Selvakumar S.
           </p>
         </div>
 
         <div className="packages-grid">
-          {STUDIO_DATA.packages.map((pkg, idx) => (
-            <Reveal key={pkg.id} delay={idx * 0.06}>
-              <TiltCard
-                className={`package-card ${pkg.featured ? "package-card--featured" : ""}`}
-              >
-                <div className="package-intro">
-                  <div className="package-top">
-                    <span className="package-badge">{pkg.badge}</span>
-                    <span className="package-timeline">{pkg.timeline}</span>
-                  </div>
-                  <h3 className="package-name">{pkg.name}</h3>
-                  <p className="package-ideal">Best for: {pkg.idealFor}</p>
-                  <p className="package-summary">{pkg.summary}</p>
+          {STUDIO_DATA.packages.map((pkg) => (
+            <article
+              key={pkg.id}
+              className={`package-card ${pkg.featured ? "package-card--featured" : ""}`}
+            >
+              <div className="package-intro">
+                <div className="package-top">
+                  <span className="package-badge">{pkg.badge}</span>
+                  <span className="package-timeline">{pkg.timeline}</span>
                 </div>
-                <ul className="package-features">
-                  {pkg.features.map((feat) => (
-                    <li key={feat}>
-                      <Check size={15} className="pkg-check" aria-hidden="true" />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-                <button
-                  type="button"
-                  className={`btn ${pkg.featured ? "btn--primary" : "btn--secondary"} btn--block`}
-                  onClick={() => onSelectPackage(pkg)}
-                >
-                  {pkg.ctaText}
-                </button>
-              </TiltCard>
-            </Reveal>
+                <h3 className="package-name">{pkg.name}</h3>
+                <p className="package-ideal">Best for: {pkg.idealFor}</p>
+                <p className="package-summary">{pkg.summary}</p>
+              </div>
+              <ul className="package-features">
+                {pkg.features.map((feat) => (
+                  <li key={feat}>
+                    <Check size={15} className="pkg-check" aria-hidden="true" />
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+              <button
+                type="button"
+                className={`btn ${pkg.featured ? "btn--featured-invert" : "btn--secondary"} btn--block`}
+                onClick={() => onSelectPackage(pkg)}
+              >
+                {pkg.ctaText}
+              </button>
+            </article>
           ))}
+        </div>
+
+        <div className="pkg-calc-link-row">
+          <Link to="/pricing" className="btn btn--secondary btn--sm">
+            Open Interactive Pricing Calculator <ArrowUpRight size={15} />
+          </Link>
         </div>
       </div>
     </section>

@@ -72,6 +72,7 @@ export function Footer() {
         <div className="footer-links">
           <Link to="/about">About</Link>
           <Link to="/services">Services</Link>
+          <Link to="/pricing">Pricing</Link>
           <Link to="/work">Client Work</Link>
           <Link to="/contact">Contact</Link>
           <a

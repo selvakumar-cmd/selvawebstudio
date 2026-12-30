@@ -12,7 +12,7 @@ export default function FeaturedProofStrip({ sectionNum = "01" }) {
       <div className="container">
         <div className="section-header section-header--split">
           <div>
-            <span className="eyebrow">{sectionNum} / Proven Launches &amp; Showcases</span>
+            <span className="eyebrow">{sectionNum} / Selected Work</span>
             <h2 className="section-title">
               <KineticText text="Real builds visitors can" />{" "}
               <span className="serif-italic">open right now.</span>
@@ -49,9 +49,13 @@ export default function FeaturedProofStrip({ sectionNum = "01" }) {
                 <div className="proof-meta">
                   <div>
                     <strong>{project.title}</strong>
-                    <span>{project.metrics[0]?.value} · {project.metrics[1]?.value}</span>
+                    <span>
+                      {project.metrics[0]?.value} · {project.metrics[1]?.value}
+                    </span>
                   </div>
-                  <ArrowUpRight size={16} className="proof-arrow" />
+                  <span className="proof-arrow-circle" aria-hidden="true">
+                    <ArrowUpRight size={15} />
+                  </span>
                 </div>
               </a>
             );
@@ -59,22 +63,24 @@ export default function FeaturedProofStrip({ sectionNum = "01" }) {
         </div>
 
         {featuredReview && (
-          <div className="proof-review-bar">
+          <figure className="proof-review-bar">
             <div className="proof-review-stars" aria-label="Rated 5 out of 5 stars">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} size={14} fill="currentColor" />
-              ))}
-              <strong>5.0 / 5.0</strong>
+              <div className="proof-stars-row">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} size={14} fill="currentColor" />
+                ))}
+              </div>
+              <strong>5.0 / 5.0 Verified</strong>
             </div>
-            <p className="proof-review-quote">
+            <blockquote className="proof-review-quote">
               “Just two days later, he reached out with a first look, and I was genuinely surprised
               by the quality of his work... completely satisfied and give him a 5/5.”
-            </p>
-            <div className="proof-review-author">
+            </blockquote>
+            <figcaption className="proof-review-author">
               <strong>{featuredReview.clientName}</strong>
               <span>{featuredReview.clientRole}</span>
-            </div>
-          </div>
+            </figcaption>
+          </figure>
         )}
       </div>
     </section>
