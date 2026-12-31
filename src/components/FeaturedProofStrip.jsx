@@ -74,7 +74,7 @@ export default function FeaturedProofStrip({ sectionNum = "01" }) {
             </div>
             <blockquote className="proof-review-quote">
               “Just two days later, he reached out with a first look, and I was genuinely surprised
-              by the quality of his work... completely satisfied and give him a 5/5.”
+              by the quality of his work... 5/5.”
             </blockquote>
             <figcaption className="proof-review-author">
               <strong>{featuredReview.clientName}</strong>

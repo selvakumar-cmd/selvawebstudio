@@ -2,7 +2,7 @@ import AdvancedSolutions from "../components/AdvancedSolutions.jsx";
 import CtaBanner from "../components/CtaBanner.jsx";
 import PageHero from "../components/PageHero.jsx";
 import Services from "../components/Services.jsx";
-import { Industries, Packages } from "../components/StudioSections.jsx";
+import { Industries, Packages, Process } from "../components/StudioSections.jsx";
 import { usePageSeo } from "../hooks/usePageSeo";
 
 export default function ServicesPage({ onSelectPackage }) {
@@ -27,9 +27,10 @@ export default function ServicesPage({ onSelectPackage }) {
       />
 
       <Services sectionNum="01" />
-      <Industries sectionNum="02" />
-      <Packages onSelectPackage={onSelectPackage} sectionNum="03" />
-      <AdvancedSolutions sectionNum="04" />
+      <Process sectionNum="02" />
+      <Industries sectionNum="03" />
+      <Packages onSelectPackage={onSelectPackage} sectionNum="04" />
+      <AdvancedSolutions sectionNum="05" />
       <CtaBanner />
     </>
   );

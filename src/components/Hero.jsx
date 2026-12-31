@@ -30,22 +30,21 @@ export default function Hero() {
         <div className="atelier-hero-top">
           <span className="atelier-availability">
             <span className="atelier-live-dot" aria-hidden="true" />
-            Accepting New Client Projects · Chennai &amp; Remote Worldwide
+            Chennai · Worldwide
           </span>
-          <span className="atelier-meta">Est. Direct-Founder Studio</span>
+          <span className="atelier-meta">Harrington Studio</span>
         </div>
 
         <div className="atelier-hero-grid">
           <div className="atelier-hero-copy">
             <h1 className="hero-title atelier-title">
-              Websites &amp; custom systems built to convert{" "}
-              <span className="serif-italic">discerning clients.</span>
+              Websites &amp; apps built to{" "}
+              <span className="serif-italic">grow your business.</span>
             </h1>
 
             <p className="hero-lead atelier-lead">
-              Harrington Studio partners directly with founders across India and worldwide—pairing
-              calm editorial craft, 48-hour first drafts, and production React &amp; CRM
-              engineering with transparent, direct-founder pricing.
+              Clean, fast websites, booking flows &amp; custom Admin CRMs — built directly with{" "}
+              {brand.founder} at clear, honest pricing.
             </p>
 
             <div className="hero-ctas atelier-ctas">
@@ -53,16 +52,8 @@ export default function Hero() {
                 Start a Project <ArrowUpRight size={15} />
               </Link>
               <Link to="/work" className="btn btn--secondary">
-                Selected Work ({clientProjects.length})
+                View Work ({clientProjects.length})
               </Link>
-            </div>
-
-            <div className="atelier-trust-line">
-              <span>Direct with {brand.founder}</span>
-              <span className="atelier-sep" aria-hidden="true">·</span>
-              <span>5.0 ★ Verified Review</span>
-              <span className="atelier-sep" aria-hidden="true">·</span>
-              <span>No agency handoffs</span>
             </div>
           </div>
 

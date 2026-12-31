@@ -127,10 +127,7 @@ export default function App() {
       <main id="top">
         <Suspense fallback={null}>
           <Routes>
-          <Route
-            path="/"
-            element={<HomePage onSelectPackage={handleSelectPackage} />}
-          />
+          <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route
             path="/services"

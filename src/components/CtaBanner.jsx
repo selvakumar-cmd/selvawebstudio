@@ -12,19 +12,18 @@ export default function CtaBanner() {
       <div className="container">
         <div className="cta-banner">
           <div>
-            <span className="eyebrow">Ready to Launch</span>
+            <span className="eyebrow">Ready to Start</span>
             <h2>
-              Let’s turn your business into a{" "}
-              <span className="serif-italic">high-converting digital brand.</span>
+              Let’s build something <span className="serif-italic">simple &amp; effective.</span>
             </h2>
-            <p>
-              See your first interactive draft in 48 hours and go live cleanly—built directly with{" "}
-              {brand.founder}.
-            </p>
+            <p>First interactive draft in 48 hours — built directly with {brand.founder}.</p>
           </div>
           <div className="cta-banner-actions">
-            <Link to="/contact" className="btn btn--primary">
-              Get Your Custom Quote
+            <Link to="/pricing" className="btn btn--primary">
+              Estimate Price
+            </Link>
+            <Link to="/contact" className="btn btn--secondary">
+              Get a Quote
             </Link>
             <a
               href={waHref}
@@ -32,7 +31,7 @@ export default function CtaBanner() {
               rel="noopener noreferrer"
               className="btn btn--secondary"
             >
-              Chat on WhatsApp
+              WhatsApp
             </a>
           </div>
         </div>

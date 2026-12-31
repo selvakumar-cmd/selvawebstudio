@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import CtaBanner from "../components/CtaBanner.jsx";
+import { KineticText } from "../components/MotionPrimitives.jsx";
 import PageHero from "../components/PageHero.jsx";
 import ReviewSpotlight from "../components/ReviewSpotlight.jsx";
 import { STUDIO_DATA } from "../data/studioData";
@@ -97,10 +98,43 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className="section section--tight" id="team">
+        <div className="container">
+          <div className="section-header">
+            <span className="eyebrow">02 / Collaborating Talent</span>
+            <h2 className="section-title">
+              <KineticText text="Key engineer we" />{" "}
+              <span className="serif-italic">build with.</span>
+            </h2>
+          </div>
+
+          <div className="team-grid">
+            {about.collaborators.map((member) => (
+              <article key={member.id} className="team-card">
+                <div className="team-avatar-wrap">
+                  <img
+                    src={member.photo}
+                    alt={`${member.name} — ${member.role}`}
+                    className="team-avatar-img"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div className="team-card-body">
+                  <h3 className="team-name">{member.name}</h3>
+                  <p className="team-role">{member.role}</p>
+                  <p className="team-bio">{member.bio}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="section section--tight">
         <div className="container">
           <div className="section-header">
-            <span className="eyebrow">02 / How We Operate</span>
+            <span className="eyebrow">03 / How We Operate</span>
             <h2 className="section-title">
               Four standards behind every <span className="serif-italic">client launch.</span>
             </h2>
@@ -121,7 +155,7 @@ export default function AboutPage() {
       <section className="section section--tight">
         <div className="container">
           <div className="section-header">
-            <span className="eyebrow">03 / Client Proof</span>
+            <span className="eyebrow">04 / Client Proof</span>
             <h2 className="section-title">
               Honest words from a <span className="serif-italic">verified client.</span>
             </h2>

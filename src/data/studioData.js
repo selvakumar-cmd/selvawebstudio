@@ -37,6 +37,15 @@ export const STUDIO_DATA = {
       { value: "100%", label: "Direct Founder Execution" },
       { value: "24 Hrs", label: "Revision Turnaround" }
     ],
+    collaborators: [
+      {
+        id: "joel-raj",
+        name: "Joel Raj",
+        role: "Mobile App Developer & Full-Stack Developer",
+        photo: "/joel-raj.jpg",
+        bio: "Works alongside Harrington Studio on mobile apps, full-stack web builds, and custom backends."
+      }
+    ],
     principles: [
       {
         num: "01",
