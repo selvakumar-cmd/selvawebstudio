@@ -313,18 +313,23 @@ export function KineticText({ text, className = "", as: Tag = "span" }) {
     if (!words.length) return;
 
     const ctx = gsap.context(() => {
+      const isDesktop = window.innerWidth >= 960;
       gsap.fromTo(
         words,
-        { yPercent: 55, opacity: 0.15 },
+        isDesktop
+          ? { yPercent: 48, opacity: 0.14, filter: "blur(4px)" }
+          : { yPercent: 42, opacity: 0.18 },
         {
           yPercent: 0,
           opacity: 1,
-          duration: 0.45,
-          stagger: 0.03,
-          ease: "power2.out",
+          ...(isDesktop ? { filter: "blur(0px)" } : {}),
+          duration: 0.56,
+          stagger: 0.032,
+          ease: "power3.out",
+          clearProps: "filter,transform",
           scrollTrigger: {
             trigger: el,
-            start: "top 95%",
+            start: "top 93%",
             once: true
           }
         }

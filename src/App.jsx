@@ -4,6 +4,7 @@ import Lenis from "lenis";
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { Footer, WhatsAppFloat } from "./components/FaqAndFooter.jsx";
+import EditorialScrollMotion from "./components/EditorialScrollMotion.jsx";
 import Navbar from "./components/Navbar.jsx";
 import HomePage from "./pages/HomePage.jsx";
 
@@ -56,17 +57,7 @@ export default function App() {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
-    const handleApplyEstimate = ({ projectType, packageName }) => {
-    setScope((prev) => ({
-      ...prev,
-      projectType,
-      packageName
-    }));
-    navigate("/contact");
-    notify(`Estimate loaded: ${packageName}`);
-  };
-
-  return () => {
+    return () => {
       gsap.ticker.remove(tick);
       lenis.destroy();
     };
@@ -123,6 +114,7 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
+      <EditorialScrollMotion />
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <main id="top">
         <Suspense fallback={null}>

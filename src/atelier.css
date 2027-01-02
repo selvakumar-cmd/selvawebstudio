@@ -1925,6 +1925,333 @@ body {
 }
 
 /* ==========================================================================
+   Tactile Frosted-Glass Folder Dock Carousel (Pointer-Proximity Pop-Up)
+   ========================================================================== */
+.folder-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.folder-dock {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: end;
+  padding: 3.1rem 0.65rem 1.85rem;
+}
+
+.folder-item {
+  --prox: 0;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.12 / 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transform-origin: center bottom;
+  /* Desktop: smooth real-time wave driven by pointer proximity; settles flat when mouse leaves */
+  transform: translate3d(0, calc(var(--prox) * -14px), 0)
+    scale(calc(0.95 + var(--prox) * 0.16));
+  opacity: 0.9;
+  z-index: 1;
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.folder-showcase:not(.is-hovering) .folder-item {
+  transition:
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 260ms ease;
+}
+
+.folder-item.is-hovered,
+.folder-item:focus-visible {
+  opacity: 1;
+  z-index: 12;
+  outline: none;
+}
+
+.folder-item.is-active {
+  opacity: 1;
+}
+
+/* Back folder plate + notched tab */
+.folder-back {
+  position: absolute;
+  inset: 10% 0 0 0;
+  border-radius: 16px;
+  background: var(--folder-c, #18181b);
+  box-shadow:
+    0 calc(14px + var(--prox) * 18px) calc(28px + var(--prox) * 20px) -18px rgba(10, 10, 11, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: box-shadow 220ms ease;
+}
+
+.folder-tab {
+  position: absolute;
+  left: 0;
+  top: -12px;
+  width: 38%;
+  height: 18px;
+  border-radius: 10px 10px 0 0;
+  background: var(--folder-c, #18181b);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* Crisp website preview sheet tucked inside — glides upward on proximity */
+.folder-paper {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 10%;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #faf9f6;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.44);
+  transform: translate3d(0, calc(var(--prox) * -28px), 0);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
+}
+
+.folder-showcase:not(.is-hovering) .folder-paper {
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.folder-paper-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* Translucent frosted-glass front pocket */
+.folder-pocket {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 55%;
+  padding: 0.9rem 1rem;
+  border-radius: 14px 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.16rem;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.2) 0%,
+      rgba(255, 255, 255, 0.04) 24%,
+      rgba(0, 0, 0, 0.24) 100%
+    ),
+    color-mix(in srgb, var(--folder-c, #18181b) 74%, transparent);
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  border-top: 1px solid rgba(255, 255, 255, 0.36);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.22);
+  z-index: 3;
+}
+
+.folder-num {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.folder-title {
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 1.35vw, 1.18rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  line-height: 1.08;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Razor-thin Swiss sliding hairline rail above live detail strip */
+.folder-rail {
+  position: relative;
+  height: 1px;
+  width: 100%;
+  background: var(--border-strong);
+  overflow: hidden;
+}
+
+.folder-rail-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: var(--crimson);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Single live detail strip below dock */
+.folder-detail {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.75rem;
+  padding-top: 1.5rem;
+}
+
+.folder-detail-copy {
+  max-width: 60ch;
+}
+
+.folder-detail-enter {
+  animation: folderDetailIn 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes folderDetailIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 7px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.folder-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.folder-detail-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--crimson);
+}
+
+.folder-detail-hint {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.folder-detail-title {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.folder-detail-desc {
+  margin: 0.45rem 0 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.folder-detail-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.folder-nav-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-right: 0.25rem;
+}
+
+.folder-nav-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--glass-surface);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.folder-nav-btn:hover {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg-card);
+}
+
+/* Mobile horizontal center-snap carousel */
+@media (max-width: 959px) {
+  .folder-dock {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 1.15rem;
+    margin-inline: calc(-1 * var(--gutter, 14px));
+    padding: 2.5rem 16vw 1.4rem;
+    scrollbar-width: none;
+  }
+
+  .folder-dock::-webkit-scrollbar {
+    display: none;
+  }
+
+  .folder-item {
+    flex: 0 0 230px;
+    scroll-snap-align: center;
+    transform: scale(0.94);
+    opacity: 0.85;
+  }
+
+  .folder-item.is-active {
+    transform: translateY(-6px) scale(1.04);
+    opacity: 1;
+  }
+
+  .folder-item.is-active .folder-paper {
+    transform: translateY(-18px);
+  }
+
+  .folder-detail-hint {
+    display: none;
+  }
+
+  .folder-detail {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.15rem;
+  }
+
+  .folder-detail-actions {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
    Responsive Mobile Polish (60fps · Zero Horizontal Overflow)
    ========================================================================== */
 @media (max-width: 1024px) {

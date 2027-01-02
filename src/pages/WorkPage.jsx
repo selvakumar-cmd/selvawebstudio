@@ -1,5 +1,7 @@
 import ClientShowcase from "../components/ClientShowcase.jsx";
 import CtaBanner from "../components/CtaBanner.jsx";
+import FolderShowcase from "../components/FolderShowcase.jsx";
+import { KineticText } from "../components/MotionPrimitives.jsx";
 import PageHero from "../components/PageHero.jsx";
 import { Process } from "../components/StudioSections.jsx";
 import { usePageSeo } from "../hooks/usePageSeo";
@@ -24,8 +26,21 @@ export default function WorkPage({ onSelectSimilar }) {
         badge="5 Featured Builds · 2 Live Launches · 5.0 ★"
       />
 
-      <ClientShowcase onSelectSimilar={onSelectSimilar} showNextBanner={true} sectionNum="01" />
-      <Process sectionNum="02" />
+      <section className="section">
+        <div className="container">
+          <div className="section-header">
+            <span className="eyebrow">01 / Interactive Archive</span>
+            <h2 className="section-title">
+              <KineticText text="Browse every build" />{" "}
+              <span className="serif-italic">in one place.</span>
+            </h2>
+          </div>
+          <FolderShowcase variant="work" onSelectSimilar={onSelectSimilar} />
+        </div>
+      </section>
+
+      <ClientShowcase onSelectSimilar={onSelectSimilar} showNextBanner={true} sectionNum="02" />
+      <Process sectionNum="03" />
       <CtaBanner />
     </>
   );
